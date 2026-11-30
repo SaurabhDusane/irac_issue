@@ -58,8 +58,28 @@ feats = P.groupby("node_id").feat.apply(set).to_dict()
 for _, r in iss.iterrows():
     feats.setdefault(r.node_id, set()).update(f"s:{s}" for s in r.statutes)
 iss["feats"] = iss.node_id.map(lambda x: feats.get(x, set()))
+if "--hard" not in sys.argv:          # soft-linked conditions from cocluster.py (paraphrases count together)
+    soft = json.load(open(f"out/cocluster_k{K}_issue_feats.json"))
+    iss["feats"] = iss.node_id.map(lambda x: set(soft.get(x, [])) | feats.get(x, set()))
 cc = pd.read_csv(f"out/cocluster_k{K}.csv")
 iss = iss.merge(cc[["node_id", "cocluster", "split"]], on="node_id", how="left")
+OUTCOME = "kmeans" if "--kmeans" in sys.argv else "lexicon"
+if OUTCOME == "kmeans":
+    # data-driven outcome direction: inside each co-cluster, split the gold outcome predicates
+    # into two groups by meaning (2-means on their embeddings, fitted on train_fit only);
+    # val issues get the nearer centroid.
+    from sklearn.cluster import KMeans
+    TE = np.load("out/emb_then.npy").astype(np.float32)
+    trow = {t: i for i, t in enumerate(json.load(open("out/emb_then_texts.json")))}
+    ttext = iss.then.str.replace("_", " ") + np.where(iss.then_def != "", ": " + iss.then_def, "")
+    V = TE[[trow[t] for t in ttext]]
+    for c in iss.cocluster.dropna().unique():
+        fm = ((iss.cocluster == c) & (iss.split == "fit")).values
+        if fm.sum() < 8:
+            continue
+        km = KMeans(2, n_init=5, random_state=0).fit(V[fm])
+        m = (iss.cocluster == c).values
+        iss.loc[m, "dir"] = np.where(km.predict(V[m]) == 0, 1, -1)
 
 
 def name(f):
@@ -96,8 +116,9 @@ T["q"] = bh(T.p.values)
 R = T[(T.q <= 0.10) & (T.confidence >= 0.75)].copy()
 # drop pairs that add nothing over a significant single feature with the same prediction
 singles = {(r.cocluster, r.itemset[0], r.pred) for r in R.itertuples() if len(r.itemset) == 1}
-R = R[[len(r.itemset) == 1 or not any((r.cocluster, f, r.pred) in singles for f in r.itemset) for r in R.itertuples()]]
-R = R.sort_values(["q", "support"], ascending=[True, False])
+if len(R):
+    R = R[[len(r.itemset) == 1 or not any((r.cocluster, f, r.pred) in singles for f in r.itemset) for r in R.itertuples()]]
+R = R.sort_values(["q", "support"], ascending=[True, False]) if len(R) else R
 
 # held-out check on train_val
 val = iss[(iss.split == "val") & (iss.cocluster >= 0)]
@@ -109,20 +130,21 @@ for r in R.itertuples():
         hits.append(dict(rule_correct=d == r.pred, majority_correct=d == maj[r.cocluster]))
 H = pd.DataFrame(hits)
 
-R["rule"] = ["IF " + " AND ".join(name(f) for f in r.itemset) + f" THEN {'POSITIVE' if r.pred > 0 else 'NEGATIVE'} outcome"
+R = R.copy(); R["rule"] = ["IF " + " AND ".join(name(f) for f in r.itemset) + f" THEN {'POSITIVE' if r.pred > 0 else 'NEGATIVE'} outcome"
              for r in R.itertuples()]
-R.drop(columns=["itemset"]).to_csv(f"out/contrast_rules_k{K}.csv", index=False)
+R.drop(columns=["itemset"]).to_csv(f"out/contrast_rules_k{K}_{OUTCOME}.csv", index=False)
 mixed = iss[iss.split == "fit"].groupby("cocluster").dir.agg(lambda s: min((s > 0).sum(), (s < 0).sum()) >= 4)
-summary = dict(k=K, outcome_label="placeholder: negation lexicon on the gold outcome predicate",
+summary = dict(k=K, outcome=OUTCOME, soft_features="--hard" not in sys.argv, min_p=float(T.p.min()) if len(T) else None,
+               tests_p_below_0_01=int((T.p < 0.01).sum()) if len(T) else 0, outcome_label="placeholder: negation lexicon on the gold outcome predicate",
                fit_negative_share=float((iss[iss.split == "fit"].dir < 0).mean()),
                coclusters_with_both_outcomes=int(mixed.sum()), tests=len(T), rules=len(R),
-               rules_single=int((R.itemset if "itemset" in R else R.rule.str.count(" AND ") == 0).sum()) if len(R) else 0,
+               rules_single=int((R.rule.str.count(" AND ") == 0).sum()) if len(R) else 0,
                coclusters_with_rules=int(R.cocluster.nunique()) if len(R) else 0,
                median_confidence=float(R.confidence.median()) if len(R) else None,
                median_lift=float(R.lift.median()) if len(R) else None,
                heldout_applications=int(len(H)),
                heldout_rule_accuracy=float(H.rule_correct.mean()) if len(H) else None,
                heldout_majority_accuracy=float(H.majority_correct.mean()) if len(H) else None)
-json.dump(summary, open(f"out/contrast_k{K}_summary.json", "w"), indent=1)
+json.dump(summary, open(f"out/contrast_k{K}_{OUTCOME}_summary.json", "w"), indent=1)
 print(json.dumps(summary, indent=1))
 print(R[["cocluster", "support", "confidence", "lift", "q", "rule"]].head(15).to_string(max_colwidth=140))
