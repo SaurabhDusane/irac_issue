@@ -63,7 +63,12 @@ if "--hard" not in sys.argv:          # soft-linked conditions from cocluster.py
     iss["feats"] = iss.node_id.map(lambda x: set(soft.get(x, [])) | feats.get(x, set()))
 cc = pd.read_csv(f"out/cocluster_k{K}.csv")
 iss = iss.merge(cc[["node_id", "cocluster", "split"]], on="node_id", how="left")
-OUTCOME = "kmeans" if "--kmeans" in sys.argv else "lexicon"
+OUTCOME = "kmeans" if "--kmeans" in sys.argv else "llm" if "--llm" in sys.argv else "lexicon"
+if OUTCOME == "llm":
+    # favourable / unfavourable to the party raising the issue (label_outcomes.py); others dropped
+    lab = {j["node_id"]: j["outcome"] for j in map(json.loads, open("out/outcome_labels.jsonl"))}
+    iss["dir"] = iss.node_id.map(lambda n: {"FAVOURABLE": 1, "UNFAVOURABLE": -1}.get(lab.get(n)))
+    iss = iss.dropna(subset=["dir"])
 if OUTCOME == "kmeans":
     # data-driven outcome direction: inside each co-cluster, split the gold outcome predicates
     # into two groups by meaning (2-means on their embeddings, fitted on train_fit only);
@@ -146,5 +151,11 @@ summary = dict(k=K, outcome=OUTCOME, soft_features="--hard" not in sys.argv, min
                heldout_rule_accuracy=float(H.rule_correct.mean()) if len(H) else None,
                heldout_majority_accuracy=float(H.majority_correct.mean()) if len(H) else None)
 json.dump(summary, open(f"out/contrast_k{K}_{OUTCOME}_summary.json", "w"), indent=1)
+# example outcomes of each group per co-cluster (input for review_rules.py)
+groups = {}
+for c, g in iss[iss.split == "fit"].groupby("cocluster"):
+    groups[str(int(c))] = {lab_: g[g.dir == d].then.head(6).str.replace("_", " ").tolist()
+                           for d, lab_ in ((1, "POSITIVE"), (-1, "NEGATIVE"))}
+json.dump(groups, open(f"out/outcome_groups_k{K}_{OUTCOME}.json", "w"), indent=1)
 print(json.dumps(summary, indent=1))
 print(R[["cocluster", "support", "confidence", "lift", "q", "rule"]].head(15).to_string(max_colwidth=140))

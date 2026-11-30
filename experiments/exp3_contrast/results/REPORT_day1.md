@@ -93,3 +93,27 @@ Article 136 / second-appeal rules), which the precedent-retrieval metric should 
 3. Run `reason.py` on train_val and compare against the court's conclusion; baselines:
    issue-level RAG (nearest precedent, 84% outcome accuracy in Exp 2) and Graph-RAG.
 4. Full re-extraction (party arguments, precedents, reasoning) needs the judgment PDFs.
+
+## 6. Issue-specific precedent retrieval on held-out issues (`retrieval_eval.py`, no LLM)
+
+1,989 train_val issues with ≥1 specific gold condition; candidates from train_fit only.
+Relevance = shares a specific canonical condition (used by 2–50 issues) / cites the same statute.
+
+| method | cond hit@1 | cond hit@3 | cond hit@5 | statute hit@1 | statute hit@5 |
+|---|---|---|---|---|---|
+| issue-level RAG (nearest precedents) | 28.1% | 42.9% | 49.8% | 38.0% | 61.2% |
+| Exp 2 generalised rules (1 rule = its member precedents) | 44.2% | 56.6% | 60.6% | 54.8% | 70.4% |
+| Exp 3 co-cluster, then nearest | 17.6% | 28.2% | 34.2% | 32.2% | 51.7% |
+
+Size-matched check: a top-1 rule holds 19 precedents on average (median 15). Giving RAG
+the same number of precedents, RAG finds a shared specific condition 61.9% of the time vs
+44.2% for the rule. So rules **compress** ~15 precedents into one checkable statement at
+a cost in recall; they do not retrieve better per precedent. Co-cluster restriction hurts
+retrieval (noisy assignment by condition overlap): co-clusters are useful for contrast
+mining, not as a retrieval filter.
+
+## 7. Ready to run once an LLM is available
+
+- `label_outcomes.py`: favourable / unfavourable to the party raising each issue (≈19k short calls), then `contrast.py <k> --llm`.
+- `review_rules.py`: DECIDING / TOPICAL / WRONG for each mined rule, rewriting deciding ones as executable rules (≈175 calls).
+- `reason.py <graph_dir> --val N`: full issue-level IRAC on held-out issues vs the court's conclusion.
