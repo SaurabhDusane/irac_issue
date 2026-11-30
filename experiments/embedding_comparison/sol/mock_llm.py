@@ -33,6 +33,9 @@ def answer(msgs):
     if "Classify the relationship" in last:                  # rule_conflicts.py
         return json.dumps(dict(relation=["SAME", "DIFFERENT", "REFINEMENT", "DIFFERENT", "CONFLICT"][h(last, 5)],
                                explanation="DISTINCTION", note="mock"))
+    if "Decide which conditions are established" in last:     # exp3 reason.py grounding
+        names = re.findall(r"^- ([a-z_][a-z0-9_]*):", last.split("CONDITIONS:")[1], flags=re.M)
+        return json.dumps({n: dict(value=["TRUE", "TRUE", "FALSE", "UNKNOWN"][h(n, 4)], evidence="mock") for n in names})
     if "predicting how" in last:                             # loo_eval / validate predictor
         return json.dumps(dict(applies=True, predicted_conclusion="Mock conclusion."))
     if "SAME_POINT" in last:
