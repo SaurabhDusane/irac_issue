@@ -43,11 +43,11 @@ def main(k=200, outcome="kmeans"):
     path = os.path.join(HERE, "out", f"rule_review_k{k}_{outcome}.jsonl")
     done = set()
     if os.path.exists(path):
-        done = {json.loads(l)["rule"] for l in open(path)}
+        done = {json.loads(l)["pattern"] for l in open(path)}
     lock = threading.Lock()
 
     def one(r):
-        if r.rule in done:
+        if r.rule in done:            # r.rule = the mined pattern text
             return
         g = ex[str(r.cocluster)]
         pred = "POSITIVE" if r.pred > 0 else "NEGATIVE"
@@ -59,22 +59,28 @@ def main(k=200, outcome="kmeans"):
                 out = parse(chat([{"role": "user", "content": p}], model=JUDGE_MODEL, max_tokens=4096, timeout=300))
                 if out.get("verdict") in ("DECIDING", "TOPICAL", "WRONG"):
                     with lock, open(path, "a") as f:
-                        f.write(json.dumps(dict(rule=r.rule, cocluster=int(r.cocluster), support=int(r.support),
-                                                confidence=float(r.confidence), **out)) + "\n")
+                        f.write(json.dumps(dict(pattern=r.rule, cocluster=int(r.cocluster), support=int(r.support),
+                                                confidence=float(r.confidence), verdict=out["verdict"],
+                                                reason=out.get("reason"), executable_rule=out.get("rule"),
+                                                predicates=out.get("predicates"))) + "\n")
                     return
             except Exception:
                 pass
 
     with ThreadPoolExecutor(WORKERS) as pool:
         list(pool.map(one, list(R.itertuples())))
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
+        print("no reviews written"); return
     rev = pd.read_json(path, lines=True)
     print(rev.verdict.value_counts().to_string())
     with open(os.path.join(HERE, "out", f"rule_review_k{k}_{outcome}.md"), "w") as f:
-        f.write(f"# Contrast-rule review ({JUDGE_MODEL})\n\n{rev.verdict.value_counts().to_markdown()}\n\n")
+        f.write(f"# Contrast-rule review ({JUDGE_MODEL})\n\n" + "\n".join(f"- {k}: {v}" for k, v in rev.verdict.value_counts().items()) + "\n\n")
         for v in ("DECIDING", "TOPICAL", "WRONG"):
             f.write(f"## {v}\n\n")
             for r in rev[rev.verdict == v].itertuples():
-                f.write(f"- {r.rule} (n={r.support}, conf {r.confidence:.2f}) — {r.reason}\n")
+                f.write(f"- {r.pattern} (n={r.support}, conf {r.confidence:.2f}) — {r.reason}\n")
+                if v == "DECIDING" and isinstance(r.executable_rule, dict):
+                    f.write(f"  - executable: IF `{r.executable_rule.get('if')}` THEN `{r.executable_rule.get('then')}`\n")
             f.write("\n")
 
 

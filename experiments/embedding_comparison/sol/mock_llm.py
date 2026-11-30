@@ -33,6 +33,13 @@ def answer(msgs):
     if "Classify the relationship" in last:                  # rule_conflicts.py
         return json.dumps(dict(relation=["SAME", "DIFFERENT", "REFINEMENT", "DIFFERENT", "CONFLICT"][h(last, 5)],
                                explanation="DISTINCTION", note="mock"))
+    if "Which party raised this issue" in last:               # exp3 label_outcomes.py
+        return json.dumps(dict(raised_by="appellant", claim="mock",
+                               outcome=["FAVOURABLE", "UNFAVOURABLE", "FAVOURABLE", "UNCLEAR"][h(last, 4)]))
+    if "Classify the pattern" in last:                         # exp3 review_rules.py
+        v = ["DECIDING", "TOPICAL", "WRONG"][h(last, 3)]
+        return json.dumps(dict(verdict=v, reason="mock", rule={"if": "a and b", "then": "c"} if v == "DECIDING" else None,
+                               predicates={"a": "A", "b": "B", "c": "C"} if v == "DECIDING" else None))
     if "Decide which conditions are established" in last:     # exp3 reason.py grounding
         names = re.findall(r"^- ([a-z_][a-z0-9_]*):", last.split("CONDITIONS:")[1], flags=re.M)
         return json.dumps({n: dict(value=["TRUE", "TRUE", "FALSE", "UNKNOWN"][h(n, 4)], evidence="mock") for n in names})
