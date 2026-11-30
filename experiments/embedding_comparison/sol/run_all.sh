@@ -1,0 +1,51 @@
+#!/bin/bash
+# The whole Sol run in one script: start vLLM, check it, run the pipeline, pack the results.
+# Call it from your Slurm job (1 GPU with 80 GB for gpt-oss-120b, ~16 CPUs, ~96 GB RAM, ~12 h):
+#     bash experiments/embedding_comparison/sol/run_all.sh
+# Resumable: if the job dies, resubmit and every stage continues from its cached output.
+#
+# Optional env: MODEL (default openai/gpt-oss-120b), PORT (8000), WORKERS (32),
+#               ENV_NAME (irac), HF_HOME (/scratch/$USER/hf_cache), SKIP_ENV=1 if you activate the env yourself
+set -euo pipefail
+cd "$(dirname "$0")/.."                                   # experiments/embedding_comparison
+MODEL=${MODEL:-openai/gpt-oss-120b}
+PORT=${PORT:-8000}
+export HF_HOME=${HF_HOME:-/scratch/$USER/hf_cache}
+TAG=${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M)}
+mkdir -p logs
+
+if [ -z "${SKIP_ENV:-}" ]; then module load mamba/latest; source activate "${ENV_NAME:-irac}"; fi
+
+echo "== checks"
+for f in data/emb_gemini-001.f16.npy data/emb_gemini-001_test.f16.npy splits/train_val_cases.txt "../../irac issues/index.csv"; do
+  [ -e "$f" ] || { echo "MISSING $f (clone the branch claude/affectionate-dirac-z4xscw)"; exit 1; }
+done
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || { echo "no GPU visible"; exit 1; }
+
+echo "== starting vLLM ($MODEL) on port $PORT"
+vllm serve "$MODEL" --port "$PORT" --max-model-len 32768 --gpu-memory-utilization 0.92 > "logs/vllm_$TAG.log" 2>&1 &
+VLLM=$!
+trap 'kill $VLLM 2>/dev/null || true' EXIT
+for i in $(seq 1 120); do                                 # up to 20 min for weights to load
+  curl -s --noproxy '*' "http://localhost:$PORT/v1/models" >/dev/null && break
+  kill -0 $VLLM 2>/dev/null || { echo "vLLM died, see logs/vllm_$TAG.log"; tail -30 "logs/vllm_$TAG.log"; exit 1; }
+  sleep 10
+done
+curl -s --noproxy '*' "http://localhost:$PORT/v1/models" >/dev/null || { echo "vLLM not up after 20 min"; exit 1; }
+
+export LLM_API_BASE="http://localhost:$PORT/v1" GEN_MODEL="$MODEL" JUDGE_MODEL="$MODEL"
+export WORKERS=${WORKERS:-32} NO_PROXY="localhost,127.0.0.1,${NO_PROXY:-}" no_proxy="localhost,127.0.0.1,${no_proxy:-}"
+echo "== LLM check"; python llm.py
+
+echo "== pipeline"
+bash sol/run_fit_pipeline.sh 2>&1 | tee "logs/pipeline_$TAG.log"
+
+echo "== packing results"
+V2=out/graph_gemini-001_0.9v2_fit
+tar -czf "sol_results_$TAG.tar.gz" \
+  out/graph_gemini-001_0.9_fit/summary.json \
+  $V2/rules.jsonl $V2/rules_review.md $V2/split_log.json $V2/merge_log.json \
+  $V2/val/val_summary.json $V2/val/val_results.csv \
+  $V2/eval/summary.json $V2/eval/pairs.csv $V2/eval/rule_conflicts_summary.json \
+  "logs/pipeline_$TAG.log" 2>/dev/null || true
+echo "DONE -> experiments/embedding_comparison/sol_results_$TAG.tar.gz"
