@@ -127,3 +127,22 @@ Reading:
    Closing the coverage gap depends on fact extraction (see the follow-up above).
 
 Script: `exp3_contrast/graph_rag_eval.py`; rows: `exp3/graph_rag_rows.json`; summary: `exp3/graph_rag_score.json`.
+
+## Grounding conditions on the judgment text (Dec 1)
+
+Judgment PDFs fetched from the public Drive folder (`exp3_contrast/fetch_judgments.py`; 168
+judgments for these issues, 0 failures). Same 200 issues and the same retrieved rules as the Sol
+run; only the evidence used to ground each rule condition changes. Grounding + judging: Claude 5.5 Haiku.
+
+| evidence | unknown conditions | issues decided | full match | match or partial | correct-direction answers (of 200) |
+|---|---|---|---|---|---|
+| IRAC material facts only | 63% | 21.5% | 47% | 91% | 39 |
+| + opening of the judgment (header, history, facts, arguments; first 30%, ≤ 12k chars) | 44% | **39.0%** | 44% | 87% | **68** |
+| + 6 most relevant passages of the whole judgment (BM25; includes the court's findings — upper bound) | 39% | 44.0% | 49% | 88% | 77 |
+
+Reading: the opening of the judgment, which a new case would also offer, nearly doubles how often
+the executable reasoning commits (21.5% → 39%) at almost the same accuracy (91% → 87% right
+direction). Most of the gain from the full judgment (upper bound 44%) is already in the opening.
+The remaining gap to RAG's 100% coverage is retrieval (~40% of issues get a rule on a different
+question) and conditions no text speaks to. Script: `exp3_contrast/reground.py`;
+results: `exp3/reground_score.json` (and `reground_score_pilot10.json`).
