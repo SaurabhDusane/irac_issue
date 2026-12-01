@@ -91,3 +91,39 @@ missing from the extracted material facts. The executable logic is not the weak 
 **fact extraction is** (plus retrieval for ~40% of issues). Grounding conditions on the
 judgment text, or extracting facts per rule condition, is the next lever — not more
 permissive reasoning. Scripts: `exp3_contrast/closed_world.py`, `exp3_contrast/negation_as_failure.py`.
+
+## Baselines for the Exp 3 research question: issue-level RAG and Graph-RAG (Dec 1)
+
+Same 200 held-out train_val issues as the executable IRAC run. Generator and judge: Claude
+5.5 Haiku for both baselines (the executable system grounded conditions with gpt-oss-120b; its
+conclusions were judged by Haiku). Every system gets the same neutral legal question (the top
+retrieved rule's question) plus the issue's material facts; none sees the held-out principle or
+conclusion. (A first run that showed the predictor the train `legal_issue` text, which is
+phrased as the court's holding, scored RAG 81% full match: leakage. Kept as
+`exp3/graph_rag_*_LEAKY_issue_text.json`, not reported.)
+
+- **issue-level RAG**: 5 nearest train_fit precedents (issue, principle, conclusion)
+- **Graph-RAG** (local search): 3 nearest precedents as seeds, one-hop expansion on the 0.90
+  train_fit similarity graph (≤ 10 precedents by similarity) + the matching generalised rule as
+  community summary
+
+| | coverage | full match | match or partial |
+|---|---|---|---|
+| issue-level RAG (all 200) | 100% | 51.5% | 86.5% |
+| Graph-RAG (all 200) | 100% | 53.0% | 87.5% |
+| executable IRAC | 24.5% | — | — |
+| *on the 49 issues where executable IRAC decides:* | | | |
+| executable IRAC | | 49% | **92%** |
+| issue-level RAG | | **71%** | 94% |
+| Graph-RAG | | 65% | 90% |
+
+Reading:
+1. Graph-RAG ≈ issue-level RAG (+1.5 pts full match overall; within noise at n=200).
+2. Where executable IRAC commits, it gets the direction right as often as RAG (92% vs 94%
+   match-or-partial) but matches the exact outcome less often (49% vs 71%): its conclusion is
+   the generalised rule's outcome, coarser than a conclusion written for the specific issue.
+3. RAG answers every issue; executable IRAC answers a quarter. Its advantages are an explicit,
+   checkable trace, counterfactuals and named unresolved questions — not accuracy or coverage.
+   Closing the coverage gap depends on fact extraction (see the follow-up above).
+
+Script: `exp3_contrast/graph_rag_eval.py`; rows: `exp3/graph_rag_rows.json`; summary: `exp3/graph_rag_score.json`.
