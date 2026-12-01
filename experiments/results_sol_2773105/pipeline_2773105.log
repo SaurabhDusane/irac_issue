@@ -1,0 +1,192 @@
+== 1/5 rules for subcommunities >= 3 16:33:32
+836 clusters, 0 already done, 836 to run
+progress 50/836
+progress 100/836
+progress 150/836
+progress 200/836
+progress 250/836
+progress 300/836
+progress 350/836
+progress 400/836
+progress 450/836
+progress 500/836
+progress 550/836
+progress 600/836
+progress 650/836
+progress 700/836
+progress 750/836
+progress 800/836
+{"clusters": 836, "ok": 836, "coherence": {"high": 782, "medium": 36, "low": 18}, "mean_covered_share": 0.8935876623932907}
+== 2/5 split mixed clusters + add pairs 16:59:36
+keep 782 high-coherence rules; re-partition 54 clusters; add 760 pairs
+{"clusters": 1624, "kept": 782, "from_splits": 82, "pairs": 760, "split_into_mean": 1.5185185185185186, "issues_dropped_to_singletons": 82}
+1624 clusters, 782 already done, 842 to run
+progress 800/1624
+progress 850/1624
+progress 900/1624
+progress 950/1624
+progress 1000/1624
+progress 1050/1624
+progress 1100/1624
+progress 1150/1624
+progress 1200/1624
+progress 1250/1624
+progress 1300/1624
+progress 1350/1624
+progress 1400/1624
+progress 1450/1624
+progress 1500/1624
+progress 1550/1624
+progress 1600/1624
+{"clusters": 1624, "ok": 1624, "coherence": {"high": 1606, "medium": 5, "low": 13}, "mean_covered_share": 0.9539616005490622}
+== 3/5 merge duplicate rules 17:14:14
+1624 rules, 1000 candidate pairs (centroid sim >= 0.88)
+{
+ "rules": 1624,
+ "candidate_pairs": 1000,
+ "relation": {
+  "REFINEMENT": 455,
+  "DIFFERENT": 320,
+  "SAME": 117,
+  "CONFLICT": 108
+ },
+ "conflict_explanation": {
+  "DOCTRINAL_SHIFT": 83,
+  "DISTINCTION": 20,
+  "INCONSISTENT": 5
+ }
+}
+merged 108 rules into 35
+1551 clusters, 1516 already done, 35 to run
+progress 1550/1551
+{"clusters": 1551, "ok": 1551, "coherence": {"high": 1534, "medium": 4, "low": 13}, "mean_covered_share": 0.9553684896984991}
+== 4/5 validation (train_val) 17:22:42
+1551 rules; 2013 val issues; k=3; tau=0.9; gen=openai/gpt-oss-120b; judge=openai/gpt-oss-120b
+{
+ "graph": "out/graph_gemini-001_0.9v2_fit",
+ "rules": 1551,
+ "val_issues": 2013,
+ "tau": 0.9,
+ "k": 3,
+ "gen_model": "openai/gpt-oss-120b",
+ "judge_model": "openai/gpt-oss-120b",
+ "assigned": 1096,
+ "assigned_share": 0.5444610034773969,
+ "rule_match": {
+  "top1_same_point": 0.28763040238450077,
+  "top1_same_or_related": 0.6388474913065078,
+  "hit_at_3": 0.37655240933929457,
+  "at_tau": {
+   "accuracy": 0.6616989567809239,
+   "precision": 0.4534671532846715,
+   "recall": 0.8583765112262521,
+   "f1": 0.5934328358208955,
+   "predicted_share": 0.5444610034773969
+  },
+  "assigned_precision": 0.4534671532846715
+ },
+ "outcome_rule": {
+  "n": 1096,
+  "right_in_substance": 0.8220802919708029,
+  "exact": 0.31113138686131386
+ },
+ "outcome_precedent": {
+  "n": 1096,
+  "right_in_substance": 0.8467153284671532,
+  "exact": 0.37135036496350365
+ },
+ "by_coherence": {
+  "high": {
+   "n": 2003,
+   "top1_same_point": 0.28756864702945584,
+   "right_in_substance": 0.8221814848762603
+  },
+  "low": {
+   "n": 5,
+   "top1_same_point": 0.4,
+   "right_in_substance": 0.6666666666666666
+  },
+  "medium": {
+   "n": 5,
+   "top1_same_point": 0.2,
+   "right_in_substance": 1.0
+  }
+ }
+}
+== 5/5 test applicability 18:00:57
+1551 rules; 1155 test issues x k=3: 3465 pairs, 3465 to judge
+judged 200
+judged 400
+judged 600
+judged 800
+judged 1000
+judged 1200
+judged 1400
+judged 1600
+judged 1800
+judged 2000
+judged 2200
+judged 2400
+judged 2600
+judged 2800
+judged 3000
+judged 3200
+judged 3400
+{
+ "model": "gemini-001",
+ "rules": 1551,
+ "k": 3,
+ "overall": {
+  "n_issues": 1155,
+  "precision_at_1": 0.4155844155844156,
+  "precision_at_1_incl_partial": 0.5411255411255411,
+  "precision_at_3": 0.2981240981240981,
+  "hit_at_3": 0.5645021645021645,
+  "hit_at_3_incl_partial": 0.6909090909090909
+ },
+ "by_year": {
+  "2023": {
+   "n_issues": 386,
+   "precision_at_1": 0.45077720207253885,
+   "precision_at_1_incl_partial": 0.5880829015544041,
+   "precision_at_3": 0.3126079447322971,
+   "hit_at_3": 0.6010362694300518,
+   "hit_at_3_incl_partial": 0.7409326424870466
+  },
+  "2024": {
+   "n_issues": 449,
+   "precision_at_1": 0.3830734966592428,
+   "precision_at_1_incl_partial": 0.49443207126948774,
+   "precision_at_3": 0.28804751299183373,
+   "hit_at_3": 0.532293986636971,
+   "hit_at_3_incl_partial": 0.6503340757238307
+  },
+  "2025": {
+   "n_issues": 320,
+   "precision_at_1": 0.41875,
+   "precision_at_1_incl_partial": 0.55,
+   "precision_at_3": 0.2947916666666667,
+   "hit_at_3": 0.565625,
+   "hit_at_3_incl_partial": 0.6875
+  }
+ },
+ "routing_note": "predict 'a rule applies' when top-1 similarity >= tau; gold = judge labels the top-1 rule APPLIES"
+}
+tau  acc   prec  rec   f1    answered
+0.80 0.416 0.416 1.000 0.587 1.000
+0.81 0.416 0.416 1.000 0.587 1.000
+0.82 0.419 0.417 1.000 0.589 0.997
+0.83 0.425 0.420 1.000 0.591 0.990
+0.84 0.439 0.425 0.992 0.595 0.970
+0.85 0.474 0.440 0.983 0.608 0.928
+0.86 0.512 0.458 0.967 0.622 0.876
+0.87 0.581 0.498 0.938 0.650 0.783
+0.88 0.652 0.550 0.887 0.679 0.670
+0.89 0.708 0.618 0.781 0.690 0.526
+0.90 0.748 0.718 0.648 0.681 0.375
+0.91 0.751 0.802 0.531 0.639 0.275
+0.92 0.723 0.874 0.390 0.539 0.185
+0.93 0.681 0.924 0.254 0.399 0.114
+0.94 0.636 0.905 0.140 0.242 0.064
+0.95 0.610 1.000 0.060 0.114 0.025
+DONE 18:12:18

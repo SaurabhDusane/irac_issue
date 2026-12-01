@@ -140,7 +140,8 @@ R = R.copy(); R["rule"] = ["IF " + " AND ".join(name(f) for f in r.itemset) + f"
 R.drop(columns=["itemset"]).to_csv(f"out/contrast_rules_k{K}_{OUTCOME}.csv", index=False)
 mixed = iss[iss.split == "fit"].groupby("cocluster").dir.agg(lambda s: min((s > 0).sum(), (s < 0).sum()) >= 4)
 summary = dict(k=K, outcome=OUTCOME, soft_features="--hard" not in sys.argv, min_p=float(T.p.min()) if len(T) else None,
-               tests_p_below_0_01=int((T.p < 0.01).sum()) if len(T) else 0, outcome_label="placeholder: negation lexicon on the gold outcome predicate",
+               tests_p_below_0_01=int((T.p < 0.01).sum()) if len(T) else 0,
+               outcome_label={"lexicon": "negation lexicon on the gold outcome predicate", "kmeans": "2-means on outcome-predicate embeddings per co-cluster", "llm": "LLM: favourable/unfavourable to the party raising the issue"}[OUTCOME],
                fit_negative_share=float((iss[iss.split == "fit"].dir < 0).mean()),
                coclusters_with_both_outcomes=int(mixed.sum()), tests=len(T), rules=len(R),
                rules_single=int((R.rule.str.count(" AND ") == 0).sum()) if len(R) else 0,
