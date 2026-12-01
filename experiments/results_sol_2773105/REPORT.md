@@ -74,3 +74,20 @@ recall 64.8%. At τ 0.92: precision 87.4%, answers 18.5%.
 - `exp2/`: rules.jsonl (1,551 rules), val_summary.json, val_results.csv, test_summary.json, test_pairs.csv, split/merge logs, conflict summary
 - `exp3/`: outcome_labels.jsonl, contrast_k200_llm_summary.json, rule_review_k200_kmeans.(md|jsonl), reasoning.md, reasoning_score.json, reasoning_scored.json
 - logs: pipeline_2773105.log, exp3_2773105.log
+
+## Follow-up (Dec 1, judge: Claude 5.5 Haiku, no new grounding calls)
+
+Why does executable reasoning commit on only 24.5% of issues?
+
+| variant | decided | agrees with court (match / match or partial) |
+|---|---|---|
+| open world (UNKNOWN stays unknown) — as run on Sol | 24.5% | 49% / 92% |
+| closed world (UNKNOWN treated as FALSE, like an unproven fact) | 29.0% | 53% / 91% |
+| negation as failure: top rule does not fire ⇒ predict the opposite of its conclusion (142 issues) | — | 40% not comparable (retrieved rule is about another question); of the rest 16% match, 31% match or partial, **69% the court reached the rule's conclusion anyway** |
+
+Reading: when a rule "does not fire" because its conditions are not in the facts, the court
+usually *did* reach the rule's conclusion, i.e. the conditions were true in the case but are
+missing from the extracted material facts. The executable logic is not the weak point;
+**fact extraction is** (plus retrieval for ~40% of issues). Grounding conditions on the
+judgment text, or extracting facts per rule condition, is the next lever — not more
+permissive reasoning. Scripts: `exp3_contrast/closed_world.py`, `exp3_contrast/negation_as_failure.py`.
