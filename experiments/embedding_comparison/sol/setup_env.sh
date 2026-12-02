@@ -13,7 +13,7 @@ if ! conda env list | grep -q "^$ENV_NAME "; then
   mamba create -y -n "$ENV_NAME" python=3.12
 fi
 source activate "$ENV_NAME"
-pip install -U "vllm>=0.10.2" sentence-transformers networkx leidenalg igraph scikit-learn scipy pandas requests huggingface_hub
+pip install -U "vllm>=0.10.2" sentence-transformers networkx leidenalg igraph scikit-learn scipy pandas requests huggingface_hub pypdf
 python -c "import vllm, leidenalg, sentence_transformers; print('env ok, vllm', vllm.__version__)"
 
 hf download "$MODEL" --exclude "original/*" --exclude "metal/*"   # vLLM only needs the top-level weights
