@@ -68,9 +68,10 @@ def main(reasoning_path, rules_path, out_dir=None):
                    match_or_partial=(g["MATCH"] + g["PARTIAL"]) / n if n else None, mismatch=g["MISMATCH"] / n if n else None,
                    unknown_condition_share=sum(1 for a in R for x in a["analyses"] for v in x["grounding"].values() if v["value"] is None)
                    / max(1, sum(len(x["grounding"]) for a in R for x in a["analyses"])))
-    json.dump(summary, open(os.path.join(out_dir, "reasoning_score.json"), "w"), indent=1)
+    stem = os.path.splitext(os.path.basename(reasoning_path))[0]          # reasoning / reasoning_judgment
+    json.dump(summary, open(os.path.join(out_dir, f"{stem}_score.json"), "w"), indent=1)
     json.dump([dict(issue=R[k]["issue"], gold=R[k]["gold_conclusion"], label=by[k]) for k in by],
-              open(os.path.join(out_dir, "reasoning_scored.json"), "w"), indent=1)
+              open(os.path.join(out_dir, f"{stem}_scored.json"), "w"), indent=1)
     print(json.dumps(summary, indent=1))
 
 

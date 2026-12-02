@@ -56,6 +56,6 @@ tar -czf "sol_results_$TAG.tar.gz" \
   "logs/pipeline_$TAG.log" \
   ../exp3_contrast/out/outcome_labels.jsonl ../exp3_contrast/out/contrast_k200_llm_summary.json \
   ../exp3_contrast/out/contrast_rules_k200_llm.csv ../exp3_contrast/out/rule_review_k200_*.md \
-  ../exp3_contrast/out/rule_review_k200_*.jsonl ../exp3_contrast/out/reasoning.md ../exp3_contrast/out/reasoning.json \
+  ../exp3_contrast/out/rule_review_k200_*.jsonl ../exp3_contrast/out/reasoning_*.md ../exp3_contrast/out/reasoning_*.json \
   "logs/exp3_$TAG.log" 2>/dev/null || true
 echo "DONE -> experiments/embedding_comparison/sol_results_$TAG.tar.gz"

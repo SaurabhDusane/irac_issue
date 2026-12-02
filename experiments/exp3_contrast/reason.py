@@ -13,7 +13,10 @@ For one legal issue + its material facts:
      other side, the conditions it can contest (flips) and the rule's exceptions.
 
 usage (graph dir with rules.jsonl + assignments.csv, e.g. from the Sol run):
-  python reason.py <graph_dir> --val N      # N held-out train_val issues (gold facts + gold conclusion for comparison)
+  python reason.py <graph_dir> --val N [--judgment] [--tag T]
+        N held-out train_val issues (gold facts + gold conclusion for comparison); --judgment also
+        grounds conditions on the opening of the judgment (needs fetch_judgments.py); output
+        out/reasoning[_T].json / .md (T defaults to "judgment" with --judgment)
   python reason.py <graph_dir> --issue "<issue text>" --facts "<fact 1>|<fact 2>"
 """
 import json, os, random, re, sys
@@ -24,7 +27,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "embedding_comparison"))
 from generalize import parse                 # noqa: E402
-from llm import GEN_MODEL, chat, embed       # noqa: E402
+from llm import GEN_MODEL, WORKERS, chat, embed   # noqa: E402
 from load_data import DATA, load_emb, load_train  # noqa: E402
 from rule_engine import Rule, RuleError      # noqa: E402
 
@@ -32,7 +35,7 @@ GROUND = """Decide which conditions are established by the facts of a case.
 
 FACTS:
 {facts}
-
+{extra}
 CONDITIONS:
 {conds}
 
@@ -41,11 +44,22 @@ or UNKNOWN (the facts do not say). Quote or paraphrase the fact you rely on.
 Return ONLY JSON: {{"<condition name>": {{"value": "TRUE|FALSE|UNKNOWN", "evidence": "..."}} , ...}}"""
 
 
-def ground(rule_obj, rule_json, facts):
+def opening_of(doc_id):
+    """Opening of the judgment (header, history, facts, arguments): first 30% of the text,
+    at most 12k characters; empty if fetch_judgments.py has not downloaded it."""
+    p = os.path.join(HERE, "out", "judgments", f"{doc_id}.txt")
+    if not os.path.exists(p):
+        return ""
+    t = open(p).read()
+    return t[:min(12000, max(3000, int(0.3 * len(t))))]
+
+
+def ground(rule_obj, rule_json, facts, opening=""):
     conds = "\n".join(f"- {v}: {rule_json['predicates'].get(v, v.replace('_', ' '))}" for v in rule_obj.variables())
     for _ in range(3):
         try:
-            out = parse(chat([{"role": "user", "content": GROUND.format(facts="\n".join(f"- {f}" for f in facts), conds=conds)}],
+            extra = f"\nOPENING OF THE JUDGMENT:\n{opening}\n" if opening else ""
+            out = parse(chat([{"role": "user", "content": GROUND.format(facts="\n".join(f"- {f}" for f in facts), extra=extra, conds=conds)}],
                              max_tokens=4096))
             vals, ev = {}, {}
             for v in rule_obj.variables():
@@ -58,7 +72,7 @@ def ground(rule_obj, rule_json, facts):
     return {v: None for v in rule_obj.variables()}, {}
 
 
-def analyse(issue, facts, rules, C, issue_vec, k=3):
+def analyse(issue, facts, rules, C, issue_vec, k=3, opening=""):
     sims = C @ issue_vec
     out = []
     for ri in np.argsort(-sims)[:k]:
@@ -67,7 +81,7 @@ def analyse(issue, facts, rules, C, issue_vec, k=3):
             r = Rule.parse(rj["rule"])
         except RuleError:
             continue
-        vals, ev = ground(r, rj, facts)
+        vals, ev = ground(r, rj, facts, opening)
         res = r.evaluate(vals)
         unknown = [v for v in r.variables() if vals.get(v) is None]
         deciding = [v for v in unknown if r.evaluate({**vals, v: True}) != r.evaluate({**vals, v: False})] if res is None else []
@@ -120,23 +134,34 @@ def main(argv):
     graph_dir = argv[0]
     rules, C, E = load_rules(graph_dir)
     results, md = [], []
+    use_judgment = "--judgment" in argv
+    tag = argv[argv.index("--tag") + 1] if "--tag" in argv else ("judgment" if use_judgment else "")
     if "--val" in argv:
         n = int(argv[argv.index("--val") + 1])
         df = load_train()
         asg = pd.read_csv(f"{graph_dir}/assignments.csv", dtype={"subcommunity": str})
         val_rows = np.nonzero((asg.split == "val").values)[0]
-        for i in random.Random(0).sample(val_rows.tolist(), n):
+        picks = random.Random(0).sample(val_rows.tolist(), min(n, len(val_rows)))
+
+        def one(i):
             g = json.load(open(os.path.join(DATA, "train", f"{df.doc_id[i]}.json")))["issues"][df.issue_no[i] - 1]
-            a = analyse(g["legal_issue"], g.get("material_facts") or [], rules, C, E[i])
-            a["gold_conclusion"] = g.get("conclusion"); results.append(a); md.append(to_markdown(a, g.get("conclusion")))
+            a = analyse(g["legal_issue"], g.get("material_facts") or [], rules, C, E[i],
+                        opening=opening_of(df.doc_id[i]) if use_judgment else "")
+            a["node_id"] = df.node_id[i]; a["gold_conclusion"] = g.get("conclusion")
+            return a
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(WORKERS) as ex:
+            results = list(ex.map(one, picks))
+        md = [to_markdown(a, a["gold_conclusion"]) for a in results]
     else:
         issue = argv[argv.index("--issue") + 1]
         facts = argv[argv.index("--facts") + 1].split("|") if "--facts" in argv else []
         vec = embed([issue], "gcp-deepmind/gemini-embedding-001")[0]
         a = analyse(issue, facts, rules, C, vec); results.append(a); md.append(to_markdown(a))
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    json.dump(results, open(os.path.join(HERE, "out", "reasoning.json"), "w"), indent=1)
-    open(os.path.join(HERE, "out", "reasoning.md"), "w").write(f"# Issue-level IRAC reasoning (generator: {GEN_MODEL})\n\n" + "\n---\n".join(md))
+    suffix = f"_{tag}" if tag else ""
+    json.dump(results, open(os.path.join(HERE, "out", f"reasoning{suffix}.json"), "w"), indent=1)
+    open(os.path.join(HERE, "out", f"reasoning{suffix}.md"), "w").write(f"# Issue-level IRAC reasoning (generator: {GEN_MODEL})\n\n" + "\n---\n".join(md))
     print("\n---\n".join(md[:2]))
 
 
