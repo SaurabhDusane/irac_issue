@@ -66,3 +66,26 @@ Note: gpt-oss judges "match" far more leniently than Claude Haiku did on the ear
 `exp2/` rules.jsonl (1,397), val_summary.json, val_results.csv, test_summary.json, test_pairs.csv,
 split/merge logs, conflicts · `exp3/` contrast + rule review, reasoning_{facts,judgment}.(json|md),
 *_score.json, *_scored.json · logs.
+
+## Lowering rules into runnable, independently checkable Prolog (`exp3_contrast/to_prolog.py`)
+
+Following the teaching example (`exp3/prolog/teaching_example_yusuf.pl`: the favourable result is
+derived from verified premises; removing one premise blocks it), every rule retrieved for the 500
+held-out issues was lowered to a Prolog clause over a case argument, and every condition grounded
+TRUE from facts + judgment opening became a Prolog fact (FALSE / UNKNOWN: no fact, closed world).
+
+| | |
+|---|---|
+| rule applications (500 issues × 3 rules) | 1,500 (624 distinct rules, 2,367 facts) |
+| conclusions derived by SWI-Prolog | 390 |
+| conclusions derived by our Python engine (closed world) | 390 |
+| **agreement** | **100%** (0 disagreements, no Prolog errors) |
+
+So each conclusion can be re-derived by a standard logic engine from the listed premises, separately
+from the LLM that grounded them. Files: `exp3/prolog/rules_and_facts.pl` (runnable),
+`prolog_examples.md` (worked examples with evidence and the court's conclusion), `prolog_check.json`.
+
+Gap to the teaching example: our rules are propositional over one case argument; the example is
+relational (Plaintiff, Defendant, Lot, Deed) and separates claims, verified evidence and reviewed
+assessments. Lifting predicates to typed arguments and tagging each premise by its source
+(claim / evidence / assessment) is the next step toward that form.
