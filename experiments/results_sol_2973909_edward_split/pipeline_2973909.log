@@ -1,0 +1,214 @@
+{
+ "model": "gemini-001",
+ "threshold": 0.9,
+ "algorithm": "leiden",
+ "resolution": 1.0,
+ "sub_resolution": 2.0,
+ "train_fit_only": true,
+ "nodes": 15151,
+ "held_out_val_issues": 3817,
+ "edges": 22249,
+ "subcommunities_ge3": 756,
+ "issues_in_subcommunities_ge3": 5853,
+ "residual_isolated": 7942,
+ "residual_share": 0.5241898224539634,
+ "modularity": 0.875201748238335,
+ "communities": 1025,
+ "community_size_median": 2.0,
+ "community_size_max": 360,
+ "communities_split": 36,
+ "mean_sub_modularity": 0.5295307942993763,
+ "subcommunities_ge2": 1415,
+ "subcommunity_size_median": 3.0,
+ "subcommunity_size_max": 61,
+ "issues_in_subcommunities_ge5": 4851
+}
+== 1/5 rules for subcommunities >= 3 00:45:16
+756 clusters, 0 already done, 756 to run
+progress 50/756
+progress 100/756
+progress 150/756
+progress 200/756
+progress 250/756
+progress 300/756
+progress 350/756
+progress 400/756
+progress 450/756
+progress 500/756
+progress 550/756
+progress 600/756
+progress 650/756
+progress 700/756
+progress 750/756
+{"clusters": 756, "ok": 756, "coherence": {"high": 686, "medium": 53, "low": 17}, "mean_covered_share": 0.8938959017266785}
+== 2/5 split mixed clusters + add pairs 01:08:41
+keep 686 high-coherence rules; re-partition 70 clusters; add 659 pairs
+{"clusters": 1455, "kept": 686, "from_splits": 110, "pairs": 659, "split_into_mean": 1.5714285714285714, "issues_dropped_to_singletons": 106}
+1455 clusters, 686 already done, 769 to run
+progress 700/1455
+progress 750/1455
+progress 800/1455
+progress 850/1455
+progress 900/1455
+progress 950/1455
+progress 1000/1455
+progress 1050/1455
+progress 1100/1455
+progress 1150/1455
+progress 1200/1455
+progress 1250/1455
+progress 1300/1455
+progress 1350/1455
+progress 1400/1455
+progress 1450/1455
+{"clusters": 1455, "ok": 1455, "coherence": {"high": 1430, "medium": 16, "low": 9}, "mean_covered_share": 0.9580122509111466}
+== 3/5 merge duplicate rules 01:23:40
+1455 rules, 1000 candidate pairs (centroid sim >= 0.88)
+{
+ "rules": 1455,
+ "candidate_pairs": 1000,
+ "relation": {
+  "REFINEMENT": 438,
+  "DIFFERENT": 322,
+  "CONFLICT": 144,
+  "SAME": 96
+ },
+ "conflict_explanation": {
+  "DOCTRINAL_SHIFT": 125,
+  "DISTINCTION": 16,
+  "INCONSISTENT": 3
+ }
+}
+merged 79 rules into 21
+1397 clusters, 1376 already done, 21 to run
+{"clusters": 1397, "ok": 1397, "coherence": {"high": 1372, "medium": 16, "low": 9}, "mean_covered_share": 0.9589635978261473}
+== 4/5 validation (train_val) 01:31:19
+1397 rules; 3817 val issues; k=3; tau=0.9; gen=openai/gpt-oss-120b; judge=openai/gpt-oss-120b
+{
+ "graph": "out/graph_gemini-001_0.9v2_fit",
+ "rules": 1397,
+ "val_issues": 3817,
+ "tau": 0.9,
+ "k": 3,
+ "gen_model": "openai/gpt-oss-120b",
+ "judge_model": "openai/gpt-oss-120b",
+ "assigned": 1941,
+ "assigned_share": 0.5085145402148284,
+ "rule_match": {
+  "top1_same_point": 0.2685354990830495,
+  "top1_same_or_related": 0.6245742729892586,
+  "hit_at_3": 0.34293948126801155,
+  "at_tau": {
+   "accuracy": 0.6730416557505895,
+   "precision": 0.44255538382277176,
+   "recall": 0.8380487804878048,
+   "f1": 0.5792312879298719,
+   "predicted_share": 0.5085145402148284
+  },
+  "assigned_precision": 0.44255538382277176
+ },
+ "outcome_rule": {
+  "n": 1941,
+  "right_in_substance": 0.8227717671303452,
+  "exact": 0.3019062339000515
+ },
+ "outcome_precedent": {
+  "n": 1941,
+  "right_in_substance": 0.8583204533745492,
+  "exact": 0.37248840803709427
+ },
+ "by_coherence": {
+  "high": {
+   "n": 3779,
+   "top1_same_point": 0.2677957131516274,
+   "right_in_substance": 0.8239583333333333
+  },
+  "low": {
+   "n": 10,
+   "top1_same_point": 0.4,
+   "right_in_substance": 0.6
+  },
+  "medium": {
+   "n": 28,
+   "top1_same_point": 0.32142857142857145,
+   "right_in_substance": 0.75
+  }
+ }
+}
+== 5/5 test applicability 02:41:20
+1397 rules; 1155 test issues x k=3: 3465 pairs, 3465 to judge
+judged 200
+judged 400
+judged 600
+judged 800
+judged 1000
+judged 1200
+judged 1400
+judged 1600
+judged 1800
+judged 2000
+judged 2200
+judged 2400
+judged 2600
+judged 2800
+judged 3000
+judged 3200
+judged 3400
+{
+ "model": "gemini-001",
+ "rules": 1397,
+ "k": 3,
+ "overall": {
+  "n_issues": 1155,
+  "precision_at_1": 0.3948051948051948,
+  "precision_at_1_incl_partial": 0.5264069264069264,
+  "precision_at_3": 0.2753246753246753,
+  "hit_at_3": 0.5307359307359307,
+  "hit_at_3_incl_partial": 0.6779220779220779
+ },
+ "by_year": {
+  "2023": {
+   "n_issues": 386,
+   "precision_at_1": 0.44041450777202074,
+   "precision_at_1_incl_partial": 0.5803108808290155,
+   "precision_at_3": 0.30310880829015546,
+   "hit_at_3": 0.5544041450777202,
+   "hit_at_3_incl_partial": 0.7176165803108808
+  },
+  "2024": {
+   "n_issues": 449,
+   "precision_at_1": 0.36302895322939865,
+   "precision_at_1_incl_partial": 0.48775055679287305,
+   "precision_at_3": 0.2650334075723831,
+   "hit_at_3": 0.5256124721603563,
+   "hit_at_3_incl_partial": 0.6636971046770601
+  },
+  "2025": {
+   "n_issues": 320,
+   "precision_at_1": 0.384375,
+   "precision_at_1_incl_partial": 0.515625,
+   "precision_at_3": 0.25625,
+   "hit_at_3": 0.509375,
+   "hit_at_3_incl_partial": 0.65
+  }
+ },
+ "routing_note": "predict 'a rule applies' when top-1 similarity >= tau; gold = judge labels the top-1 rule APPLIES"
+}
+tau  acc   prec  rec   f1    answered
+0.80 0.395 0.395 1.000 0.566 1.000
+0.81 0.395 0.395 1.000 0.566 1.000
+0.82 0.397 0.396 1.000 0.567 0.997
+0.83 0.403 0.398 1.000 0.569 0.992
+0.84 0.419 0.404 0.991 0.574 0.969
+0.85 0.460 0.421 0.985 0.590 0.923
+0.86 0.505 0.442 0.965 0.606 0.862
+0.87 0.579 0.483 0.934 0.637 0.764
+0.88 0.671 0.552 0.890 0.681 0.637
+0.89 0.704 0.599 0.759 0.669 0.500
+0.90 0.757 0.711 0.647 0.677 0.359
+0.91 0.753 0.788 0.513 0.622 0.257
+0.92 0.732 0.861 0.382 0.529 0.175
+0.93 0.706 0.926 0.276 0.426 0.118
+0.94 0.655 0.913 0.138 0.240 0.060
+0.95 0.628 1.000 0.057 0.108 0.023
+DONE 02:52:43

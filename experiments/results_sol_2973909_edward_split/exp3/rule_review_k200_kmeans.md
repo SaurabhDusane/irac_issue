@@ -1,0 +1,137 @@
+# Contrast-rule review (openai/gpt-oss-120b)
+
+- DECIDING: 56
+- TOPICAL: 11
+
+## DECIDING
+
+- IF material corroboration absent THEN NEGATIVE outcome (n=13, conf 0.92) — The absence of material corroboration is a legally recognized ground for granting acquittal or setting aside a conviction.
+  - executable: IF `material_corroboration_absent(case)` THEN `negative_outcome(case)`
+- IF medical evidence corroborates eyewitnesses THEN NEGATIVE outcome (n=9, conf 1.00) — Corroboration of eyewitness testimony by medical evidence is treated as a substantive basis for affirming guilt, so it is a legally meaningful reason for a negative outcome.
+  - executable: IF `medical_evidence_corroborates_eyewitnesses` THEN `negative_outcome`
+- IF no prima facie basis THEN POSITIVE outcome (n=13, conf 0.85) — Lack of a prima facie case is a recognized legal ground for courts to quash criminal proceedings under the Criminal Procedure Code.
+  - executable: IF `no_prima_facie_basis(case)` THEN `positive_outcome(case)`
+- IF prior judgment final THEN NEGATIVE outcome (n=32, conf 0.91) — The finality of a prior judgment is a legal ground (res judicata) that justifies a negative outcome such as dismissal or denial of relief.
+  - executable: IF `prior_judgment_final(case)` THEN `negative_outcome(case)`
+- IF buyer failed to complete within applicable period AND purchaser failed required payments THEN POSITIVE outcome (n=13, conf 1.00) — Failure to complete the contract on time and failure to make required payments are substantive grounds for the court to refuse specific performance.
+  - executable: IF `buyer_failed_to_complete_within_applicable_period AND purchaser_failed_required_payments` THEN `deny_specific_performance`
+- IF material witness accounts contradict each other THEN NEGATIVE outcome (n=11, conf 1.00) — Contradictory material witness testimonies undermine proof beyond reasonable doubt, which is a legal ground for acquittal or setting aside a conviction.
+  - executable: IF `material_witness_accounts_contradict` THEN `outcome_is_negative`
+- IF same issue reasserted THEN NEGATIVE outcome (n=24, conf 0.96) — Re‑assertion of an issue already decided is a legal ground (res judicata/issue estoppel) that causes the court to dismiss the claim.
+  - executable: IF `same_issue_reasserted(case)` THEN `negative_outcome(case)`
+- IF members armed with weapons THEN POSITIVE outcome (n=12, conf 1.00) — Armed status is treated as an aggravating factor that legally justifies the harsher convictions listed in the POSITIVE outcomes.
+  - executable: IF `members_armed_with_weapons(case)` THEN `aggravated_conviction(case)`
+- IF appellate review found trial reasons unsustainable THEN NEGATIVE outcome (n=15, conf 1.00) — The condition that the appellate court finds the trial court's reasons unsustainable is a legally relevant justification for overturning an acquittal.
+  - executable: IF `appellate_review_finds_trial_reasons_unsustainable` THEN `appellate_reverses_acquittal`
+- IF state law regulates land and acquisition AND legislative competence challenge THEN NEGATIVE outcome (n=6, conf 1.00) — The presence of a legislative‑competence challenge to a state law that regulates land/acquisition is the legal reason courts uphold the legislature’s competence (negative outcome).
+  - executable: IF `state_law_regulates_land_and_acquisition(state, law) and legislative_competence_challenge(petitioner, law)` THEN `court_finds_state_legislature_competent(state, law)`
+- IF participants armed and jointly assaulted victim THEN POSITIVE outcome (n=15, conf 0.93) — Being armed and jointly assaulting the victim establishes the common‑intention element required for convictions such as murder, culpable homicide or rioting, so the condition is a legal reason for the positive outcomes.
+  - executable: IF `participants_armed(participants) and jointly_assaulted_victim(participants, victim)` THEN `positive_outcome(case)`
+- IF mining prohibition is in force THEN POSITIVE outcome (n=16, conf 0.81) — The existence of a legally enforceable mining prohibition is the substantive legal basis that drives the courts to issue the listed positive outcomes.
+  - executable: IF `mining_prohibition_in_force` THEN `positive_outcome`
+- IF measure is in protected schedule THEN NEGATIVE outcome (n=18, conf 0.89) — In Indian constitutional law, inclusion of a measure in a protected schedule (e.g., the Ninth Schedule) is a substantive legal ground that bars fundamental‑rights challenges, leading to a negative outcome for the challenge.
+  - executable: IF `protected_schedule(measure)` THEN `law_upheld_against_fundamental_rights_challenge(measure)`
+- IF delayed special leave appeal THEN NEGATIVE outcome (n=17, conf 0.88) — The presence of a delay in filing a special leave appeal is a legally recognised ground that leads courts to dismiss the appeal or deny relief, making it a decisive factor for a negative outcome.
+  - executable: IF `delayed_special_leave_appeal(app)` THEN `negative_outcome(app)`
+- IF notice validity ground not raised below THEN POSITIVE outcome (n=20, conf 0.90) — The failure to raise the notice‑validity ground in lower courts is a procedural reason that the Supreme Court uses to decide the case in favour of the opposite party.
+  - executable: IF `notice_validity_ground_not_raised_below(case)` THEN `positive_outcome(case)`
+- IF statute[limitation act] THEN NEGATIVE outcome (n=20, conf 0.90) — The presence of the Limitation Act is a legal ground that determines the court’s negative rulings on delay and limitation matters.
+  - executable: IF `involves_limitation_act(case)` THEN `outcome_is_negative(case)`
+- IF amendment raises issue for decision THEN POSITIVE outcome (n=11, conf 1.00) — The condition that an amendment raises an issue for decision is a legal reason courts use to allow the amendment, leading to the positive outcomes observed.
+  - executable: IF `amendment_raises_issue_for_decision(case)` THEN `positive_outcome(case)`
+- IF concurrent factual findings THEN POSITIVE outcome (n=15, conf 0.87) — The presence of concurrent factual findings is a legally recognized ground for the Supreme Court to refrain from interfering, making it a decisive reason for the positive outcome.
+  - executable: IF `concurrent_factual_findings(case)` THEN `positive_outcome(case)`
+- IF husband authorized adoption THEN NEGATIVE outcome (n=12, conf 1.00) — The husband's authorization of adoption is a legal basis that leads courts to treat the adopted child as the husband's issue, thereby producing the listed adverse inheritance outcomes.
+  - executable: IF `husband_authorized_adoption` THEN `negative_outcome`
+- IF plea absent from lower court proceedings THEN POSITIVE outcome (n=18, conf 1.00) — The absence of a plea in lower‑court proceedings is a recognized procedural ground that courts use to refuse consideration of that plea, leading to a positive (i.e., appeal‑dismissal) outcome.
+  - executable: IF `plea_absent_from_lower_court(plea, case)` THEN `positive_outcome(case)`
+- IF widow adoption case THEN NEGATIVE outcome (n=13, conf 1.00) — The presence of a widow‑adoption scenario is a legal factor that determines why courts deny the widow full ownership and favor other heirs.
+  - executable: IF `widow_adoption_case` THEN `negative_outcome`
+- IF amendment application in pending suit THEN POSITIVE outcome (n=20, conf 0.85) — The presence of an amendment application in a pending suit is a legally recognized ground that leads courts to permit the amendment.
+  - executable: IF `amendment_application_in_pending_suit(suit_id)` THEN `court_allows_amendment(suit_id)`
+- IF surrounding evidence insufficient THEN NEGATIVE outcome (n=15, conf 0.87) — Insufficient surrounding evidence is a recognized legal ground for granting acquittal or setting aside a conviction under the benefit‑of‑doubt principle.
+  - executable: IF `insufficient_surrounding_evidence(case)` THEN `negative_outcome(case)`
+- IF trial view reasonably supported THEN NEGATIVE outcome (n=15, conf 0.93) — The condition that the trial court's view is reasonably supported is used by higher courts as a legal justification to uphold acquittals or set aside convictions.
+  - executable: IF `trial_view_reasonably_supported` THEN `negative_outcome`
+- IF ocular evidence unreliable THEN NEGATIVE outcome (n=15, conf 0.87) — Unreliability of ocular (eye‑witness) evidence is treated by the Supreme Court as a substantive ground to overturn a conviction and grant acquittal.
+  - executable: IF `ocular_evidence_unreliable(case)` THEN `negative_outcome(case)`
+- IF claimant pleads or proves readiness only for less than contract requires THEN POSITIVE outcome (n=9, conf 1.00) — The court’s decision is based on the legal principle that a party’s willingness to perform only a part of the contractual obligations is a sufficient ground to deny enforcement or to rule against that party.
+  - executable: IF `claimant_ready_for_less_than_required(claimant, contract)` THEN `court_favors_other_party(case)`
+- IF required offense allegation absent THEN POSITIVE outcome (n=11, conf 0.82) — The absence of a required statutory offense allegation is a recognized legal ground for quashing criminal proceedings in Supreme Court jurisprudence.
+  - executable: IF `required_offense_allegation_absent(case)` THEN `positive_outcome(case)`
+- IF widow adoption without husbands authority THEN NEGATIVE outcome (n=13, conf 0.92) — The lack of the deceased husband's authority for a widow's adoption is a legal ground that causes courts to impose adverse inheritance consequences.
+  - executable: IF `is_widow(w) and adopts(w, c) and not consent_obtained(w, c)` THEN `negative_inheritance_consequence(c)`
+- IF new contention not pleaded below THEN POSITIVE outcome (n=11, conf 1.00) — The lack of a prior pleading is a recognized legal ground for courts to refuse fresh issues, directly causing the positive outcome.
+  - executable: IF `new_contention_not_pleaded_below(case)` THEN `positive_outcome(case)`
+- IF prior factual issue determined THEN NEGATIVE outcome (n=34, conf 0.88) — The presence of a previously decided factual issue is a legal ground (issue preclusion) that causes the court to issue a negative ruling such as barring relitigation.
+  - executable: IF `prior_factual_issue_determined(case)` THEN `res_judicata_applies(case)`
+- IF limitation issue not raised in lower courts THEN POSITIVE outcome (n=11, conf 1.00) — The failure to raise a limitation defence in lower courts is a legally recognised ground that courts treat as a reason to set aside earlier judgments, leading to a positive outcome for the party raising it.
+  - executable: IF `limitation_not_raised_in_lower_courts(case)` THEN `positive_outcome(case)`
+- IF legally acceptable explanation THEN NEGATIVE outcome (n=11, conf 0.91) — The presence of a legally acceptable explanation is used by the courts as a substantive reason to grant condonation or uphold related negative rulings.
+  - executable: IF `legally_acceptable_explanation(case)` THEN `negative_outcome(case)`
+- IF no credible proof of hostile possession THEN POSITIVE outcome (n=14, conf 1.00) — The lack of credible proof of hostile possession is the legal basis for courts to reject adverse‑possession‑type claims, leading to the positive outcomes listed.
+  - executable: IF `no_credible_proof_of_hostile_possession(party)` THEN `positive_outcome(case)`
+- IF valid widow adoption THEN NEGATIVE outcome (n=15, conf 0.87) — A valid adoption by a widow is a legal ground that directly causes courts to limit the widow's inheritance rights, producing the negative outcomes listed.
+  - executable: IF `valid_widow_adoption(widow, child)` THEN `negative_outcome(widow, child)`
+- IF substantial delay THEN NEGATIVE outcome (n=13, conf 0.85) — Substantial delay is treated as a substantive ground for denying relief, making it a deciding factor for negative outcomes.
+  - executable: IF `substantial_delay(case)` THEN `negative_outcome(case)`
+- IF alleged participation is not reliably established THEN NEGATIVE outcome (n=28, conf 0.75) — The lack of reliable proof of the accused's participation is a legal ground that directly leads courts to set aside convictions or acquit, making it a deciding factor.
+  - executable: IF `alleged_participation_not_reliably_established(case)` THEN `negative_outcome(case)`
+- IF prolonged delay since offence THEN POSITIVE outcome (n=10, conf 1.00) — Prolonged delay is a recognized legal ground for granting relief, so it directly causes the positive outcomes observed.
+  - executable: IF `prolonged_delay_since_offence` THEN `positive_outcome`
+- IF vital issue directly and substantially in issue THEN NEGATIVE outcome (n=17, conf 1.00) — The presence of a vital issue that is directly and substantially in dispute is a legal reason courts apply doctrines like res judicata, leading to a negative outcome.
+  - executable: IF `vital_issue_directly_and_substantially_in_issue(case)` THEN `negative_outcome(case)`
+- IF accused role evidence is inconclusive on aggravating act THEN NEGATIVE outcome (n=16, conf 0.88) — The lack of conclusive evidence on the accused's role in the aggravating act is a legal ground that obliges the court to dismiss the conviction or acquit, making it a decisive reason for the negative outcome.
+  - executable: IF `accused_role_evidence_inconclusive_on_aggravating_act` THEN `negative_outcome`
+- IF corroboration was unreliable THEN NEGATIVE outcome (n=17, conf 0.82) — Unreliable corroboration is treated by the Court as a substantive reason to dismiss the prosecution’s case, leading to acquittal or setting aside of a conviction.
+  - executable: IF `corroboration_unreliable` THEN `negative_outcome`
+- IF legislative competence appeal THEN NEGATIVE outcome (n=5, conf 1.00) — The pattern links the presence of a legislative‑competence challenge to the court’s decision to uphold the legislature’s competence, making the condition a legal reason for the negative outcome.
+  - executable: IF `legislative_competence_appeal(case)` THEN `court_upholds_legislative_competence(case)`
+- IF operator activity causes pollution harm THEN POSITIVE outcome (n=11, conf 0.91) — Pollution harm caused by an operator is a legally recognized ground that triggers the Court to order remedial environmental measures.
+  - executable: IF `causes_pollution_harm(operator, activity)` THEN `impose_remedial_measures(operator)`
+- IF legislative competence challenge THEN NEGATIVE outcome (n=5, conf 1.00) — The presence of a legislative‑competence challenge is the legal reason the Court dismisses the challenge and upholds the legislature’s power.
+  - executable: IF `legislative_competence_challenge(case)` THEN `negative_outcome(case)`
+- IF time barred appeal THEN NEGATIVE outcome (n=17, conf 0.76) — The time‑barred status of an appeal is a substantive legal ground that the Supreme Court of India routinely uses to deny relief, making it a deciding factor for the negative outcome.
+  - executable: IF `time_barred(appeal)` THEN `negative_outcome(decision)`
+- IF remaining evidence inconclusive AND prosecution has not proved guilt beyond reasonable doubt THEN NEGATIVE outcome (n=10, conf 1.00) — The pattern captures the fundamental legal requirement that a conviction cannot stand when the prosecution’s evidence is inconclusive and fails to meet the standard of proof beyond reasonable doubt.
+  - executable: IF `remaining_evidence_inconclusive and prosecution_failed_to_prove_guilt_beyond_reasonable_doubt` THEN `negative_outcome`
+- IF possession decree in execution THEN NEGATIVE outcome (n=15, conf 0.87) — The existence of a possession decree that is being executed is the legal basis for the listed adverse consequences, so the condition is a reason for the negative outcome.
+  - executable: IF `possession_decree_in_execution(case)` THEN `negative_outcome(case)`
+- IF no legal title to claimed property THEN POSITIVE outcome (n=10, conf 1.00) — The lack of a legal title to the claimed property is the legal basis that leads courts to dismiss the claim or declare lack of jurisdiction, which are the positive outcomes observed.
+  - executable: IF `no_legal_title_to_claimed_property` THEN `positive_outcome`
+- IF state law regulates land and acquisition AND legislative competence challenge THEN NEGATIVE outcome (n=5, conf 1.00) — The presence of a legislative‑competence challenge to a state law on land/acquisition is the legal reason the courts uphold the law, producing a negative outcome.
+  - executable: IF `state_law_regulates_land_and_acquisition and legislative_competence_challenge` THEN `negative_outcome`
+- IF female hindu possessed property when law changed THEN POSITIVE outcome (n=11, conf 1.00) — The fact that a Hindu woman already possessed the property when the amendment took effect is a statutory ground that courts use to grant her full ownership, so it is a legally meaningful reason for the positive outcome.
+  - executable: IF `female_hindu(person) and possessed_property_at_change(person, property)` THEN `positive_outcome(person, property)`
+- IF sudden unpremeditated fight THEN NEGATIVE outcome (n=11, conf 1.00) — The presence of a sudden, unpremeditated fight is used by the courts as a substantive reason to mitigate liability, leading to reduced charges or lighter sentences.
+  - executable: IF `sudden_unpremeditated_fight(case)` THEN `negative_outcome(case)`
+- IF mining poses material human or ecological risks THEN POSITIVE outcome (n=8, conf 1.00) — The Supreme Court treats material human or ecological risks from mining as a legal ground for ordering protective or remedial measures.
+  - executable: IF `mining_poses_material_human_or_ecological_risks(mining)` THEN `court_orders_positive_outcome(mining)`
+- IF purchaser proved readiness and ability to perform THEN NEGATIVE outcome (n=25, conf 0.80) — Readiness and ability of the purchaser is a legally recognized ground for courts to order specific performance.
+  - executable: IF `purchaser_proved_readiness_and_ability` THEN `court_grants_specific_performance`
+- IF participation in attack THEN POSITIVE outcome (n=14, conf 0.93) — Participation in an attack is a legally recognised basis (common intention/rioting) for courts to impose severe criminal liability such as murder, culpable homicide with common intention, armed rioting or a death sentence.
+  - executable: IF `participated_in_attack(person)` THEN `severe_culpability(person)`
+- IF plaintiff not continuously ready willing THEN POSITIVE outcome (n=8, conf 1.00) — The plaintiff's failure to be continuously ready and willing is a recognized legal ground that directly leads courts to refuse relief such as specific performance or part performance, which explains the positive outcomes.
+  - executable: IF `plaintiff_not_continuously_ready_willing(plaintiff)` THEN `positive_outcome(case)`
+- IF objection to execution of property decree THEN NEGATIVE outcome (n=12, conf 0.92) — An objection to the execution of a property decree is a substantive ground that courts rely on to deny or limit enforcement, so it is a legally meaningful reason for the negative outcome.
+  - executable: IF `objection_to_execution_of_property_decree(case)` THEN `negative_outcome(case)`
+- IF stranger obstruction known THEN NEGATIVE outcome (n=12, conf 0.92) — The Court treats a known obstruction by a third‑party (stranger) as a substantive ground that triggers adverse procedural consequences, so the condition is a legally meaningful reason for the negative outcomes.
+  - executable: IF `stranger_obstruction_known(case)` THEN `negative_outcome(case)`
+
+## TOPICAL
+
+- IF statute[penal code] THEN NEGATIVE outcome (n=16, conf 0.88) — The presence of a penal code statute merely identifies the type of case, not a legal reason for the acquittal or conviction being set aside.
+- IF claimant sought delay condonation THEN NEGATIVE outcome (n=13, conf 0.92) — The condition merely flags cases where a claimant seeks delay condonation; it does not itself constitute a legal reason for the negative outcome.
+- IF civil suit amendment application THEN POSITIVE outcome (n=20, conf 0.85) — The presence of a civil suit amendment application merely identifies the type of request, not a legally substantive reason that compels a positive outcome.
+- IF same proceeding stage THEN NEGATIVE outcome (n=35, conf 0.91) — The condition "same proceeding stage" merely characterises the procedural context and does not itself constitute a legal ground for the negative outcomes observed.
+- IF pleading amendment motion THEN POSITIVE outcome (n=21, conf 0.86) — The presence of a pleading amendment motion merely identifies the type of case, not a legally substantive reason that drives the court to a positive outcome.
+- IF written statement amendment application THEN POSITIVE outcome (n=13, conf 0.92) — The presence of a written‑statement amendment application merely identifies the type of proceeding, not the legal justification that leads the court to grant the amendment.
+- IF delay condonation application THEN NEGATIVE outcome (n=17, conf 0.82) — The existence of a delay condonation application merely identifies the type of proceeding and is not a substantive legal reason for the court's negative outcome.
+- IF supreme court heard appellant THEN POSITIVE outcome (n=26, conf 0.81) — The condition merely notes that the Supreme Court heard the appellant, which identifies a case type but does not constitute a legal reason for the positive outcome.
+- IF appeal delay condonation proceeding THEN NEGATIVE outcome (n=21, conf 0.86) — The condition merely identifies a type of proceeding (appeal delay condonation) rather than providing a substantive legal reason for the negative outcome.
+- IF plaint amendment application THEN POSITIVE outcome (n=20, conf 0.80) — The presence of a plaint amendment application merely identifies the procedural context, not a substantive legal reason for the court's positive decision.
+- IF statute[civil procedure code] AND same cause of action THEN NEGATIVE outcome (n=10, conf 1.00) — The condition merely identifies cases involving the CPC and a same cause of action, but it is not itself the legal reason courts deny amendment or bar the claim.
+
+## WRONG
+
+
