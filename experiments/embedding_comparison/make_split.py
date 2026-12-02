@@ -1,7 +1,10 @@
 """Hold out train_val cases (by CASE, so all issues of a case stay together).
 
   python make_split.py                      # PLACEHOLDER: 700 random train cases (seed 42)
-  python make_split.py --from <file>        # use the team's list (one doc_id per line, or a CSV with a doc_id column)
+  python make_split.py --from <file>        # use the team's list (one doc_id per line, or a CSV with a doc_id column;
+                                            # a case_splits.csv with a "subset" column keeps subset == "validation")
+  Current split: splits/team_edward/case_splits.csv (1,334 validation cases, seed 42, 20%);
+  the earlier 700-case placeholder is kept as splits/train_val_cases_placeholder700.txt
 
 Writes splits/train_val_cases.txt (doc ids) and splits/split_summary.json.
 Everything downstream (build_graph --exclude, generalize, refine) only sees
@@ -24,7 +27,10 @@ def main(argv):
     if "--from" in argv:
         src = argv[argv.index("--from") + 1]
         if src.endswith(".csv"):
-            val = pd.read_csv(src, dtype=str).doc_id.str.strip().tolist()
+            c = pd.read_csv(src, dtype=str)
+            if "subset" in c:                     # team manifest: case_splits.csv (subset = graph / validation / test)
+                c = c[c.subset == "validation"]
+            val = c.doc_id.str.strip().tolist()
         else:
             val = [l.strip() for l in open(src) if l.strip()]
         unknown = sorted(set(val) - set(cases))
