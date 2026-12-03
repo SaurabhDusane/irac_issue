@@ -4,7 +4,8 @@
 #     bash experiments/embedding_comparison/sol/run_all.sh
 # Resumable: if the job dies, resubmit and every stage continues from its cached output.
 #
-# Optional env: RUN_EXP3=1 (also run Experiment 3 LLM steps on the same server),
+# Optional env: MODE=exp2_prolog (only: Exp 2 rules as Prolog on all validation issues, reusing built rules),
+#               RUN_EXP3=1 (also run Experiment 3 LLM steps on the same server),
 #               MODEL (default openai/gpt-oss-120b), PORT (8000), WORKERS (32),
 #               ENV_NAME (irac), HF_HOME (/scratch/$USER/hf_cache), SKIP_ENV=1 if you activate the env yourself
 set -euo pipefail
@@ -37,6 +38,15 @@ curl -s --noproxy '*' "http://localhost:$PORT/v1/models" >/dev/null || { echo "v
 export LLM_API_BASE="http://localhost:$PORT/v1" GEN_MODEL="$MODEL" JUDGE_MODEL="$MODEL"
 export WORKERS=${WORKERS:-32} NO_PROXY="localhost,127.0.0.1,${NO_PROXY:-}" no_proxy="localhost,127.0.0.1,${no_proxy:-}"
 echo "== LLM check"; python llm.py
+
+if [ "${MODE:-all}" = "exp2_prolog" ]; then
+  echo "== Exp 2 rules as Prolog on all validation issues (MODE=exp2_prolog: pipeline and Exp 3 skipped)"
+  bash sol/run_exp2_prolog.sh 2>&1 | tee "logs/exp2_prolog_$TAG.log"
+  tar -czf "sol_results_exp2_prolog_$TAG.tar.gz" ../exp3_contrast/out/exp2_prolog ../exp3_contrast/out/reasoning_exp2_all.json \
+      ../exp3_contrast/out/reasoning_exp2_all.md "logs/exp2_prolog_$TAG.log" 2>/dev/null || true
+  echo "DONE -> experiments/embedding_comparison/sol_results_exp2_prolog_$TAG.tar.gz"
+  exit 0
+fi
 
 echo "== pipeline"
 bash sol/run_fit_pipeline.sh 2>&1 | tee "logs/pipeline_$TAG.log"

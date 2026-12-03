@@ -11,6 +11,7 @@ the reference is our engine's closed-world evaluation (UNKNOWN -> FALSE). Every 
 predicate is declared dynamic so an absent fact is simply false.
 
 usage: python to_prolog.py <reasoning.json> <rules.jsonl> <out_dir>
+       python to_prolog.py --kb <rules.jsonl> <out.pl>      # whole rule base, no facts
 Writes <out_dir>/rules_and_facts.pl, prolog_check.json and prolog_examples.md.
 """
 import json, os, re, subprocess, sys
@@ -35,6 +36,40 @@ def to_body(n, case="Case"):
         return "true" if n.v else "fail"
     sep = ", " if n.op == "and" else " ; "
     return "( " + sep.join(to_body(x, case) for x in n.xs) + " )"
+
+
+def export_kb(rules_path, out_path):
+    """The whole rule base as Prolog (no facts): one clause per rule with its IRAC comment."""
+    rules = [r for r in map(json.loads, open(rules_path)) if "error" not in r]
+    preds, out, bad = set(), [], 0
+    for rj in rules:
+        try:
+            r = Rule.parse(rj["rule"])
+        except Exception:
+            bad += 1; continue
+        preds |= {pname(v) for v in r.variables()}
+        defs = "\n".join(f"%   {pname(v)}: {rj['predicates'].get(v, '')}".replace("\n%", "\n%") for v in r.variables())
+        out.append(f"% Q: {rj['legal_question']}\n% THEN {rj['rule']['then']}: "
+                   f"{rj['predicates'].get(rj['rule']['then'], rj['definition'])}\n"
+                   f"% coherence: {rj.get('coherence')}, issues: {rj.get('size')}\n{defs}\n"
+                   f"fires({atom(rj['subcommunity'])}, Case) :- {to_body(r.cond)}.\n"
+                   f"conclusion({atom(rj['subcommunity'])}, {atom(rj['rule']['then'])}).")
+    with open(out_path, "w") as f:
+        f.write("% Experiment 2 rule base lowered to Prolog (to_prolog.py --kb)\n"
+                "% Query: assert c_<condition>(my_case) facts, then ?- fires(Rule, my_case), conclusion(Rule, C).\n"
+                ":- style_check(-discontiguous).\n")
+        f.write("".join(f":- dynamic {p}/1.\n" for p in sorted(preds)) + "\n" + "\n\n".join(out) + "\n")
+    res = dict(rules=len(rules), exported=len(out), unparsable=bad, condition_predicates=len(preds))
+    if has_swipl():
+        chk = subprocess.run(["swipl", "-q", "-g", "halt", out_path], capture_output=True, text=True, timeout=600)
+        res["swipl_load_errors"] = chk.stderr.strip()[:500] or None
+    print(json.dumps(res, indent=1))
+    return res
+
+
+def has_swipl():
+    from shutil import which
+    return which("swipl") is not None
 
 
 def main(reasoning_path, rules_path, out_dir):
@@ -68,6 +103,12 @@ def main(reasoning_path, rules_path, out_dir):
             f.write(f":- dynamic {p}/1.\n")
         f.write("\n" + "\n\n".join(clauses.values()) + "\n\n% Grounded conditions (TRUE only; closed world)\n")
         f.write("\n".join(facts) + "\n")
+    if not has_swipl():
+        res = dict(rule_applications=len(expected), distinct_rules=len(clauses), facts=len(facts),
+                   python_closed_world_fires=sum(1 for v in expected.values() if v),
+                   note="swipl not installed here: Prolog file written, check not run (run to_prolog.py again where swipl exists)")
+        json.dump(res, open(os.path.join(out_dir, "prolog_check.json"), "w"), indent=1)
+        print(json.dumps(res, indent=1)); return
     cases = sorted({c for _, c in expected})
     goal = ("forall(member(C, [" + ",".join(cases) + "]), forall(fires(R, C), (writeq(R-C), nl))), halt.")
     out = subprocess.run(["swipl", "-q", "-g", goal, pl], capture_output=True, text=True, timeout=600)
@@ -97,4 +138,7 @@ def main(reasoning_path, rules_path, out_dir):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    if sys.argv[1] == "--kb":
+        export_kb(sys.argv[2], sys.argv[3])
+    else:
+        main(*sys.argv[1:4])
