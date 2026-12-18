@@ -35,14 +35,17 @@ def main(out, model):
     print("residual records per community:", {c: len(v) for c, v in residual.items()}, flush=True)
 
     def ask(system, user, max_tokens=16000):
+        """Return a JSON object (dict); malformed JSON is repaired, non-objects are retried."""
         for _ in range(3):
             try:
                 t = chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
                          model=model, max_tokens=max_tokens, timeout=900)
                 try:
-                    return P.parse(t)
+                    out = P.parse(t)
                 except Exception:
-                    return json_repair.loads(t[t.find("{"): t.rfind("}") + 1])
+                    out = json_repair.loads(t[t.find("{"): t.rfind("}") + 1])
+                if isinstance(out, dict):
+                    return out
             except Exception:
                 pass
         return {}
@@ -88,9 +91,8 @@ def main(out, model):
     for f in ready:
         pid = f"p{f['community']}_r2_{P.pl_atom(f['family_id'])}"
         path = os.path.join(out, f"r1_p2_{pid}.json")
-        if os.path.exists(path):
-            spec = json.load(open(path))
-        else:
+        spec = json.load(open(path)) if os.path.exists(path) else None
+        if not isinstance(spec, dict) or "ast" not in spec:
             reg_txt = json.dumps({k: {"roles": v["roles"], "meaning": v["meaning"]} for k, v in reg.items()})[:20000]
             mem = f["member_record_ids"][:8]
             user = ("APPROVED PROMPT 1 GROUP CARD (residual iteration 2):\n"
@@ -111,6 +113,7 @@ def main(out, model):
         try:
             routes = P.absorb(P.dnf(spec["ast"]))
         except Exception:
+            print(f"  skip {pid}: no compilable AST", flush=True)
             continue
         cl = []
         for r in routes:
