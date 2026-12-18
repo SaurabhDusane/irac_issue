@@ -1,0 +1,135 @@
+{
+ "family_id": "p39_stated_ground_for_avoiding_binding_precedent_held_insufficient",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "A later bench or judge did not apply an earlier decision that binds it or is coordinate with it, and gave a stated ground for that. The ground is the earlier case's procedural form, an argument the earlier case did not address, or the Evidence Act or judicial oath. The reviewing Court assessed that the ground does not remove the earlier decision's binding force. This is a matcher only. The conclusion 'should have followed or referred to a larger bench' is not an antecedent and is kept as an evaluator annotation. Routes are paired as in the card: the bench route with the procedural-form or unaddressed-argument grounds, and the single-judge route with the Evidence Act or oath ground. Status of all expected values: PROPOSED_UNCHECKED.",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "earlier_decision_by_high_court_bench",
+   "roles": [
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierBench",
+     "type": "bench"
+    },
+    {
+     "role": "HighCourt",
+     "type": "court"
+    }
+   ],
+   "meaning": "S1 (route R1): the earlier decision was rendered by the earlier bench of the High Court.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "earlier_decision_decides_legal_point",
+   "roles": [
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "S1 (route R1): the earlier decision decided the legal point.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "later_bench_same_court_equal_or_lesser_strength",
+   "roles": [
+    {
+     "role": "LaterBench",
+     "type": "bench_or_judge"
+    },
+    {
+     "role": "EarlierBench",
+     "type": "bench"
+    },
+    {
+     "role": "HighCourt",
+     "type": "court"
+    }
+   ],
+   "meaning": "S1 (route R1): the later bench is of the same High Court and of equal or lesser strength than the earlier bench, so it is bound by or coordinate with it.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "later_bench_decides_same_legal_point",
+   "roles": [
+    {
+     "role": "LaterBench",
+     "type": "bench_or_judge"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "S1 (route R1): the later bench considered and decided the same legal point.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "applicable_earlier_decision_of_same_or_superior_court_found",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "bench_or_judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "S1 (route R2): on the record, the earlier decision of the same High Court, or of a coordinate or superior court including a Full Bench, is applicable to the legal point before the single judge. Bound to the LaterBench variable. A bare citation by a party is not TRUE.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "later_bench_declined_to_follow_contrary_interpretation",
+   "roles": [
+    {
+     "role": "LaterBench",
+     "type": "bench_or_judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "S2 alternative: the later bench declined to follow the earlier decision and reached a contrary interpretation of the legal point.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a7",
+   "predicate": "judge_decided_contrary_to_or_declined_to_follow_earlier_decision",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "bench_or_judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "S2 alternative: the single judge decided contrary to, or declined to follow, the earlier decision, including treating it as having no legal existence. Bound to the LaterBench variable.",
+   "kind": "admitted_fact"
+  }
+ ]
+}

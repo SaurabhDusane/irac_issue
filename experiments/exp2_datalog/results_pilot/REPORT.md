@@ -68,3 +68,21 @@ bodies require conditions (e.g. "earlier decision not validly distinguished, rev
 member judgments never state explicitly. The kit forbids weakening bodies to gain coverage; the
 faithful route is its residual-mining iteration (Prompt 1 step 7 / Prompt 3 step 7): lift the
 unmatched members into new source-grounded families or alternative routes, then re-select.
+
+## Residual-mining iteration 2 (`residual.py`; kit Prompt 1/3 step 7, paper Step 5)
+Residual = records matched by no rule after iteration 1 (realistic facts incl. targeted pass):
+87 of 113. Prompt 1 on the residual → 12 new families (all pass the gate); Prompt 2 → 7 compiled
+(5 had no compilable AST), registry v2 (+46 predicates, 0 conflicts); 222 new verbatim-quoted facts;
+all 7 new patterns certified optimal. Old + new rules matched together in SWI-Prolog.
+
+| community | records | coverage iteration 1 | coverage iteration 2 | minimal library (rules / clauses / literals) |
+|---|---|---|---|---|
+| 31 | 36 | 2.8% | 2.8% | 1 / 1 / 6 |
+| 35 | 23 | 52.2% | 56.5% | 2 / 3 / 9 |
+| 39 | 21 | 23.8% | 23.8% | 2 / 7 / 29 |
+| 43 | 17 | 29.4% | **47.1%** | 3 / 7 / 27 |
+| 44 | 16 | 18.8% | **37.5%** | 3 / 8 / 44 |
+| **all** | 113 | 23.0% | **29.2%** | **11 / 26 / 115** |
+
+Iteration 2: member-pair recall 31.9%, precision vs members 69.7%, 10 matches outside Prompt-1
+membership (to review). Exact selection: 11 rules — at most 3 per community, within the 5–10 target.

@@ -1,0 +1,241 @@
+{
+ "family_id": "p43_land_levy_subject_distinct_from_mineral_measure",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "The same state levy is imposed on land (mineral-bearing, quarry or occupied land) as its subject. The Court applies the substance test and treats the levy's mineral-related measure as a measure, not as the subject. The measure is at least one of: (i) an assessed land value calculated using mineral production, (ii) the quantity of material removed or dispatched from the land, or (iii) the annual rent value of the land, which for leased land includes the lease amount including royalty. It is also positively recorded that the levy is not imposed directly on royalty. Royalty inside a land-rent measure does not defeat this. The Court's final characterisation of the levy as a land tax under Entry 49, and the sustaining of the levy, are annotation only (scope: constitutional taxing competence under List II Entries 49 and 50; List I Entries 52 and 54 where raised). They are NOT antecedents. This is a MATCH_ONLY characterisation test, not a balancing test. The expression is a matcher and licenses no supported effect.",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "levy_imposed_on_land_as_subject",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "state_levy_or_cess"
+    },
+    {
+     "role": "Land",
+     "type": "land_or_mineral_bearing_land"
+    }
+   ],
+   "meaning": "S1: On the source's description of the statute, the Levy is imposed on the Land (mineral-bearing land, quarry or occupied land) as its subject. This is the statutory design as described, not the Court's conclusion that the levy is in substance a land tax under Entry 49. A merely alleged levy is not TRUE.",
+   "kind": "document_content"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "court_applies_substance_test_levy_subject_distinct_from_measure",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "state_levy_or_cess"
+    },
+    {
+     "role": "Measure",
+     "type": "levy_measure"
+    }
+   ],
+   "meaning": "S2: The Court's assessment applies the pith-and-substance approach to the Levy and treats the mineral-related Measure as the measure of the levy, not as the subject of the tax. It records the test applied. It must not be derived from, or stand in for, the outcome that the levy is a valid land tax.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "levy_measure_is_land_value_assessed_using_mineral_production",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "state_levy_or_cess"
+    },
+    {
+     "role": "Land",
+     "type": "land_or_mineral_bearing_land"
+    },
+    {
+     "role": "Measure",
+     "type": "levy_measure"
+    }
+   ],
+   "meaning": "A1-alt1: The Measure of the Levy on the Land is an assessed land value that is calculated using mineral production.",
+   "kind": "document_content"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "levy_measure_is_quantity_removed_or_dispatched_from_land",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "state_levy_or_cess"
+    },
+    {
+     "role": "Land",
+     "type": "land_or_mineral_bearing_land"
+    },
+    {
+     "role": "Measure",
+     "type": "levy_measure"
+    }
+   ],
+   "meaning": "A1-alt2: The Measure of the Levy on the Land is the quantity of material removed or dispatched from the Land. Dispatch may include removal to captive consumption, as in 1035057::issue_2.",
+   "kind": "document_content"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "levy_measure_is_land_rent_value_including_lease_royalty",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "state_levy_or_cess"
+    },
+    {
+     "role": "Land",
+     "type": "land_or_mineral_bearing_land"
+    },
+    {
+     "role": "Measure",
+     "type": "levy_measure"
+    }
+   ],
+   "meaning": "A1-alt3: The Measure of the Levy on the Land is the annual rent value of the Land. For leased land this includes the amount payable under the lease, including surface rent, dead rent and royalty.",
+   "kind": "document_content"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "no_levy_directly_on_royalty_found",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "state_levy_or_cess"
+    }
+   ],
+   "meaning": "N1: Positively recorded reviewed finding that the Levy is not imposed directly on royalty as its subject. Royalty that appears only inside a land-rent or land-value measure does not make this FALSE. Absence of a finding is UNKNOWN, not TRUE. A positive finding that the levy is on royalty makes this FALSE.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a7",
+   "predicate": "no_levy_on_manufactured_product_found",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "state_levy_or_cess"
+    }
+   ],
+   "meaning": "N2 (annotation only, NOT referenced by the AST): Positively recorded reviewed finding that the Levy is not a tax on the manufactured product. It is stated only in 1035057::issue_2, for brick earth used captively. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "Levy",
+     "Land"
+    ]
+   },
+   {
+    "atom": "a2",
+    "vars": [
+     "Levy",
+     "Measure"
+    ]
+   },
+   {
+    "op": "OR",
+    "args": [
+     {
+      "atom": "a3",
+      "vars": [
+       "Levy",
+       "Land",
+       "Measure"
+      ]
+     },
+     {
+      "atom": "a4",
+      "vars": [
+       "Levy",
+       "Land",
+       "Measure"
+      ]
+     },
+     {
+      "atom": "a5",
+      "vars": [
+       "Levy",
+       "Land",
+       "Measure"
+      ]
+     }
+    ]
+   },
+   {
+    "atom": "a6",
+    "vars": [
+     "Levy"
+    ]
+   }
+  ]
+ },
+ "schema_delta": [
+  {
+   "predicate": "levy_imposed_on_land_as_subject",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "state_levy_or_cess"
+    },
+    {
+     "role": "Land",
+     "type": "land_or_mineral_bearing_land"
+    }
+   ],
+   "meaning": "The Levy is imposed on the Land (mineral-bearing, quarry or occupied land) as its subject, on the source's description. The registry's state_law_imposes_levy_on_mining_land_or_lessees takes (StateLaw, Levy) and is limited to mining land or lessees. It does not cover occupied land (21773::issue_2) and has no Land role, so it is not reused.",
+   "kind": "document_content"
+  },
+  {
+   "predicate": "court_applies_substance_test_levy_subject_distinct_from_measure",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "state_levy_or_cess"
+    },
+    {
+     "role": "Measure",
+     "type": "levy_measure"
+    }
+   ],
+   "meaning": "The Court applies the pith-and-substance test and treats the Measure as the measure, not the subject, of the Levy. It records the rule applied, not the validity outcome. It is distinct from the registry's court_applies_direct_land_unit_rule_and_royalty_or_output_not_land_tax, which applies the opposite direct-land-unit rule.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "levy_measure_is_land_value_assessed_using_mineral_production",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "state_levy_or_cess"
+    },
+    {
+     "role": "Land",
+     "type": "land_or_mineral_bearing_land"
+    },
+    {
+     "role": "Measure",
+     "type": "levy_measure"
+    }
+   ],
+   "meaning": "The Measure is an assessed land value calculated using mineral production.",
+   "kind": "document_content"
+  },
+  {
+   "predicate": "levy_measure_is_quantity_removed_or_dispatched_from_land",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "state_levy_or_cess"
+    },
+    {
+     "role": "Land",
+     "type": "land_or_mineral_bearing_land"
+    }
+   ]
+  }
+ ]
+}

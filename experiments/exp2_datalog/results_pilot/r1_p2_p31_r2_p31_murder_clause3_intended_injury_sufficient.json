@@ -1,0 +1,344 @@
+{
+ "family_id": "p31_murder_clause3_intended_injury_sufficient",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "The accused's own act inflicted a specific bodily injury on the deceased (S1), and that injury caused the death (S2). The court found directly, or inferred from weapon, force, vital-part target and manner, that the accused intended to inflict that particular injury (S3 = A1: OR). The injury is sufficient in the ordinary course of nature to cause death, established by medical evidence or by the court's own finding on the wound (S4 = A2: OR). It is explicitly recorded that no statutory exception such as Exception 4 applies (N1) and that no intervening negligent medical treatment broke the causal chain (N2). The expression is a MATCH_ONLY record-pattern matcher. The murder or s.302 conclusion, intention to cause death, and the single-blow, sudden-quarrel and vital-part factors are NOT antecedent atoms. The last three are evidence for the intention atoms only.",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "accused_inflicted_injury_on_deceased",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Deceased",
+     "type": "person"
+    },
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    }
+   ],
+   "meaning": "S1: The court's finding or assessment is that the Accused's own act inflicted the specific Injury on the Deceased (direct perpetrator, not vicarious or s.34 liability). A bare allegation is not TRUE.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "injury_caused_death_of_deceased",
+   "roles": [
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    },
+    {
+     "role": "Deceased",
+     "type": "person"
+    }
+   ],
+   "meaning": "S2: The court's assessment is that the Injury caused the death of the Deceased.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "court_found_intention_to_inflict_injury",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    }
+   ],
+   "meaning": "S3/A1-alt1: The court directly found that the Accused intended to inflict that particular Injury. This is not intention to cause death, which is not required and is not tested.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "court_inferred_intention_to_inflict_injury_from_circumstances",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    },
+    {
+     "role": "Weapon",
+     "type": "object"
+    }
+   ],
+   "meaning": "S3/A1-alt2: The court inferred that the Accused intended to inflict that particular Injury, from the Weapon, the force used, the vital-part target and the manner of attack. The whole-circumstances inference is compound and its sufficiency test is not supplied.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "injury_sufficient_in_ordinary_course_per_medical_evidence",
+   "roles": [
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    },
+    {
+     "role": "Medical_witness",
+     "type": "person"
+    }
+   ],
+   "meaning": "S4/A2-alt1: The court accepted the Medical_witness's testimony or the post-mortem findings as establishing that the Injury was sufficient in the ordinary course of nature to cause death.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "court_found_injury_sufficient_in_ordinary_course",
+   "roles": [
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    }
+   ],
+   "meaning": "S4/A2-alt2: The court's own finding, on the nature of the wound, is that the Injury was sufficient in the ordinary course of nature to cause death.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a7",
+   "predicate": "no_statutory_exception_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Deceased",
+     "type": "person"
+    }
+   ],
+   "meaning": "N1: Positively recorded reviewed finding that no statutory exception to murder (such as Exception 4, sudden fight) was found applicable to the Accused's act on the Deceased. Absence of a finding is UNKNOWN, not TRUE. A positive finding that an exception applies makes this FALSE. Exception 4 outcomes belong to separate families.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a8",
+   "predicate": "no_intervening_negligent_treatment_found",
+   "roles": [
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    },
+    {
+     "role": "Deceased",
+     "type": "person"
+    }
+   ],
+   "meaning": "N2: Positively recorded reviewed finding that no intervening negligent medical treatment was shown to break the causal connection between the Injury and the Deceased's death. Absence of a finding is UNKNOWN, not TRUE. A positive finding of negligent treatment breaking causation makes this FALSE.",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "Accused",
+     "Deceased",
+     "Injury"
+    ]
+   },
+   {
+    "atom": "a2",
+    "vars": [
+     "Injury",
+     "Deceased"
+    ]
+   },
+   {
+    "op": "OR",
+    "args": [
+     {
+      "atom": "a3",
+      "vars": [
+       "Accused",
+       "Injury"
+      ]
+     },
+     {
+      "atom": "a4",
+      "vars": [
+       "Accused",
+       "Injury",
+       "Weapon"
+      ]
+     }
+    ]
+   },
+   {
+    "op": "OR",
+    "args": [
+     {
+      "atom": "a5",
+      "vars": [
+       "Injury",
+       "Medical_witness"
+      ]
+     },
+     {
+      "atom": "a6",
+      "vars": [
+       "Injury"
+      ]
+     }
+    ]
+   },
+   {
+    "atom": "a7",
+    "vars": [
+     "Accused",
+     "Deceased"
+    ]
+   },
+   {
+    "atom": "a8",
+    "vars": [
+     "Injury",
+     "Deceased"
+    ]
+   }
+  ]
+ },
+ "schema_delta": [
+  {
+   "predicate": "accused_inflicted_injury_on_deceased",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Deceased",
+     "type": "person"
+    },
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    }
+   ],
+   "meaning": "S1: court-assessed fact that the Accused's own act inflicted the Injury on the Deceased. Polarity positive; scope per Case/IRAC; admission: reviewed court finding; source: card slot S1. No frozen predicate fits. death_caused_in_fight_with_deceased_found is about fight participation and does not carry an Injury role.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "injury_caused_death_of_deceased",
+   "roles": [
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    },
+    {
+     "role": "Deceased",
+     "type": "person"
+    }
+   ],
+   "meaning": "S2: court-assessed causal link between the Injury and the Deceased's death. Polarity positive; admission: reviewed court finding; source: card slot S2.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "court_found_intention_to_inflict_injury",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    }
+   ],
+   "meaning": "S3/A1-alt1: direct court finding of intention to inflict the particular Injury. It does not assert intention to cause death. Polarity positive; admission: reviewed court finding; source: card A1.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "court_inferred_intention_to_inflict_injury_from_circumstances",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    },
+    {
+     "role": "Weapon",
+     "type": "object"
+    }
+   ],
+   "meaning": "S3/A1-alt2: court inference of intention to inflict the Injury from weapon, force, vital-part target and manner. Polarity positive; admission: reviewed court inference; source: card A1 and governing rule.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "injury_sufficient_in_ordinary_course_per_medical_evidence",
+   "roles": [
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    },
+    {
+     "role": "Medical_witness",
+     "type": "person"
+    }
+   ],
+   "meaning": "S4/A2-alt1: sufficiency in the ordinary course of nature established through the Medical_witness's testimony or post-mortem findings as accepted by the court. Polarity positive; admission: reviewed assessment of medical evidence; source: card A2.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "court_found_injury_sufficient_in_ordinary_course",
+   "roles": [
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    }
+   ],
+   "meaning": "S4/A2-alt2: the court's own finding that the Injury was sufficient in the ordinary course of nature to cause death. Polarity positive; admission: reviewed court finding; source: card A2.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "no_statutory_exception_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Deceased",
+     "type": "person"
+    }
+   ],
+   "meaning": "N1: positively recorded explicit negative that no statutory exception (such as Exception 4) was found applicable. Absence is UNKNOWN, never TRUE. Admission: reviewed legal assessment; source: card N1.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "no_intervening_negligent_treatment_found",
+   "roles": [
+    {
+     "role": "Injury",
+     "type": "bodily_injury"
+    },
+    {
+     "role": "Deceased",
+     "type": "person"
+    }
+   ],
+   "meaning": "N2: positively recorded explicit negative that no intervening negligent medical treatment was shown to break causation. Absence is UNKNOWN, never TRUE. Admission: reviewed assessment; source: card N2.",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "expected": [
+  {
+   "record_id": "14816::issue_1",
+   "value": "UNKNOWN",
+   "reason": "PROPOSED_UNCHECKED. a1 TRUE (accused struck the victim; eyewitness and medical evidence agree). a2 TRUE (died that evening of the head injuries). a3 TRUE (issue and principle state intentional infliction). a6 TRUE (F4 sufficiency; a5 is also plausible since the medical evidence is consistent). a7 and a8 are not recorded, so UNKNOWN. The conjunction is therefore UNKNOWN pending reviewed N1/N2 annotations."
+  }
+ ]
+}

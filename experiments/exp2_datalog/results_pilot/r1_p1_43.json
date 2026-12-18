@@ -1,0 +1,479 @@
+{
+ "families": [
+  {
+   "family_id": "p43_land_levy_subject_distinct_from_mineral_measure",
+   "precise_label": "A levy whose subject is land (mineral-bearing, quarry or occupied land) is characterised by its substance as a land tax, even where the measure is mineral production, quantity removed or a rent value that includes royalty",
+   "abstract_issue": "Whether a state levy that uses a mineral-related measure is in substance a tax on land (Entry 49, List II) or a tax on mineral rights or royalty.",
+   "governing_rule_or_test": "As stated in the records: the true nature of a tax is determined by its substance (pith and substance). The subject of a tax is distinct from its measure. A tax on land may be measured by productivity, value, quantity removed or rent value. A levy directly on royalty is a different case.",
+   "task_kind": "MATCH_ONLY",
+   "legal_scope": "Constitutional taxing competence under Entries 49 and 50 of List II, and Entries 52 and 54 of List I where raised. Partition: levies imposed directly on land versus levies imposed on royalty. The latter is the existing family p43_levy_subject_is_royalty_or_mineral_quantity_not_land. Record 21773::issue_2 arises under the Madras District Boards Act, and its time frame is not stated.",
+   "mandatory_slots": [
+    {
+     "slot_id": "S1",
+     "english": "The challenged levy is imposed on land (mineral-bearing land, quarry or occupied land) as its subject."
+    },
+    {
+     "slot_id": "S2",
+     "english": "The Court determines the character of the levy by its substance and treats the mineral-related measure as a measure, not as the subject of the tax."
+    }
+   ],
+   "independent_alternative_slots": [
+    {
+     "slot_id": "A1",
+     "alternatives": [
+      "The measure is an assessed land value calculated using mineral production.",
+      "The measure is the quantity of material removed or dispatched from the land.",
+      "The measure is the annual rent value of the land, which for leased land includes the lease amount, including royalty."
+     ]
+    }
+   ],
+   "complete_correlated_routes": [
+    {
+     "route_id": "R1",
+     "slot_ids": [
+      "S1",
+      "S2",
+      "A1:production-or-quantity-measure"
+     ]
+    },
+    {
+     "route_id": "R2",
+     "slot_ids": [
+      "S1",
+      "S2",
+      "A1:rent-value-including-royalty"
+     ]
+    }
+   ],
+   "explicit_negative_conditions": [
+    {
+     "slot_id": "N1",
+     "english": "The levy is not imposed directly on royalty as its subject. Royalty appearing inside a land-rent measure does not trigger this condition."
+    },
+    {
+     "slot_id": "N2",
+     "english": "The levy is not a tax on the manufactured product. Only record 1035057::issue_2 states this, for brick earth used captively."
+    }
+   ],
+   "exceptions": [
+    "No exception is stated in the supplied records. The Court distinguished levies imposed on royalty (India Cement, Orissa Cement) as a separate category."
+   ],
+   "factor_combination_policy": "ALL of S1 and S2, plus exactly one route's measure alternative, plus absence of N1. This is a characterisation test. It is not a balancing of factors.",
+   "typed_role_map": {
+    "Levy": "state_levy_or_cess",
+    "Land": "land_or_mineral_bearing_land",
+    "Measure": "levy_measure",
+    "Entry49": "legislative_entry",
+    "Entry50": "legislative_entry",
+    "Court": "assessor"
+   },
+   "member_record_ids": [
+    "1035057::issue_0",
+    "1035057::issue_2",
+    "21773::issue_2"
+   ],
+   "nonmember_record_ids": [
+    "1035057::issue_5",
+    "1035057::issue_4",
+    "1714839::issue_3"
+   ],
+   "per_member_slot_bindings": [
+    {
+     "record_id": "1035057::issue_0",
+     "slot_id": "S1",
+     "span_id": "F1",
+     "quote": "classified land by whether it was coal-bearing, mineral-bearing, or neither",
+     "kind": "document_content"
+    },
+    {
+     "record_id": "1035057::issue_0",
+     "slot_id": "A1",
+     "span_id": "F1",
+     "quote": "which was calculated using mineral production",
+     "kind": "document_content"
+    },
+    {
+     "record_id": "1035057::issue_0",
+     "slot_id": "S2",
+     "span_id": "PRINCIPLE",
+     "quote": "The subject of a tax is distinct from its measure, and a tax on land may be measured by its productivity or value.",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "1035057::issue_0",
+     "slot_id": "N1",
+     "span_id": "PRINCIPLE",
+     "quote": "India Cement and Orissa Cement were distinguishable because the levies there were on royalty, not on land",
+     "kind": "intermediate_assessment"
+    },
+    {
+     "record_id": "1035057::issue_2",
+     "slot_id": "S1",
+     "span_id": "F1",
+     "quote": "imposed cess on mineral-bearing land or quarry",
+     "kind": "document_content"
+    },
+    {
+     "record_id": "1035057::issue_2",
+     "slot_id": "A1",
+     "span_id": "F1",
+     "quote": "by reference to quantities of materials dispatched",
+     "kind": "document_content"
+    },
+    {
+     "record_id": "1035057::issue_2",
+     "slot_id": "N1",
+     "span_id": "F3",
+     "quote": "the challenged levy was not a levy on royalty",
+     "kind": "intermediate_assessment"
+    },
+    {
+     "record_id": "1035057::issue_2",
+     "slot_id": "S2",
+     "span_id": "PRINCIPLE",
+     "quote": "the quantity removed may serve as a measure of the levy",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "1035057::issue_2",
+     "slot_id": "N2",
+     "span_id": "PRINCIPLE",
+     "quote": "the levy does not become a tax on the manufactured product merely because it is calculated by reference to the material used",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "21773::issue_2",
+     "slot_id": "S1",
+     "span_id": "F1",
+     "quote": "The cess was imposed on occupied land",
+     "kind": "document_content"
+    },
+    {
+     "record_id": "21773::issue_2",
+     "slot_id": "A1",
+     "span_id": "F3",
+     "quote": "The royalty was connected to the minerals extracted, but the cess was assessed by reference to the rent value of the land.",
+     "kind": "document_content"
+    },
+    {
+     "record_id": "21773::issue_2",
+     "slot_id": "S2",
+     "span_id": "PRINCIPLE",
+     "quote": "The true nature of a taxing statute is determined by examining its substance.",
+     "kind": "legal_qualification"
+    }
+   ],
+   "assessment_distribution": "Court assessment ACCEPTED in all 3 records: the levy was sustained as a tax on land (or, in 1035057::issue_2, a permissible tax on land or mineral rights). Contrast: 1035057::issue_5 rejected a cess on royalty as a land tax. The source explains this by saying the levy there was on royalty, not directly on land. 3 records, 2 independent matter groups (1035057, 21773).",
+   "unresolved_requirements": [
+    "Tension with existing family p43_levy_subject_is_royalty_or_mineral_quantity_not_land. Its label treats a quantity-of-mineral base as not land, but 1035057::issue_2 upholds a quantity-measured cess as a land tax. The existing family may need a subject-versus-measure discriminator.",
+    "1035057::issue_2 conclusion refers to 'land or mineral rights' without choosing Entry 49 or Entry 50, so the entry binding is unresolved.",
+    "21773::issue_2 is decided under a district-boards statute with the time frame unstated. Confirm that the legal-version partition is compatible.",
+    "Whether the 21773 route (royalty inside a rent-value base) and the 1035057 route (production or quantity measure) should be one family is a source-review question.",
+    "Direct statutory text for the amended state laws is not supplied. The bindings rely on the Court's descriptions."
+   ],
+   "readiness": "NEEDS_SOURCE_REVIEW"
+  },
+  {
+   "family_id": "royalty_characterised_as_extraction_consideration_not_tax_or_surface_payment",
+   "precise_label": "Royalty is characterised as consideration for minerals extracted or the privilege of extracting them, distinct from a sovereign tax and from payment for use of the land surface",
+   "abstract_issue": "Whether a payment called royalty under a mining lease is a tax or a surface-use payment, or is consideration for mineral extraction. The answer determines what a levy on or including royalty is.",
+   "governing_rule_or_test": "As stated in the records: royalty is payment to the owner for minerals extracted or the privilege of extracting them, associated with a mining lease. It is distinct from a tax imposed by sovereign authority and, as the term is used in the Madras statute, from payment for use of the land surface.",
+   "task_kind": "MATCH_ONLY",
+   "legal_scope": "Two legal frames that must be partitioned: R1 is constitutional characterisation (royalty versus tax, Entry 49 competence) and R2 is statutory construction of 'royalty' in the annual rent value provisions (ss. 78-79(1) Madras District Boards Act).",
+   "mandatory_slots": [
+    {
+     "slot_id": "S1",
+     "english": "A payment designated royalty is payable in connection with a mining lease for minerals extracted or the right to extract them."
+    },
+    {
+     "slot_id": "S2",
+     "english": "The Court characterises the royalty as consideration for mineral extraction, distinct from a tax or from payment for use of the land surface."
+    }
+   ],
+   "independent_alternative_slots": [],
+   "complete_correlated_routes": [
+    {
+     "route_id": "R1",
+     "slot_ids": [
+      "S1",
+      "S2:distinct-from-tax"
+     ]
+    },
+    {
+     "route_id": "R2",
+     "slot_ids": [
+      "S1",
+      "S2:distinct-from-surface-use-payment"
+     ]
+    }
+   ],
+   "explicit_negative_conditions": [],
+   "exceptions": [],
+   "factor_combination_policy": "ALL of S1 and S2 within a single route. Do not mix the contrast term across routes (tax versus surface-use payment).",
+   "typed_role_map": {
+    "Payment": "royalty",
+    "MiningLease": "lease_document",
+    "Mineral": "mineral_extracted",
+    "Court": "assessor",
+    "ContrastCategory": "tax_or_surface_use_payment"
+   },
+   "member_record_ids": [
+    "1035057::issue_4",
+    "1035057::issue_5",
+    "21773::issue_0"
+   ],
+   "nonmember_record_ids": [
+    "853755::issue_4"
+   ],
+   "per_member_slot_bindings": [
+    {
+     "record_id": "1035057::issue_4",
+     "slot_id": "S1",
+     "span_id": "F2",
+     "quote": "established understanding of royalty as payment to the owner for minerals extracted or the privilege of extracting them",
+     "kind": "intermediate_assessment"
+    },
+    {
+     "record_id": "1035057::issue_4",
+     "slot_id": "S2",
+     "span_id": "PRINCIPLE",
+     "quote": "The Court treated royalty as consideration or a return associated with a mining lease, distinct from a tax imposed by sovereign authority.",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "1035057::issue_5",
+     "slot_id": "S1",
+     "span_id": "F2",
+     "quote": "royalty was treated as payment for mineral extraction rights",
+     "kind": "intermediate_assessment"
+    },
+    {
+     "record_id": "1035057::issue_5",
+     "slot_id": "S2",
+     "span_id": "PRINCIPLE",
+     "quote": "royalty is not itself a tax",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "21773::issue_0",
+     "slot_id": "S1",
+     "span_id": "F2",
+     "quote": "The lease required payment of surface rent, dead rent, and royalty on extracted ore.",
+     "kind": "document_content"
+    },
+    {
+     "record_id": "21773::issue_0",
+     "slot_id": "S2",
+     "span_id": "PRINCIPLE",
+     "quote": "refers to payment for materials or minerals won from the land, rather than payment for use of its surface",
+     "kind": "legal_qualification"
+    }
+   ],
+   "assessment_distribution": "Court assessment ACCEPTED in all 3 records. Constitutional frame: royalty is not a tax (1035057::issue_4, 1035057::issue_5). Statutory frame: royalty is payment for minerals won and is included in annual rent value (21773::issue_0). 3 records, 2 independent matter groups (1035057, 21773).",
+   "unresolved_requirements": [
+    "21773::issue_0 is statutory construction of 'royalty' in a rent-value provision, while 1035057 records are constitutional characterisations. Confirm that one family is justified or split by frame.",
+    "1035057::issue_4 also involves correcting a drafting error in a prior judgment (India Cement). That slot is unique to that record.",
+    "1035057::issue_5 also belongs to existing family p43_levy_subject_is_royalty_or_mineral_quantity_not_land. Overlap is intentional and must be tracked in the ranking.",
+    "A 'royalty is not a tax' conclusion is not a premise for the cess-on-royalty outcome. Keep the characterisation and the competence outcome separate."
+   ],
+   "readiness": "NEEDS_SOURCE_REVIEW"
+  },
+  {
+   "family_id": "central_mining_legislation_does_not_displace_land_levy_of_distinct_purpose",
+   "precise_label": "Central mines-and-minerals legislation does not oust or repeal a state land levy whose subject and purpose are land taxation or local administration, not mine regulation or mineral development",
+   "abstract_issue": "Whether a Union mining enactment displaces, limits or impliedly repeals a state land cess that merely touches minerals.",
+   "governing_rule_or_test": "As stated in the records: Entries 52 and 54 of List I concern control, regulation and development, not taxation as such. There is no displacement where the levy and the central regulation do not overlap in purpose or field. The overlap authorities (Hingir-Rampur, Tulloch) concerned state enactments for mining-area development.",
+   "task_kind": "MATCH_ONLY",
+   "legal_scope": "Partition: R1 is a legislative-competence challenge based on central legislation (1035057::issue_0). R2 is an implied-repeal challenge based on central enactments (21773::issue_1). The time frames of the central and state enactments are not given for R2.",
+   "mandatory_slots": [
+    {
+     "slot_id": "S1",
+     "english": "A central enactment regulating or developing mines and minerals exists and is invoked against the state levy."
+    },
+    {
+     "slot_id": "S2",
+     "english": "The state levy is a land cess or tax whose subject and purpose are not the regulation or development of mines and minerals."
+    },
+    {
+     "slot_id": "S3",
+     "english": "The Court finds no overlapping field or breached limitation, so there is no displacement or repeal."
+    }
+   ],
+   "independent_alternative_slots": [],
+   "complete_correlated_routes": [
+    {
+     "route_id": "R1",
+     "slot_ids": [
+      "S1",
+      "S2",
+      "S3:no-breached-limitation-on-power-to-tax"
+     ]
+    },
+    {
+     "route_id": "R2",
+     "slot_ids": [
+      "S1",
+      "S2",
+      "S3:no-overlapping-field-so-no-implied-repeal"
+     ]
+    }
+   ],
+   "explicit_negative_conditions": [
+    {
+     "slot_id": "N1",
+     "english": "The levy's proceeds or purpose are directed to mineral development or mining regulation within the field covered by the central enactment. Contrast record: 1714839::issue_3."
+    }
+   ],
+   "exceptions": [],
+   "factor_combination_policy": "ALL of S1, S2 and S3 within one route, with N1 absent. Do not combine the competence-frame and implied-repeal-frame conclusions.",
+   "typed_role_map": {
+    "CentralEnactment": "union_statute",
+    "StateLevy": "state_cess",
+    "Purpose": "levy_purpose",
+    "Field": "legislative_field",
+    "Court": "assessor"
+   },
+   "member_record_ids": [
+    "1035057::issue_0",
+    "21773::issue_1"
+   ],
+   "nonmember_record_ids": [
+    "1714839::issue_3",
+    "1752601::issue_0"
+   ],
+   "per_member_slot_bindings": [
+    {
+     "record_id": "1035057::issue_0",
+     "slot_id": "S1",
+     "span_id": "F2",
+     "quote": "The challenge asserted that central legislation on mines and mineral development deprived the state legislature of competence to impose the cess.",
+     "kind": "allegation"
+    },
+    {
+     "record_id": "1035057::issue_0",
+     "slot_id": "S2",
+     "span_id": "PRINCIPLE",
+     "quote": "Entries 52 and 54 of List I concern control, regulation and development, not taxation as such.",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "1035057::issue_0",
+     "slot_id": "S3",
+     "span_id": "F3",
+     "quote": "The central legislation did not impose a limitation on the state",
+     "kind": "intermediate_assessment"
+    },
+    {
+     "record_id": "21773::issue_1",
+     "slot_id": "S1",
+     "span_id": "F2",
+     "quote": "The central enactments concerned regulation and development of mines and minerals.",
+     "kind": "document_content"
+    },
+    {
+     "record_id": "21773::issue_1",
+     "slot_id": "S2",
+     "span_id": "F3",
+     "quote": "The land-cess provisions did not concern the development or regulation of mines and minerals.",
+     "kind": "intermediate_assessment"
+    },
+    {
+     "record_id": "21773::issue_1",
+     "slot_id": "S2",
+     "span_id": "F1",
+     "quote": "its proceeds were credited to a district fund for local administration and public amenities",
+     "kind": "document_content"
+    },
+    {
+     "record_id": "21773::issue_1",
+     "slot_id": "S3",
+     "span_id": "PRINCIPLE",
+     "quote": "therefore, there was no overlapping field requiring implied repeal.",
+     "kind": "intermediate_assessment"
+    }
+   ],
+   "assessment_distribution": "In both members the Court REJECTED the displacement or repeal contention (the levy was sustained). Contrast: in 1714839::issue_3 a mineral-area development cess was held invalid because it fell within the occupied field. The source-stated discriminator is the purpose (development of mineral-bearing areas versus local administration). 2 records, 2 independent matter groups (1035057, 21773).",
+   "unresolved_requirements": [
+    "The legal frames differ (competence versus implied repeal). Confirm compatibility or split.",
+    "In 1035057::issue_0 the S1 binding is an allegation by the challengers and the Court's finding is only in F3 and PRINCIPLE.",
+    "The boundary with existing family p43_union_mining_field_ousts_subordinate_power must be fixed. Its negative or exception side may overlap with N1 here.",
+    "Purpose is source-stated only in 21773::issue_1. In 1035057::issue_0 the non-mining purpose is inferred from the 'taxation as such' statement, so that dependency is interpreted rather than stated."
+   ],
+   "readiness": "NEEDS_SOURCE_REVIEW"
+  }
+ ],
+ "disposition_ledger": [
+  {
+   "record_id": "103351709::issue_6",
+   "family_ids": [
+    "p43_union_mining_field_ousts_subordinate_power"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1035057::issue_0",
+   "family_ids": [
+    "p43_land_levy_subject_distinct_from_mineral_measure",
+    "central_mining_legislation_does_not_displace_land_levy_of_distinct_purpose"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1035057::issue_2",
+   "family_ids": [
+    "p43_land_levy_subject_distinct_from_mineral_measure"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1035057::issue_4",
+   "family_ids": [
+    "royalty_characterised_as_extraction_consideration_not_tax_or_surface_payment"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1035057::issue_5",
+   "family_ids": [
+    "royalty_characterised_as_extraction_consideration_not_tax_or_surface_payment",
+    "p43_levy_subject_is_royalty_or_mineral_quantity_not_land"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1247047::issue_2",
+   "family_ids": [
+    "p43_union_mining_field_ousts_subordinate_power"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1714839::issue_3",
+   "family_ids": [
+    "p43_union_mining_field_ousts_subordinate_power"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1752601::issue_0",
+   "family_ids": [
+    "p43_union_mining_field_ousts_subordinate_power"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "21773::issue_0",
+   "family_ids": [
+    "royalty_characterised_as_extraction_consideration_not_tax_or_surface_payment"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "21773::issue_1",
+   "family_ids": [
+    "central_mining_legislation_does_not_displace_land_levy_of_distinct_purpose"
+   ],
+   "status": "MEMBER"
+  }
+ ]
+}

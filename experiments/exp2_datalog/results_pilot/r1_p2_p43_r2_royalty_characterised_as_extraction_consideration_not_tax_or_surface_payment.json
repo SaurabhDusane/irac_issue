@@ -1,0 +1,183 @@
+{
+ "family_id": "royalty_characterised_as_extraction_consideration_not_tax_or_surface_payment",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "PROPOSED_UNCHECKED. MATCH_ONLY. A payment designated royalty is payable under a mining lease for minerals extracted or the privilege of extracting them (S1). AND the Court characterises it as consideration for mineral extraction in exactly one of two frames. Route R1 is the constitutional frame, where the contrast term is a sovereign tax. Route R2 is the statutory-construction frame (ss. 78-79(1) Madras District Boards Act), where the contrast term is payment for use of the land surface. Boolean form: a1 AND (a2 OR a3). This is exactly equivalent to (a1 AND a2) OR (a1 AND a3); a1 is common to both routes and so is factored out. a2 and a3 are each complete frame-plus-contrast atoms, so the tax contrast cannot be paired with the statutory frame, and the surface-use contrast cannot be paired with the constitutional frame. No downstream outcome (cess on royalty outside State competence, inclusion in annual rent value) is an antecedent. The characterisation is kept separate from those outcomes. No sufficiency rule or effect is declared.",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "royalty_payable_under_mining_lease_for_minerals",
+   "roles": [
+    {
+     "role": "Payment",
+     "type": "payment"
+    },
+    {
+     "role": "MiningLease",
+     "type": "lease_document"
+    },
+    {
+     "role": "Mineral",
+     "type": "mineral"
+    }
+   ],
+   "meaning": "S1: The Payment, designated royalty, is payable in connection with the MiningLease for the Mineral extracted or the right to extract it. A merely alleged payment, or a payment with no lease connection, is not TRUE. Where the source speaks of minerals generically, Mineral binds to that generic mineral class.",
+   "kind": "document_content"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "court_characterises_royalty_as_extraction_consideration_distinct_from_tax",
+   "roles": [
+    {
+     "role": "Payment",
+     "type": "payment"
+    },
+    {
+     "role": "MiningLease",
+     "type": "lease_document"
+    }
+   ],
+   "meaning": "S2 route R1 (constitutional characterisation frame): The Court's own assessment is that the Payment (royalty under the MiningLease) is consideration for minerals extracted or the privilege of extracting them, and is distinct from a tax imposed by sovereign authority. This records the characterisation only. It is not the competence or invalidity outcome on any levy on royalty, and not the Entry 49 outcome.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "court_construes_royalty_as_mineral_payment_distinct_from_surface_use_payment",
+   "roles": [
+    {
+     "role": "Payment",
+     "type": "payment"
+    },
+    {
+     "role": "MiningLease",
+     "type": "lease_document"
+    },
+    {
+     "role": "Provision",
+     "type": "statutory_provision"
+    }
+   ],
+   "meaning": "S2 route R2 (statutory construction frame): The Court's assessment is that, as 'royalty' is used in the Provision (ss. 78-79(1) Madras District Boards Act, annual rent value), the Payment under the MiningLease is payment for minerals won from the land and is distinct from payment for use of the land surface. This records the construction only. It is not the inclusion-in-annual-rent-value or land-cess outcome.",
+   "kind": "legal_qualification"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "Payment",
+     "MiningLease",
+     "Mineral"
+    ]
+   },
+   {
+    "op": "OR",
+    "args": [
+     {
+      "atom": "a2",
+      "vars": [
+       "Payment",
+       "MiningLease"
+      ]
+     },
+     {
+      "atom": "a3",
+      "vars": [
+       "Payment",
+       "MiningLease",
+       "Provision"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "schema_delta": [
+  {
+   "predicate": "royalty_payable_under_mining_lease_for_minerals",
+   "roles": [
+    {
+     "role": "Payment",
+     "type": "payment"
+    },
+    {
+     "role": "MiningLease",
+     "type": "lease_document"
+    },
+    {
+     "role": "Mineral",
+     "type": "mineral"
+    }
+   ],
+   "meaning": "A payment designated royalty is payable in connection with a mining lease for minerals extracted or the right to extract them. Positive polarity. Scope: record-level (Case, IRAC). Source justification: 1035057::issue_5 F1, 21773::issue_0 F1-F3, 1035057::issue_4 F2-F3 and the principle statement. No registry predicate covers royalty or mining-lease payments.",
+   "kind": "document_content"
+  },
+  {
+   "predicate": "court_characterises_royalty_as_extraction_consideration_distinct_from_tax",
+   "roles": [
+    {
+     "role": "Payment",
+     "type": "payment"
+    },
+    {
+     "role": "MiningLease",
+     "type": "lease_document"
+    }
+   ],
+   "meaning": "Constitutional-frame Court assessment that royalty is consideration for mineral extraction or the privilege of extracting, distinct from a sovereign tax. Positive polarity. Scope: constitutional characterisation only. Source justification: 1035057::issue_4 principle, 1035057::issue_5 principle ('royalty is not itself a tax'). The competence outcome is excluded.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "court_construes_royalty_as_mineral_payment_distinct_from_surface_use_payment",
+   "roles": [
+    {
+     "role": "Payment",
+     "type": "payment"
+    },
+    {
+     "role": "MiningLease",
+     "type": "lease_document"
+    },
+    {
+     "role": "Provision",
+     "type": "statutory_provision"
+    }
+   ],
+   "meaning": "Statutory-frame Court construction that 'royalty' in the named Provision means payment for minerals won from the land, distinct from payment for use of the land surface. Positive polarity. Scope: statutory construction in that Provision only. Source justification: 21773::issue_0 principle and conclusion. The rent-value inclusion outcome is excluded.",
+   "kind": "legal_qualification"
+  }
+ ],
+ "expected": [
+  {
+   "record_id": "1035057::issue_4",
+   "value": "TRUE",
+   "reason": "PROPOSED_UNCHECKED. Route R1. a1 TRUE: royalty is described as associated with a mining lease and as payment for minerals extracted or the privilege of extracting them (F2, principle). The lease is generic, not a specific document, so the MiningLease and Mineral bindings are weak and need source review. a2 TRUE: the Court treats royalty as consideration distinct from a sovereign tax, and corrects the India Cement drafting error. a3 UNKNOWN: no statutory-construction frame is present. The prior judgment's 'payment for use of land' wording in F1 is not a surface-use contrast under a named Provision. a1 AND (TRUE OR UNKNOWN) = TRUE. The drafting-error correction is a record-unique slot and is not part of the match."
+  },
+  {
+   "record_id": "1035057::issue_5",
+   "value": "TRUE",
+   "reason": "PROPOSED_UNCHECKED. Route R1. a1 TRUE: the levy was an additional charge on royalty payable under a mining lease (F1), treated as payment for mineral extraction rights (F2). a2 TRUE: 'royalty is not itself a tax'. a3 UNKNOWN: no statutory-construction frame. TRUE. The record's conclusion (the levy was outside State competence) is not an antecedent. Overlap with family p43_levy_subject_is_royalty_or_mineral_quantity_not_land is intentional and must be tracked in the ranking."
+  },
+  {
+   "record_id": "21773::issue_0",
+   "value": "TRUE",
+   "reason": "PROPOSED_UNCHECKED. Route R2. a1 TRUE: the iron-ore mining lease required payment of royalty on extracted ore (F1, F2). a3 TRUE: under ss. 78-79(1) Madras District Boards Act, royalty means payment for materials or minerals won, not payment for use of the surface. a2 UNKNOWN: no tax-versus-royalty characterisation is recorded. This is absence, not an explicit negative. a1 AND (UNKNOWN OR TRUE) = TRUE. The annual-rent-value inclusion is a separate outcome and is not matched."
+  },
+  {
+   "record_id": "853755::issue_4",
+   "value": "UNKNOWN",
+   "reason": "PROPOSED_UNCHECKED. Nonmember. Its record text was not supplied, so no atom value can be bound. Without a reviewed explicit negative or a conflict, it stays UNKNOWN and must not be treated as FALSE. Prompt 3 should run it as a regression nonmember once its text is supplied. It should be FALSE or UNKNOWN, not TRUE."
+  }
+ ],
+ "unresolved": [
+  "FRAME SPLIT: 21773::issue_0 (statutory construction, R2) and the 1035057 records (constitutional characterisation, R1) are partitioned inside one family by a2/a3 and the OR. Source review should confirm whether one family is justified or whether two families should be returned, one per frame. If they are split, the AST becomes a1 AND a2 and a1 AND a3 respectively.",
+  "CORRELATION CHECK: the contrast term is bound inside each frame atom. The tax contrast with the statutory frame, or the surface-use contrast with the constitutional frame, is not a route. No cross-pair evidence has been seen. Prompt 3 should add a regression test in which a2 is TRUE only in a statutory-frame record and a3 is TRUE only in a constitutional-frame record.",
+  "1035057::issue_4 contains a record-unique slot, the correction of a drafting error in India Cement Ltd. v. State of Tamil Nadu ('cess on' omitted). It is deliberately left out of the match. Including it would not generalise.",
+  "OVERLAP: 1035057::issue_5 also belongs to p43_levy_subject_is_royalty_or_mineral_quantity_not_land. The two families must not be merged by shared record alone. The characterisation 'royalty is not a tax' is not a premise for the cess-on-royalty competence outcome and is kept separate here.",
+  "MiningLease and Mineral bind weakly in 1035057::issue_4 and issue_5, where the lease and minerals are generic and not tied to a particular lease document. Source review should confirm whether a generic binding is acceptable.",
+  "Task is MATCH_ONLY. No premise-to-effect sufficiency rule, effect predicate or decision policy is declared, and none should be inferred from this expression. Court acceptance is an evaluator reference, not an antecedent.",
+  "The registry excerpt supplied was truncated, and no listed predicate concerns royalty or mining-lease payment. The three schema_delta proposals therefore need Prompt 3 resolution. This is the only registry check made. Prompt 1 readiness NEEDS_SOURCE_REVIEW still applies, and all expected values are PROPOSED_UNCHECKED."
+ ],
+ "readiness": "READY"
+}

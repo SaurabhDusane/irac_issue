@@ -1,0 +1,551 @@
+{
+ "families": [
+  {
+   "family_id": "p39_stated_ground_for_avoiding_binding_precedent_held_insufficient",
+   "precise_label": "Later bench or judge avoids an earlier binding or coordinate decision by relying on a stated ground (procedural form of the earlier case, an argument not addressed in it, evidence law, judicial oath), and the Court holds that ground does not remove its binding force",
+   "abstract_issue": "Whether a later bench or judge may decline to apply an earlier decision of binding or coordinate authority because of a ground that does not go to the decision's ratio, instead of following it or referring the point to a larger bench.",
+   "governing_rule_or_test": "As stated in the sources: a decision's ratio binds benches of the same or lesser strength regardless of the procedural form of the earlier or later proceeding. A bench that cannot distinguish an earlier decision and disagrees with it must refer the issue to a larger bench. A judge is ordinarily bound by applicable decisions of coordinate courts, Division Benches, Full Benches and the Supreme Court, and the Evidence Act or the judicial oath does not permit ignoring that rule.",
+   "task_kind": "MATCH_ONLY",
+   "legal_scope": "Indian High Court precedent practice (Allahabad and similar High Courts). Applies to a later bench or single judge versus an earlier Division Bench, Full Bench, coordinate or superior court decision on the same point. Appellate review of the later court's departure. Jurisdiction or time compatibility is not stated in the records and is flagged.",
+   "mandatory_slots": [
+    {
+     "slot_id": "S1",
+     "english": "An earlier decision on the legal point exists from a bench or court whose ruling binds or is coordinate with the later bench or judge."
+    },
+    {
+     "slot_id": "S2",
+     "english": "The later bench or judge declined to follow the earlier decision, or treated it as inapplicable or non-existent."
+    },
+    {
+     "slot_id": "S3",
+     "english": "The later court gave a stated reason for not applying the earlier decision, which does not itself challenge the ratio on the merits."
+    },
+    {
+     "slot_id": "S4",
+     "english": "The reviewing Court assessed that reason as not removing the earlier decision's binding force (REJECTED)."
+    }
+   ],
+   "independent_alternative_slots": [
+    {
+     "slot_id": "A1",
+     "alternatives": [
+      "Earlier decision arose in a different procedural form (appeal versus writ)",
+      "Earlier decision did not address a particular argument",
+      "Evidence Act provision relied on to escape precedent",
+      "Judicial oath relied on to escape precedent"
+     ]
+    }
+   ],
+   "complete_correlated_routes": [
+    {
+     "route_id": "R1",
+     "slot_ids": [
+      "S1 (earlier Division Bench of same High Court)",
+      "S2",
+      "S3",
+      "A1 (procedural form or unaddressed argument)",
+      "S4",
+      "consequence: follow or refer to larger bench"
+     ]
+    },
+    {
+     "route_id": "R2",
+     "slot_ids": [
+      "S1 (coordinate or superior court including Full Bench)",
+      "S2 (single judge)",
+      "S3",
+      "A1 (Evidence Act or oath)",
+      "S4"
+     ]
+    }
+   ],
+   "explicit_negative_conditions": [
+    {
+     "slot_id": "N1",
+     "english": "The later court did not refer the point to a larger bench (stated in 252896; implied only in 407786; not addressed in 214581)."
+    }
+   ],
+   "exceptions": [
+    "The sources state no exception. The ordinary-binding wording in 214581 ('ordinarily bound') leaves open unstated exceptions."
+   ],
+   "factor_combination_policy": "Not a balancing test. The family needs the earlier decision, non-application, a stated avoidance ground, and a Court assessment that the ground is insufficient. The alternative grounds are independent. Whether a distinction is genuine (as opposed to merely asserted) is a legal assessment and must stay a separate premise.",
+   "typed_role_map": {
+    "EarlierDecision": "court_decision",
+    "LaterBench": "bench_or_judge",
+    "AvoidanceGround": "stated_reason",
+    "ReviewingCourt": "court",
+    "LargerBench": "bench"
+   },
+   "member_record_ids": [
+    "407786::issue_2",
+    "252896::issue_3",
+    "214581::issue_3"
+   ],
+   "nonmember_record_ids": [
+    "1385217::issue_3",
+    "1931795::issue_2",
+    "510213::issue_1",
+    "777303::issue_1",
+    "1471463::issue_2",
+    "1758738::issue_1",
+    "1009476::issue_1",
+    "912722::issue_1"
+   ],
+   "per_member_slot_bindings": [
+    {
+     "record_id": "407786::issue_2",
+     "slot_id": "S1",
+     "span_id": "F1",
+     "quote": "An earlier Division Bench had decided the relevant legal point in an appeal.",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "407786::issue_2",
+     "slot_id": "S2",
+     "span_id": "F2",
+     "quote": "declined to follow the earlier decision because it arose in an appeal",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "407786::issue_2",
+     "slot_id": "A1",
+     "span_id": "F2",
+     "quote": "A later Division Bench considered the same legal point in a writ proceeding",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "407786::issue_2",
+     "slot_id": "S4",
+     "span_id": "CONCLUSION",
+     "quote": "The earlier Division Bench\u2019s ratio was binding despite the different procedural forms",
+     "kind": "intermediate_assessment"
+    },
+    {
+     "record_id": "252896::issue_3",
+     "slot_id": "S1",
+     "span_id": "F1",
+     "quote": "An earlier decision of a division bench of the same High Court addressed the legal status of an occupant who remained in possession after termination of a tenancy.",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "252896::issue_3",
+     "slot_id": "S2",
+     "span_id": "F2",
+     "quote": "A later division bench considered the earlier decision inapplicable because a particular argument had not been addressed in it",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "252896::issue_3",
+     "slot_id": "N1",
+     "span_id": "F2",
+     "quote": "and proceeded without referring the issue to a larger bench",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "252896::issue_3",
+     "slot_id": "S4",
+     "span_id": "CONCLUSION",
+     "quote": "The later division bench should have referred the matter to a larger bench rather than bypassing the earlier decision.",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "214581::issue_3",
+     "slot_id": "S2",
+     "span_id": "F1",
+     "quote": "A single judge declined to follow decisions of courts of coordinate or superior authority, including a Full Bench decision, and treated the Full Bench decision as having no legal existence.",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "214581::issue_3",
+     "slot_id": "S3",
+     "span_id": "F2",
+     "quote": "The judge relied on the Evidence Act and the judicial oath as reasons for not being bound by precedent.",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "214581::issue_3",
+     "slot_id": "S4",
+     "span_id": "CONCLUSION",
+     "quote": "reliance on the Evidence Act or the judicial oath does not justify ignoring that rule",
+     "kind": "intermediate_assessment"
+    }
+   ],
+   "assessment_distribution": "3 records and 3 independent matter groups. In all three the Court REJECTED the avoidance ground. Result: the later court should have followed the earlier decision or referred to a larger bench (252896, 407786), or was bound ordinarily (214581). These are advocacy-free appellate assessments of lower-court conduct. 252896 only implies that the distinction was inadequate ('cannot distinguish it').",
+   "unresolved_requirements": [
+    "Whether 'cannot distinguish' in 252896 is a separate Court finding on the distinction or only a restatement of the rule.",
+    "214581 does not state non-referral and concerns a single judge, so it may need a separate route or an overlap with p39_hc_single_judge_vs_same_court_precedent_must_follow_or_refer.",
+    "Overlap with existing coordinate-bench and single-judge families must be handled at Boolean lift: this family adds the stated-ground slot and the assessment of that ground.",
+    "Jurisdiction and version compatibility are not stated in the records."
+   ],
+   "readiness": "NEEDS_SOURCE_REVIEW"
+  },
+  {
+   "family_id": "p39_sc_bench_strength_hierarchy_larger_bench_view_prevails",
+   "precise_label": "Supreme Court bench-strength hierarchy: a smaller bench must follow, or first refer to a bench of the earlier decision's strength, rather than prefer its own view over a larger-bench decision",
+   "abstract_issue": "How bench strength governs which Supreme Court view prevails or what reference route is proper when a smaller bench's view conflicts with, or doubts, a larger-bench decision.",
+   "governing_rule_or_test": "As stated in the sources: (a) per Union of India v. K.S. Subramanian, a court identifies and follows the larger-bench view in preference to a conflicting smaller-bench view; (b) per Pradip Chandra Parija v. Pramod Chandra Patnaik, a two-judge bench must follow a three-judge decision. If it considers the decision so incorrect that it cannot be followed, it refers the matter to a three-judge bench with reasons, and a five-judge reference may follow only if that bench also considers the earlier decision incorrect.",
+   "task_kind": "MATCH_ONLY",
+   "legal_scope": "Supreme Court of India inter-bench discipline. Larger-bench versus smaller-bench decisions on the same legal point. The Court's identity is explicit in 593401 and inferred for 89840135 (from the five-judge reference).",
+   "mandatory_slots": [
+    {
+     "slot_id": "S1",
+     "english": "A decision of a larger bench (for example three judges) exists on the legal point."
+    },
+    {
+     "slot_id": "S2",
+     "english": "A conflicting smaller-bench decision exists, or a smaller bench questions the larger-bench decision's correctness."
+    },
+    {
+     "slot_id": "S3",
+     "english": "The Court applies a stated rule of judicial discipline or practice tying the outcome to relative bench strength."
+    }
+   ],
+   "independent_alternative_slots": [],
+   "complete_correlated_routes": [
+    {
+     "route_id": "R1",
+     "slot_ids": [
+      "S1",
+      "S2 (conflicting decisions before the Court)",
+      "S3 (K.S. Subramanian)",
+      "result: larger-bench view followed, smaller-bench view not preferred"
+     ]
+    },
+    {
+     "route_id": "R2",
+     "slot_ids": [
+      "S1 (three-judge decision)",
+      "S2 (two-judge bench doubts it)",
+      "S3 (Pradip Chandra Parija)",
+      "result: refer first to a three-judge bench, not directly to a five-judge bench"
+     ]
+    }
+   ],
+   "explicit_negative_conditions": [
+    {
+     "slot_id": "N1",
+     "english": "R2: the three-judge bench has not itself yet considered the earlier decision incorrect."
+    }
+   ],
+   "exceptions": [
+    "89840135: the Court nonetheless answered the questions in the improper five-judge reference because related issues were pending in many cases. This is a practical, not a legal, exception and its status is unclear."
+   ],
+   "factor_combination_policy": "Two distinct routes with different results. Do not merge them into one rule without review.",
+   "typed_role_map": {
+    "LargerBenchDecision": "court_decision",
+    "SmallerBenchView": "court_decision_or_bench",
+    "ReferringBench": "bench",
+    "TargetBench": "bench"
+   },
+   "member_record_ids": [
+    "593401::issue_9",
+    "89840135::issue_2"
+   ],
+   "nonmember_record_ids": [
+    "1340845::issue_0",
+    "214581::issue_3",
+    "912722::issue_1"
+   ],
+   "per_member_slot_bindings": [
+    {
+     "record_id": "593401::issue_9",
+     "slot_id": "S1",
+     "span_id": "F2",
+     "quote": "The Court identified relevant decisions of larger benches and a contrary decision of a smaller bench.",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "593401::issue_9",
+     "slot_id": "S3",
+     "span_id": "PRINCIPLE",
+     "quote": "a court should identify and follow the view expressed by a larger bench in preference to a conflicting view expressed by a smaller bench",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "593401::issue_9",
+     "slot_id": "S2",
+     "span_id": "F1",
+     "quote": "The parties relied on Supreme Court decisions expressing different views on the legal character of grants relating to forest produce.",
+     "kind": "allegation"
+    },
+    {
+     "record_id": "89840135::issue_2",
+     "slot_id": "S1",
+     "span_id": "F1",
+     "quote": "Two judges questioned the correctness of an earlier decision of a three-judge bench and referred the matter to a five-judge bench.",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "89840135::issue_2",
+     "slot_id": "S3",
+     "span_id": "PRINCIPLE",
+     "quote": "judicial discipline and propriety require a two-judge bench to follow a three-judge decision",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "89840135::issue_2",
+     "slot_id": "N1",
+     "span_id": "PRINCIPLE",
+     "quote": "a five-judge reference may follow if that bench also considers the earlier decision incorrect",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "89840135::issue_2",
+     "slot_id": "S2",
+     "span_id": "CONCLUSION",
+     "quote": "The direct reference by the two-judge bench was improper",
+     "kind": "intermediate_assessment"
+    }
+   ],
+   "assessment_distribution": "2 records and 2 independent matter groups. 593401: larger-bench view governs (ACCEPTED as the rule). 89840135: the direct reference was improper (REJECTED), although the Court still answered the questions. No contrary outcomes.",
+   "unresolved_requirements": [
+    "The two routes give different consequences (follow versus refer to an intermediate bench). It must be decided whether they share a Boolean skeleton or are two families.",
+    "In 593401 the actual bench strengths are not stated; only 'larger benches' and 'smaller bench'.",
+    "In 89840135 the status of the practical continuation is unclear.",
+    "The identity of the Court is explicit only in 593401."
+   ],
+   "readiness": "NEEDS_SOURCE_REVIEW"
+  },
+  {
+   "family_id": "p39_sc_divergent_views_directed_to_chief_justice_for_larger_bench",
+   "precise_label": "Supreme Court bench unable to resolve divergent legal views (between earlier decisions or between its own judges) directs the matter to the Chief Justice for a larger bench and leaves the merits undecided",
+   "abstract_issue": "Whether and how a bench confronting unresolved divergent legal views on a question material to the appeal withholds merits resolution and sends the matter for a larger-bench determination.",
+   "governing_rule_or_test": "As stated in the sources: no statutory provision or earlier case is identified in 56073873. In 1340845 the Court considered that the contention should be considered by a larger bench because of the conflict among earlier decisions, one given by a three-judge bench.",
+   "task_kind": "MATCH_ONLY",
+   "legal_scope": "Supreme Court appeals involving a statutory interpretation or legal question on which views diverge (ceiling law computation; emergency acquisition payment). The Court's identity is inferred in 1340845. Referral and no-merits-disposition stage.",
+   "mandatory_slots": [
+    {
+     "slot_id": "S1",
+     "english": "A question of law material to the appeal exists on which views diverge."
+    },
+    {
+     "slot_id": "S2",
+     "english": "The divergence is not resolved by the bench (not decided by majority or by choosing a precedent)."
+    },
+    {
+     "slot_id": "S3",
+     "english": "The bench directs placement before the Chief Justice for a larger bench."
+    }
+   ],
+   "independent_alternative_slots": [
+    {
+     "slot_id": "A1",
+     "alternatives": [
+      "Divergence between earlier decisions, one of which is a larger-bench decision",
+      "Divergence between the judges of the same bench in their separate judgments"
+     ]
+    }
+   ],
+   "complete_correlated_routes": [
+    {
+     "route_id": "R1",
+     "slot_ids": [
+      "S1",
+      "A1 (conflicting earlier decisions)",
+      "S2",
+      "S3"
+     ]
+    },
+    {
+     "route_id": "R2",
+     "slot_ids": [
+      "S1",
+      "A1 (judges' conflicting conclusions)",
+      "S2",
+      "S3"
+     ]
+    }
+   ],
+   "explicit_negative_conditions": [
+    {
+     "slot_id": "N1",
+     "english": "The appeal was not conclusively disposed of on the merits by this bench's judgment."
+    }
+   ],
+   "exceptions": [],
+   "factor_combination_policy": "Both A1 routes are separate complete routes. R1 overlaps with the existing family p39_conflicting_precedents_refer_to_larger_bench_not_choose, so the new contribution is R2 (an intra-bench split).",
+   "typed_role_map": {
+    "DivergentView": "legal_view",
+    "Bench": "bench",
+    "ChiefJustice": "office",
+    "LargerBench": "bench"
+   },
+   "member_record_ids": [
+    "1340845::issue_0",
+    "56073873::issue_7"
+   ],
+   "nonmember_record_ids": [
+    "912722::issue_1",
+    "1009476::issue_1"
+   ],
+   "per_member_slot_bindings": [
+    {
+     "record_id": "1340845::issue_0",
+     "slot_id": "A1",
+     "span_id": "F3",
+     "quote": "The Court considered earlier decisions that addressed the computation question differently",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "1340845::issue_0",
+     "slot_id": "S2",
+     "span_id": "CONCLUSION",
+     "quote": "The Court did not resolve the substantive computation question.",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "1340845::issue_0",
+     "slot_id": "S3",
+     "span_id": "CONCLUSION",
+     "quote": "It directed that the case be placed before the Chief Justice for an appropriate direction because the contention should be considered by a larger bench.",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "56073873::issue_7",
+     "slot_id": "S1",
+     "span_id": "F1",
+     "quote": "The two judges reached conflicting conclusions about whether advance payment was a condition precedent to possession and vesting.",
+     "kind": "admitted_fact"
+    },
+    {
+     "record_id": "56073873::issue_7",
+     "slot_id": "S3",
+     "span_id": "CONCLUSION",
+     "quote": "The judges referred the matter to the Chief Justice of India for placement before a larger Bench to resolve their divergent views and answer the questions of law",
+     "kind": "legal_qualification"
+    },
+    {
+     "record_id": "56073873::issue_7",
+     "slot_id": "N1",
+     "span_id": "CONCLUSION",
+     "quote": "the appeal was not conclusively disposed of by a majority ruling in this judgment",
+     "kind": "legal_qualification"
+    }
+   ],
+   "assessment_distribution": "2 records and 2 independent matter groups. Both resulted in a referral and no merits determination (an order-type result, not a Court assessment of the merits). In both the Court directed referral. No contrast cases.",
+   "unresolved_requirements": [
+    "1340845: the identity of the Court is not explicit, and the bench composition is not stated.",
+    "56073873 identifies no authority for referral, so there is no stated rule to ground a Boolean rule beyond the order itself.",
+    "R1 overlaps with the existing conflicting-precedents family; the new content is only R2.",
+    "Whether judge-divergence (R2) and precedent-conflict (R1) share the same legal function is unreviewed."
+   ],
+   "readiness": "NEEDS_SOURCE_REVIEW"
+  }
+ ],
+ "disposition_ledger": [
+  {
+   "record_id": "1009476::issue_1",
+   "family_ids": [
+    "p39_hc_single_judge_vs_same_court_precedent_must_follow_or_refer"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1340845::issue_0",
+   "family_ids": [
+    "p39_sc_divergent_views_directed_to_chief_justice_for_larger_bench",
+    "p39_conflicting_precedents_refer_to_larger_bench_not_choose"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1385217::issue_3",
+   "family_ids": [
+    "p39_hc_coordinate_bench_disagreement_must_refer"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1471463::issue_2",
+   "family_ids": [
+    "p39_hc_single_judge_vs_same_court_precedent_must_follow_or_refer"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1575163::issue_0",
+   "family_ids": [],
+   "status": "SINGLETON"
+  },
+  {
+   "record_id": "1758738::issue_1",
+   "family_ids": [
+    "p39_hc_single_judge_vs_same_court_precedent_must_follow_or_refer"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "1931795::issue_2",
+   "family_ids": [
+    "p39_hc_coordinate_bench_disagreement_must_refer"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "214581::issue_3",
+   "family_ids": [
+    "p39_stated_ground_for_avoiding_binding_precedent_held_insufficient",
+    "p39_hc_single_judge_vs_same_court_precedent_must_follow_or_refer"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "252896::issue_3",
+   "family_ids": [
+    "p39_stated_ground_for_avoiding_binding_precedent_held_insufficient",
+    "p39_hc_coordinate_bench_disagreement_must_refer"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "407786::issue_2",
+   "family_ids": [
+    "p39_stated_ground_for_avoiding_binding_precedent_held_insufficient",
+    "p39_hc_coordinate_bench_disagreement_must_refer"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "510213::issue_1",
+   "family_ids": [
+    "p39_hc_coordinate_bench_disagreement_must_refer"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "56073873::issue_7",
+   "family_ids": [
+    "p39_sc_divergent_views_directed_to_chief_justice_for_larger_bench"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "593401::issue_9",
+   "family_ids": [
+    "p39_sc_bench_strength_hierarchy_larger_bench_view_prevails"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "777303::issue_1",
+   "family_ids": [
+    "p39_hc_coordinate_bench_disagreement_must_refer"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "89840135::issue_2",
+   "family_ids": [
+    "p39_sc_bench_strength_hierarchy_larger_bench_view_prevails"
+   ],
+   "status": "MEMBER"
+  },
+  {
+   "record_id": "912722::issue_1",
+   "family_ids": [
+    "p39_conflicting_precedents_refer_to_larger_bench_not_choose"
+   ],
+   "status": "MEMBER"
+  }
+ ]
+}
