@@ -1,0 +1,338 @@
+{
+ "family_id": "union_mining_field_ousts_subordinate_power",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "MATCH_ONLY, PROPOSED_UNCHECKED. In the same Case and IRAC record, a parliamentary mines-and-minerals statute declares Union control and governs a field (S1). A subordinate body (State legislature, State executive or district council) enacts, claims or exercises power through a measure over a matter (S2). The Court characterises that same matter as falling within the field occupied by that same central statute (S3). The matter is one of three alternatives: grant or regulation of mining leases, a levy or fee tied to mineral development or royalty, or disposal of mine waste (A1). There is also a positively recorded reviewed assessment that the central enactment does not itself delegate that specific matter to the State (N1). The recorded conclusion that the measure is invalid or ineffective is only an annotation and appears in no antecedent. S3 must not be inferred from that conclusion. The expression is a record matcher. It states no sufficiency rule and does not establish actual law. The fee-versus-tax characterisation, executive-versus-legislative competence and the levy-versus-lease-regulation partition are separate issues that are not folded in here.",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "central_mining_statute_declares_union_control_over_field",
+   "roles": [
+    {
+     "role": "CentralStatute",
+     "type": "legislation"
+    },
+    {
+     "role": "DeclarationOfUnionControl",
+     "type": "legal_provision"
+    },
+    {
+     "role": "Field",
+     "type": "legislative_field"
+    }
+   ],
+   "meaning": "S1: The CentralStatute (the Mines and Minerals (Development and Regulation) Act 1957), through its DeclarationOfUnionControl (section 2), declares Union control over mine regulation and mineral development and governs the Field. This is document content of the statute, not a Court conclusion about extent.",
+   "kind": "document_content"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "subordinate_body_exercises_power_over_matter_by_measure",
+   "roles": [
+    {
+     "role": "SubordinateBody",
+     "type": "state_legislature|state_executive|district_council"
+    },
+    {
+     "role": "Measure",
+     "type": "law|rule|executive_grant|levy"
+    },
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    }
+   ],
+   "meaning": "S2: The SubordinateBody enacts, claims or exercises power over the Matter by the Measure at issue in this record. Enacting, claiming and exercising are all covered. This says nothing about whether the power is valid.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "court_characterises_matter_as_within_occupied_field",
+   "roles": [
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    },
+    {
+     "role": "Field",
+     "type": "legislative_field"
+    },
+    {
+     "role": "CentralStatute",
+     "type": "legislation"
+    }
+   ],
+   "meaning": "S3: The Court's own assessment, by pith and substance, is that the Matter falls within the Field occupied by the CentralStatute and not within a distinct State-list subject. It is an intermediate assessment, to the extent of the field actually occupied. It must not be derived from the invalidity conclusion.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "matter_is_grant_or_regulation_of_mining_leases",
+   "roles": [
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    }
+   ],
+   "meaning": "A1-alt1: The Matter is the grant or regulation of mining leases (including prospecting licences and leases).",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "matter_is_levy_tied_to_mineral_development_or_royalty",
+   "roles": [
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    }
+   ],
+   "meaning": "A1-alt2: The Matter is a levy or fee tied to mineral development or royalty. Whether it is a fee or a tax is a separate question and is not decided here.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "matter_is_disposal_of_mine_waste",
+   "roles": [
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    }
+   ],
+   "meaning": "A1-alt3: The Matter is disposal of mine waste (for example, coal-washery slurry).",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a7",
+   "predicate": "no_central_delegation_of_matter_to_state_found",
+   "roles": [
+    {
+     "role": "CentralStatute",
+     "type": "legislation"
+    },
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    }
+   ],
+   "meaning": "N1: Positively recorded reviewed assessment that the CentralStatute does not itself delegate the specific Matter to the State (for example, minor-mineral lease-grant rules under sections 14 and 15 would defeat this). This is a legal assessment, not raw statute text. Absence of an assessment is UNKNOWN, not TRUE. A positive finding of delegation makes it FALSE.",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "CentralStatute",
+     "DeclarationOfUnionControl",
+     "Field"
+    ]
+   },
+   {
+    "atom": "a2",
+    "vars": [
+     "SubordinateBody",
+     "Measure",
+     "Matter"
+    ]
+   },
+   {
+    "atom": "a3",
+    "vars": [
+     "Matter",
+     "Field",
+     "CentralStatute"
+    ]
+   },
+   {
+    "op": "OR",
+    "args": [
+     {
+      "atom": "a4",
+      "vars": [
+       "Matter"
+      ]
+     },
+     {
+      "atom": "a5",
+      "vars": [
+       "Matter"
+      ]
+     },
+     {
+      "atom": "a6",
+      "vars": [
+       "Matter"
+      ]
+     }
+    ]
+   },
+   {
+    "atom": "a7",
+    "vars": [
+     "CentralStatute",
+     "Matter"
+    ]
+   }
+  ]
+ },
+ "schema_delta": [
+  {
+   "predicate": "central_mining_statute_declares_union_control_over_field",
+   "roles": [
+    {
+     "role": "CentralStatute",
+     "type": "legislation"
+    },
+    {
+     "role": "DeclarationOfUnionControl",
+     "type": "legal_provision"
+    },
+    {
+     "role": "Field",
+     "type": "legislative_field"
+    }
+   ],
+   "meaning": "The central mines-and-minerals statute, through its declaration provision, declares Union control and governs the Field. Document content only.",
+   "kind": "document_content"
+  },
+  {
+   "predicate": "subordinate_body_exercises_power_over_matter_by_measure",
+   "roles": [
+    {
+     "role": "SubordinateBody",
+     "type": "state_legislature|state_executive|district_council"
+    },
+    {
+     "role": "Measure",
+     "type": "law|rule|executive_grant|levy"
+    },
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    }
+   ],
+   "meaning": "The subordinate body enacts, claims or exercises power over the Matter by the Measure. Validity is not asserted.",
+   "kind": "admitted_fact"
+  },
+  {
+   "predicate": "court_characterises_matter_as_within_occupied_field",
+   "roles": [
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    },
+    {
+     "role": "Field",
+     "type": "legislative_field"
+    },
+    {
+     "role": "CentralStatute",
+     "type": "legislation"
+    }
+   ],
+   "meaning": "The Court's assessment that the Matter falls in the Field occupied by the CentralStatute and not in a distinct State-list subject.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "matter_is_grant_or_regulation_of_mining_leases",
+   "roles": [
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    }
+   ],
+   "meaning": "The Matter is the grant or regulation of mining leases.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "matter_is_levy_tied_to_mineral_development_or_royalty",
+   "roles": [
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    }
+   ],
+   "meaning": "The Matter is a levy or fee tied to mineral development or royalty.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "matter_is_disposal_of_mine_waste",
+   "roles": [
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    }
+   ],
+   "meaning": "The Matter is disposal of mine waste (slurry).",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "no_central_delegation_of_matter_to_state_found",
+   "roles": [
+    {
+     "role": "CentralStatute",
+     "type": "legislation"
+    },
+    {
+     "role": "Matter",
+     "type": "subject_matter"
+    }
+   ],
+   "meaning": "Positively recorded reviewed assessment that the CentralStatute does not itself delegate the specific Matter to the State. Absence is UNKNOWN. This is the explicit-negative predicate for N1 and is never Prolog failure to find a delegation.",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "expected": [
+  {
+   "record_id": "103351709::issue_6",
+   "value": "UNKNOWN",
+   "reason": "a1 TRUE (national mining legislation governing minerals, section 2 and Entry 54 considered). a2 TRUE (district council claims authority over mining matters; Measure = council law or claim). a3 TRUE on the PRINCIPLE (Union control denuded the council's power in that field). A1 is TRUE via a4 (grant or regulation of mining leases). a7 has no positively recorded N1 assessment in the supplied text, so it is UNKNOWN and the AND is UNKNOWN. It would become TRUE if N1 is reviewed and recorded. Sixth Schedule district council partition applies."
+  },
+  {
+   "record_id": "1752601::issue_0",
+   "value": "UNKNOWN",
+   "reason": "a1 TRUE (section 2 declaration). a2 TRUE (State legislature amended its land-reform statute to substitute lease terms). a3 is probably TRUE but the PRINCIPLE is truncated, so review is needed. A1 is TRUE via a4 (minor-mineral leases). a7 needs source review: sections 14 and 15 leave State rules on the grant of minor-mineral licences and leases, so N1 may be FALSE for the grant of minor-mineral leases and TRUE only for the narrower matter of the amendment altering existing lease terms. The result is UNKNOWN pending that review, and the matter binding must be fixed before reviewing. A possible CONFLICT should be queued if both readings are recorded."
+  },
+  {
+   "record_id": "1714839::issue_3",
+   "value": "UNKNOWN",
+   "reason": "a1 TRUE (the central Act, including section 2, declares Union control over mineral development). a2 TRUE (State statute imposing a cess on land held under a mining lease; Measure = levy). a3 is supported by the PRINCIPLE (the declaration erodes State competence to the extent of the field assumed). A1 is TRUE via a5 (levy earmarked for development of mineral-bearing areas). The fee characterisation is kept separate from field occupation. a7 has no positively recorded assessment, so it is UNKNOWN and the AND is UNKNOWN."
+  },
+  {
+   "record_id": "1714839::issue_0",
+   "value": "UNKNOWN",
+   "reason": "a1 is TRUE on F4 (central legislation regulating mineral development and addressing royalties, dead rent and fees). The text of the section 2 declaration is not shown, so this should be checked. a2 TRUE (State levy on mining lands calculated on royalty). a3 is supported by the ISSUE (intrudes into the field of Union control), but the PRINCIPLE is truncated. A1 is TRUE via a5. The service-nexus fee-versus-tax sub-issue is out of scope. a7 has no recorded assessment, so it is UNKNOWN and the AND is UNKNOWN. Same matter group as 1714839::issue_3, so it counts once for independence."
+  },
+  {
+   "record_id": "1907642::issue_0",
+   "value": "UNKNOWN",
+   "reason": "a1 is UNKNOWN: F1 and F4 refer to a central statutory regime prescribing royalty rates, but the declaration provision is not shown and the PRINCIPLE is truncated. a2 TRUE (State cess with royalty included in land revenue). a3 is stated only in the ISSUE (central regime occupies the relevant field), and the PRINCIPLE is truncated, so a3 is probably TRUE but needs review. A1 is TRUE via a5 (cess on royalty). a7 is UNKNOWN. The AND is UNKNOWN. Needs source review."
+  },
+  {
+   "record_id": "1247047::issue_2",
+   "value": "UNKNOWN",
+   "reason": "a1 TRUE (parliamentary declaration and the governing Act, sections 2 and 18). a2 TRUE (State Government executive grants of slurry settlements or leases; SubordinateBody = state_executive, Measure = executive_grant). a3 TRUE (slurry is mine waste whose disposal falls within the subject controlled by parliamentary legislation; the State Legislature lacked power). A1 is TRUE via a6. a7 has no positively recorded assessment, so it is UNKNOWN and the AND is UNKNOWN. This record overlaps the executive-authority family, so a legislative-versus-executive partition guard is needed."
+  },
+  {
+   "record_id": "21773::issue_1",
+   "value": "UNKNOWN",
+   "reason": "Nonmember. The record text was not supplied. The card says the Court found no displacement where the levy did not regulate or develop mines, so a3 is likely FALSE if a reviewed explicit negative assessment exists. Without the text, UNKNOWN."
+  },
+  {
+   "record_id": "1035057::issue_0",
+   "value": "UNKNOWN",
+   "reason": "Nonmember. The record text was not supplied. The card says the Court found no displacement of a distinct-purpose levy, so a3 is likely FALSE if recorded. Without the text, UNKNOWN."
+  },
+  {
+   "record_id": "1714839::issue_1",
+   "value": "UNKNOWN",
+   "reason": "Nonmember. The record text was not supplied. It is a different issue in the same matter group as the members and is not evaluated here."
+  },
+  {
+   "record_id": "1752601::issue_1",
+   "value": "UNKNOWN",
+   "reason": "Nonmember. The record text was not supplied. It is a different issue in the same matter group as the members and is not evaluated here."
+  }
+ ],
+ "_json_repaired": true
+}

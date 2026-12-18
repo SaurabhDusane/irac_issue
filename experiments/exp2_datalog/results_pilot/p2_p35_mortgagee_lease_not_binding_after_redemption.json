@@ -1,0 +1,156 @@
+{
+ "family_id": "mortgagee_lease_not_binding_after_redemption",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "S1 AND S2 AND [(N1 AND N2) OR (N2 AND N3 AND N4) OR N1 OR N4]. A tenancy was created by a mortgagee in possession (S1). The mortgage has been redeemed and the owner or mortgagor seeks possession against the occupant (S2). At least one of the card's four correlated negative-assessment routes holds: R1 = N1+N2, R2 = N2+N3+N4, R3 = N1, R4 = N4 (S1 and S2 are factored out as mandatory guards). N1 to N4 are explicit reviewed negatives: not prudent management, no mortgagor concurrence, no clear deed authorisation beyond redemption, and no independent statutory right. The Court's outcome (tenancy not binding, tenant cannot resist possession) is kept as an evaluator annotation and is not in the antecedent. This is a matcher only (MATCH_ONLY). It licenses no supported effect, and the routes are NOT confirmed as legally sufficient.",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "tenancy_created_by_mortgagee_in_possession",
+   "roles": [
+    {
+     "role": "Mortgagee",
+     "type": "person"
+    },
+    {
+     "role": "Mortgagor_or_Owner",
+     "type": "person"
+    },
+    {
+     "role": "Occupant_Tenant",
+     "type": "person"
+    },
+    {
+     "role": "Premises",
+     "type": "property"
+    },
+    {
+     "role": "Mortgage",
+     "type": "legal_instrument"
+    },
+    {
+     "role": "Lease",
+     "type": "legal_instrument"
+    }
+   ],
+   "meaning": "S1: On the source facts, the Lease of the Premises to the Occupant_Tenant was granted by the Mortgagee while in possession under the Mortgage, not by the Mortgagor_or_Owner. A hypothetical ('even assuming') or merely alleged inducting is not TRUE.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "mortgage_redeemed_and_possession_sought_against_occupant",
+   "roles": [
+    {
+     "role": "Mortgagor_or_Owner",
+     "type": "person"
+    },
+    {
+     "role": "Occupant_Tenant",
+     "type": "person"
+    },
+    {
+     "role": "Premises",
+     "type": "property"
+    },
+    {
+     "role": "Mortgage",
+     "type": "legal_instrument"
+    },
+    {
+     "role": "Redemption",
+     "type": "event"
+    }
+   ],
+   "meaning": "S2: The Mortgage was redeemed in the Redemption event, so the mortgagee's interest has ended, and the Mortgagor_or_Owner seeks possession of the Premises against the Occupant_Tenant. A pending redemption suit or a mere obligation to return possession does not make this TRUE. The slot is compound and is a candidate for splitting.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "no_prudent_management_found",
+   "roles": [
+    {
+     "role": "Mortgagee",
+     "type": "person"
+    },
+    {
+     "role": "Lease",
+     "type": "legal_instrument"
+    },
+    {
+     "role": "Premises",
+     "type": "property"
+    }
+   ],
+   "meaning": "N1: Positively recorded reviewed Court or lower-court assessment that the Mortgagee's letting under the Lease was not an act of prudent, bona fide management in the ordinary course. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "no_mortgagor_concurrence_found",
+   "roles": [
+    {
+     "role": "Mortgagor_or_Owner",
+     "type": "person"
+    },
+    {
+     "role": "Occupant_Tenant",
+     "type": "person"
+    },
+    {
+     "role": "Lease",
+     "type": "legal_instrument"
+    }
+   ],
+   "meaning": "N2: Positively recorded reviewed finding that the Mortgagor_or_Owner did not approve, concur in or adopt a tenancy of the Occupant_Tenant under the Lease continuing after redemption. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "no_deed_authorisation_beyond_redemption_found",
+   "roles": [
+    {
+     "role": "Mortgage",
+     "type": "legal_instrument"
+    },
+    {
+     "role": "Lease",
+     "type": "legal_instrument"
+    }
+   ],
+   "meaning": "N3: Positively recorded reviewed assessment that the Mortgage deed does not clearly and specifically authorise a tenancy such as the Lease to extend beyond redemption, or requires return of possession on redemption. This is a legal assessment of the deed, not raw deed content. Absence of an assessment is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "no_statutory_right_to_remain_found",
+   "roles": [
+    {
+     "role": "Occupant_Tenant",
+     "type": "person"
+    },
+    {
+     "role": "Premises",
+     "type": "property"
+    }
+   ],
+   "meaning": "N4: Positively recorded reviewed Court assessment that no statute confers or enlarges an independent right for the Occupant_Tenant to remain in the Premises against the owner or mortgagor. Absence of an assessment is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "Mortgagee",
+     "Mortgagor_or_Owner",
+     "Occupant_Tenant",
+     "Premises",
+     "Mortgage",
+     "Lease"
+    ]
+   }
+  ]
+ },
+ "_json_repaired": true
+}

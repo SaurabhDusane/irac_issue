@@ -1,0 +1,317 @@
+{
+ "family_id": "hc_single_judge_vs_same_court_precedent_must_follow_or_refer",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "An applicable earlier decision of the same High Court (or of a coordinate or superior court) exists on the point. AND a single judge either (decides contrary to or declines to follow it, OR reconsiders it alone although it was not overruled by the Supreme Court, OR relies on the Evidence Act or the judicial oath as grounds for not being bound). AND it is positively recorded that the judge did not refer the matter to a Division Bench or larger bench. AND it is positively recorded that no larger-bench ruling displaces the earlier decision. This is a record matcher only. The Court's adverse assessment of the judge's conduct (REJECTED) and the follow-or-refer conclusion are kept as annotations and are not antecedent atoms.",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "applicable_earlier_decision_of_same_or_superior_court_found",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "S1: On the record, EarlierDecision (of the same High Court, or of a coordinate or superior court) is applicable to LegalPoint, which is before SingleJudge. A party's bare citation is an allegation and is not TRUE.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "judge_decided_contrary_to_or_declined_to_follow_earlier_decision",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "S2/A1-alt2: SingleJudge decided contrary to, or declined to follow, EarlierDecision. This is the account recorded in the source of the judge's conduct.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "judge_reconsidered_earlier_decision_alone",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "S2/A1-alt1 (part 1): SingleJudge, sitting alone, reconsidered EarlierDecision.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "earlier_decision_not_overruled_by_supreme_court_found",
+   "roles": [
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "S2/A1-alt1 (part 2): Positively recorded statement that EarlierDecision had not been overruled by the Supreme Court, directly or by necessary implication. Absence of a statement is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "judge_relied_on_evidence_act_or_oath_to_disregard_precedent",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "S2/A1-alt3: SingleJudge relied on the Evidence Act (e.g. s.165) and/or the judicial oath as grounds for not being bound by EarlierDecision.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "no_referral_to_larger_bench_found",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "S3 (explicit negative of N1): Positively recorded finding that SingleJudge did not refer the disagreement or reconsideration of EarlierDecision on LegalPoint to a Division Bench or larger bench. Absence of a statement about referral is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a7",
+   "predicate": "no_larger_bench_contrary_ruling_found",
+   "roles": [
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "N2 guard (explicit negative): Positively recorded assessment that no larger bench has ruled contrary to EarlierDecision on LegalPoint. A conditional 'unless a larger bench had ruled otherwise' is not a recorded negative. Absence is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "SingleJudge",
+     "EarlierDecision",
+     "LegalPoint"
+    ]
+   },
+   {
+    "op": "OR",
+    "args": [
+     {
+      "atom": "a2",
+      "vars": [
+       "SingleJudge",
+       "EarlierDecision"
+      ]
+     },
+     {
+      "op": "AND",
+      "args": [
+       {
+        "atom": "a3",
+        "vars": [
+         "SingleJudge",
+         "EarlierDecision"
+        ]
+       },
+       {
+        "atom": "a4",
+        "vars": [
+         "EarlierDecision"
+        ]
+       }
+      ]
+     },
+     {
+      "atom": "a5",
+      "vars": [
+       "SingleJudge",
+       "EarlierDecision"
+      ]
+     }
+    ]
+   },
+   {
+    "atom": "a6",
+    "vars": [
+     "SingleJudge",
+     "EarlierDecision",
+     "LegalPoint"
+    ]
+   },
+   {
+    "atom": "a7",
+    "vars": [
+     "EarlierDecision",
+     "LegalPoint"
+    ]
+   }
+  ]
+ },
+ "schema_delta": [
+  {
+   "predicate": "applicable_earlier_decision_of_same_or_superior_court_found",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "EarlierDecision of the same High Court, or of a coordinate or superior court, is applicable to LegalPoint before SingleJudge. Allegation-only citation is not TRUE.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "judge_decided_contrary_to_or_declined_to_follow_earlier_decision",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "SingleJudge decided contrary to, or declined to follow, EarlierDecision.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "judge_reconsidered_earlier_decision_alone",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "SingleJudge, sitting alone, reconsidered EarlierDecision.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "earlier_decision_not_overruled_by_supreme_court_found",
+   "roles": [
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "Positively recorded: EarlierDecision had not been overruled by the Supreme Court, directly or by necessary implication. Absence is UNKNOWN.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "judge_relied_on_evidence_act_or_oath_to_disregard_precedent",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "SingleJudge relied on the Evidence Act and/or the judicial oath as grounds for not being bound by EarlierDecision.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "no_referral_to_larger_bench_found",
+   "roles": [
+    {
+     "role": "SingleJudge",
+     "type": "judge"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "Positively recorded: SingleJudge did not refer the matter to a Division Bench or larger bench. Absence is UNKNOWN.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "no_larger_bench_contrary_ruling_found",
+   "roles": [
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "Positively recorded: no larger bench has ruled contrary to EarlierDecision on LegalPoint. Absence is UNKNOWN.",
+   "kind": "legal_qualification"
+  }
+ ],
+ "expected": [
+  {
+   "record_id": "1009476::issue_1",
+   "value": "UNKNOWN",
+   "reason": "PROPOSED_UNCHECKED. a1 TRUE (earlier High Court decisions considered, applicability implied). The S2 route a3 AND a4 is TRUE (reconsidered while sitting alone; not overruled by the Supreme Court). a6 is not explicitly recorded, because 'sitting alone' implies no referral but does not state it, so it is UNKNOWN pending review. a7 is not recorded and is UNKNOWN. The AND is UNKNOWN until a6 and a7 are reviewed and recorded as explicit negatives."
+  },
+  {
+   "record_id": "1471463::issue_2",
+   "value": "UNKNOWN",
+   "reason": "PROPOSED_UNCHECKED. a2 TRUE (judge decided contrary to the cited decision) and a6 TRUE (F2: 'without referring the matter to a larger bench'). a1 is UNKNOWN, because S1 is a party citation (allegation) and the Court's own assessment of applicability appears only in the principle/conclusion spans, which needs source review. a7 is not recorded and is UNKNOWN. The AND is UNKNOWN. It would become TRUE if a1 and a7 were reviewed as TRUE."
+  },
+  {
+   "record_id": "1758738::issue_1",
+   "value": "UNKNOWN",
+   "reason": "PROPOSED_UNCHECKED. a1 TRUE (earlier High Court decision on the landlord-successor rule). The record states the follow-or-refer rule conditionally ('should have followed ... unless a larger bench had ruled otherwise'). It does not clearly record that the judge decided contrary to the decision (a2), nor that no referral occurred (a6), nor that no larger-bench ruling exists (a7), so all three are UNKNOWN and the AND is UNKNOWN."
+  }
+ ],
+ "_json_repaired": true
+}

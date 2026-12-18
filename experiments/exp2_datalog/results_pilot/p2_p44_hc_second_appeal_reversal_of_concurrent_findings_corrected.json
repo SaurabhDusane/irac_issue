@@ -1,0 +1,309 @@
+{
+ "family_id": "hc_second_appeal_reversal_of_concurrent_findings_corrected",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "In a landlord-side rent/eviction matter, the trial court and the first appellate court reached a concurrent finding on a landlord-side issue (comparative hardship OR bona fide need). The High Court disturbed that finding in a second appeal. The finding is supported either by inspection/commissioner evidence OR by the tenant's failure to produce evidence on alternative accommodation. The Supreme Court's holding that the High Court was not justified (S3), and the assessment that no proper basis for interference exists (N1), are kept as outcome annotations only. They are deliberately excluded from the antecedent so the pattern does not contain the conclusion it describes. Matching only; no sufficiency rule is supplied (MATCH_ONLY).",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "concurrent_finding_by_trial_and_first_appellate_court",
+   "roles": [
+    {
+     "role": "TrialCourt",
+     "type": "court"
+    },
+    {
+     "role": "FirstAppellateCourt",
+     "type": "court"
+    },
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "S1: The TrialCourt and the FirstAppellateCourt reached the same (concurrent) Finding on a landlord-side eviction issue. An allegation or a party's description of the finding is not TRUE.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "finding_concerns_comparative_hardship",
+   "roles": [
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "S1 (issue type, alt 1): The Finding is an assessment of comparative hardship between landlord and tenant if eviction is granted or refused.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "finding_concerns_bona_fide_need",
+   "roles": [
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "S1 (issue type, alt 2): The Finding is an assessment that the landlord bona fide requires (additional) accommodation.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "high_court_disturbed_finding_in_appeal",
+   "roles": [
+    {
+     "role": "HighCourt",
+     "type": "court"
+    },
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    },
+    {
+     "role": "Appeal",
+     "type": "proceeding"
+    }
+   ],
+   "meaning": "S2: The HighCourt, in the Appeal, disturbed or reversed the concurrent Finding.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "appeal_is_second_appeal",
+   "roles": [
+    {
+     "role": "Appeal",
+     "type": "proceeding"
+    }
+   ],
+   "meaning": "Scope guard: The Appeal in which the High Court disturbed the finding is a second appeal, as stated in the source. It is not inferred from a generic reference to second appellate courts and not assumed from s.100 CPC.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "appeal_arises_from_rent_eviction_proceeding",
+   "roles": [
+    {
+     "role": "Appeal",
+     "type": "proceeding"
+    }
+   ],
+   "meaning": "Scope guard: The Appeal arises from a landlord's eviction proceeding under rent/tenancy law (Indian rent/eviction second appeals).",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a7",
+   "predicate": "finding_supported_by_inspection_or_commissioner_evidence",
+   "roles": [
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "A1-alt1: The record shows that evidence by inspection or a court-appointed commissioner's report supported the Finding. The existence of the report and the assessment that it supports the finding are both needed. Absence of a statement is UNKNOWN.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a8",
+   "predicate": "tenant_presented_no_evidence_of_unavailable_alternative_accommodation_found",
+   "roles": [
+    {
+     "role": "Tenant",
+     "type": "person"
+    },
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "A1-alt2: Positively recorded reviewed finding that the Tenant presented no evidence that alternative accommodation could not be obtained, relevant to the Finding. Absence of such a statement is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "TrialCourt",
+     "FirstAppellateCourt",
+     "Finding"
+    ]
+   },
+   {
+    "op": "OR",
+    "args": [
+     {
+      "atom": "a2",
+      "vars": [
+       "Finding"
+      ]
+     },
+     {
+      "atom": "a3",
+      "vars": [
+       "Finding"
+      ]
+     }
+    ]
+   },
+   {
+    "atom": "a4",
+    "vars": [
+     "HighCourt",
+     "Finding",
+     "Appeal"
+    ]
+   },
+   {
+    "atom": "a5",
+    "vars": [
+     "Appeal"
+    ]
+   },
+   {
+    "atom": "a6",
+    "vars": [
+     "Appeal"
+    ]
+   },
+   {
+    "op": "OR",
+    "args": [
+     {
+      "atom": "a7",
+      "vars": [
+       "Finding"
+      ]
+     },
+     {
+      "atom": "a8",
+      "vars": [
+       "Tenant",
+       "Finding"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "schema_delta": [
+  {
+   "predicate": "concurrent_finding_by_trial_and_first_appellate_court",
+   "roles": [
+    {
+     "role": "TrialCourt",
+     "type": "court"
+    },
+    {
+     "role": "FirstAppellateCourt",
+     "type": "court"
+    },
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "The trial court and first appellate court reached the same finding on a landlord-side eviction issue.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "finding_concerns_comparative_hardship",
+   "roles": [
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "The finding is an assessment of comparative hardship.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "finding_concerns_bona_fide_need",
+   "roles": [
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "The finding is an assessment of the landlord's bona fide need for (additional) accommodation.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "high_court_disturbed_finding_in_appeal",
+   "roles": [
+    {
+     "role": "HighCourt",
+     "type": "court"
+    },
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    },
+    {
+     "role": "Appeal",
+     "type": "proceeding"
+    }
+   ],
+   "meaning": "The High Court disturbed or reversed the finding in the appeal.",
+   "kind": "admitted_fact"
+  },
+  {
+   "predicate": "appeal_is_second_appeal",
+   "roles": [
+    {
+     "role": "Appeal",
+     "type": "proceeding"
+    }
+   ],
+   "meaning": "The appeal is, per the source, a second appeal.",
+   "kind": "admitted_fact"
+  },
+  {
+   "predicate": "appeal_arises_from_rent_eviction_proceeding",
+   "roles": [
+    {
+     "role": "Appeal",
+     "type": "proceeding"
+    }
+   ],
+   "meaning": "The appeal arises from a landlord's eviction proceeding under rent or tenancy law.",
+   "kind": "admitted_fact"
+  },
+  {
+   "predicate": "finding_supported_by_inspection_or_commissioner_evidence",
+   "roles": [
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "Inspection or commissioner-report evidence supported the finding.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "tenant_presented_no_evidence_of_unavailable_alternative_accommodation_found",
+   "roles": [
+    {
+     "role": "Tenant",
+     "type": "person"
+    },
+    {
+     "role": "Finding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "Positively recorded reviewed finding that the tenant presented no evidence that alternative accommodation could not be obtained. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "expected": [
+  {
+   "record_id": "1015492::issue_3",
+   "value": "TRUE",
+   "reason": "a1 TRUE (F1: trial and first appellate courts found greater landlord hardship). a2 TRUE (comparative hardship), so the issue-type OR is TRUE although a3 is UNKNOWN. a4 TRUE (F3). a5 TRUE (F3 says 'in the second appeal'). a6 TRUE (eviction being refused or granted, landlord and tenant). a8 TRUE (F2), so the evidence OR is TRUE even though a7 is UNKNOWN (no inspection or commissioner report is stated). PROPOSED_UNCHECKED."
+  }
+ ],
+ "_json_repaired": true
+}

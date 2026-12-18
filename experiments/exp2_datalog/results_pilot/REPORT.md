@@ -1,0 +1,41 @@
+# Three-prompt IRAC Boolean-pattern workflow (kit v1.1) — pilot
+
+5 Exp 2 communities (31, 35, 39, 43, 44; team split, train_fit only), 113 IRAC records.
+Prompts 1–3 verbatim from the kit (`kit/`); generator Claude 5.5 Sonnet; matching SWI-Prolog.
+
+## Prompts 1–2
+- 15 pattern-group families (e.g. sudden-fight Exception 4, mortgagee's lease not binding after
+  redemption, coordinate bench must refer rather than overrule, concurrent bona fide need findings
+  not disturbed). Source quotes verified verbatim: 87% of families' bindings (100% where given).
+- Gate: recurring in >= 2 independent cases, >= 80% verified quotes, not NEEDS_RICHER_REPRESENTATION:
+  11 families (1 READY, 8 NEEDS_SOURCE_REVIEW — mostly "admission kind not stated", 2 unlabeled).
+- 9 compiled to Horn clauses; pinned registry of 69 typed predicates, 0 arity conflicts.
+
+## Prompt 3 — matching (dev records)
+22 clauses, 101 body literals; Prolog and the independent three-valued checker agree 100%.
+Checker values over record x pattern: TRUE 13, FALSE 5, UNKNOWN 170.
+Exact MILP selection (fewest clauses, then literals, covering the most records): 3 clauses / 9 literals.
+
+## Add-on 1: certified minimal rules (`addons.py minimize`)
+All 9 patterns certified OPTIMAL as flat Horn programs: compiled bodies are monotone over
+positive / explicit-negative predicates, so the absorbed DNF is the unique irredundant prime-implicant
+form. Each clause verified prime and essential; equivalence with the Prompt-2 AST checked over 930
+truth assignments. Helper factoring never lowered the lexicographic cost. Prolog matches identical.
+
+## Add-on 2: two-extractor consensus facts (`addons.py consensus`)
+Second extractor gcp-deepmind/geminipro3_1 on the same pinned registry and prompt.
+Cohen's kappa (record x predicate, TRUE/FALSE/UNKNOWN) = **0.81**; raw agreement 94%; 167 of 199
+facts agreed.
+
+| facts | matches | member-pair recall | precision vs members | record coverage |
+|---|---|---|---|---|
+| Sonnet | 13 | 14.6% | 54% | 11.5% |
+| Gemini Pro | 15 | 18.8% | 60% | 13.3% |
+| consensus | 12 | 12.5% | 50% | 10.6% |
+
+## Reading
+The rules are certified minimal and the facts are reliable (kappa 0.81), so the low coverage is not
+noise: rules need 3–6 conditions while the IRAC summaries state ~2 per record (UNKNOWN 170 vs FALSE 5).
+As in Exp 3, the lever is grounding Pass B facts on the judgment text, not looser rules.
+"Precision vs members" counts matches outside Prompt-1 membership as unexpected; several are genuine
+(e.g. other mortgage-lease records) and need review rather than rejection.

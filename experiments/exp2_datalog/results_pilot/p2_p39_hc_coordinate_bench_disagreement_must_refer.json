@@ -1,0 +1,274 @@
+{
+ "family_id": "hc_coordinate_bench_disagreement_must_refer",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "An earlier decision of a bench of a High Court decides a legal point. A later bench of the same High Court, of equal or lesser strength, decides the same point. It departs from the earlier decision by one of the following: declining to follow it, rejecting it as wrong without being able to distinguish it, treating it as inapplicable on a ground that does not validly distinguish it, or taking a contrary view and acting on it. A reviewed finding records that the later bench did not refer the question to a larger bench. Guards: no valid distinction has been found, and no larger-bench or Supreme Court ruling has displaced the earlier decision. The Court's adverse assessment (REJECTED) is a reference annotation only and is not an antecedent. This is a matcher only. No sufficiency or effect rule is declared (MATCH_ONLY).",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "earlier_decision_by_high_court_bench",
+   "roles": [
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierBench",
+     "type": "bench"
+    },
+    {
+     "role": "HighCourt",
+     "type": "court"
+    }
+   ],
+   "meaning": "S1 (part): EarlierDecision was rendered by EarlierBench of HighCourt.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "earlier_decision_decides_legal_point",
+   "roles": [
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "S1 (part): EarlierDecision decided LegalPoint.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "later_bench_same_court_equal_or_lesser_strength",
+   "roles": [
+    {
+     "role": "LaterBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierBench",
+     "type": "bench"
+    },
+    {
+     "role": "HighCourt",
+     "type": "court"
+    }
+   ],
+   "meaning": "S2 (scope): LaterBench is a bench of the same HighCourt as EarlierBench and is of equal or lesser strength, so it is coordinate with or bound by EarlierBench. Bench strength is explicit only in some records.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "later_bench_decides_same_legal_point",
+   "roles": [
+    {
+     "role": "LaterBench",
+     "type": "bench"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "S1/S2 (part): LaterBench considered and decided the same LegalPoint.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "later_bench_declined_to_follow_contrary_interpretation",
+   "roles": [
+    {
+     "role": "LaterBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "A1-alt1: LaterBench declined to follow EarlierDecision and reached a contrary interpretation of LegalPoint.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "later_bench_rejected_earlier_as_wrong_unable_to_distinguish",
+   "roles": [
+    {
+     "role": "LaterBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "A1-alt2: LaterBench considered EarlierDecision wrong, could not distinguish it, and rejected or overruled it.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a7",
+   "predicate": "later_bench_treated_earlier_inapplicable_on_non_distinguishing_ground",
+   "roles": [
+    {
+     "role": "LaterBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "A1-alt3: LaterBench treated EarlierDecision as inapplicable on a ground that does not validly distinguish it, for example an argument not addressed, or appeal versus writ form. The test for valid distinction is not supplied.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a8",
+   "predicate": "later_bench_took_contrary_view_and_acted_on_it",
+   "roles": [
+    {
+     "role": "LaterBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "A1-alt4: LaterBench took a view contrary to EarlierDecision on LegalPoint and acted on it, for example by extending the decision period or directing reconsideration.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a9",
+   "predicate": "no_referral_to_larger_bench_found",
+   "roles": [
+    {
+     "role": "LaterBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "S3 (complement of N1): Positively recorded reviewed finding that LaterBench did not refer the question on LegalPoint to a larger bench before departing from EarlierDecision. Absence of a finding is UNKNOWN, not TRUE. A positive finding that a referral was made makes this FALSE.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a10",
+   "predicate": "no_valid_distinction_found",
+   "roles": [
+    {
+     "role": "LaterBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "N2 guard: Positively recorded reviewed assessment that LaterBench did not validly distinguish EarlierDecision, including where the Court says the bench cannot distinguish it. Absence of an assessment is UNKNOWN, not TRUE. The valid-distinction test is not supplied.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a11",
+   "predicate": "no_displacing_larger_bench_or_supreme_court_ruling_found",
+   "roles": [
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "N3 guard: Positively recorded reviewed finding that no larger bench or Supreme Court ruling has displaced EarlierDecision on LegalPoint. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "EarlierDecision",
+     "EarlierBench",
+     "HighCourt"
+    ]
+   },
+   {
+    "atom": "a2",
+    "vars": [
+     "EarlierDecision",
+     "LegalPoint"
+    ]
+   },
+   {
+    "atom": "a3",
+    "vars": [
+     "LaterBench",
+     "EarlierBench",
+     "HighCourt"
+    ]
+   },
+   {
+    "atom": "a4",
+    "vars": [
+     "LaterBench",
+     "LegalPoint"
+    ]
+   },
+   {
+    "op": "OR",
+    "args": [
+     {
+      "atom": "a5",
+      "vars": [
+       "LaterBench",
+       "EarlierDecision",
+       "LegalPoint"
+      ]
+     },
+     {
+      "atom": "a6",
+      "vars": [
+       "LaterBench",
+       "EarlierDecision"
+      ]
+     },
+     {
+      "atom": "a7",
+      "vars": [
+       "LaterBench",
+       "EarlierDecision"
+      ]
+     },
+     {
+      "atom": "a8",
+      "vars": [
+       "LaterBench",
+       "EarlierDecision",
+       "LegalPoint"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "_json_repaired": true
+}

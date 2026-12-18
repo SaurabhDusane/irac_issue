@@ -1,0 +1,953 @@
+{
+ "version": "irac_registry_v1",
+ "predicates": {
+  "death_caused_in_fight_with_deceased_found": {
+   "roles": [
+    "Accused",
+    "Deceased",
+    "Incident"
+   ],
+   "types": [
+    "person",
+    "person",
+    "event"
+   ],
+   "meaning": "S1: The Court's assessment is that the Accused's act caused the Deceased's death, and that the Deceased was a participant in the fight or quarrel in the Incident.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "sudden_fight_upon_sudden_quarrel_found": {
+   "roles": [
+    "Incident"
+   ],
+   "types": [
+    "event"
+   ],
+   "meaning": "S2: The Court's assessment is that the Incident was a sudden fight upon a sudden quarrel.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "heat_of_passion_found": {
+   "roles": [
+    "Accused",
+    "Incident"
+   ],
+   "types": [
+    "person",
+    "event"
+   ],
+   "meaning": "S3: The Court's assessment is that the Accused committed the act in the Incident in the heat of passion, before passions cooled.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "no_premeditation_found": {
+   "roles": [
+    "Accused",
+    "Incident"
+   ],
+   "types": [
+    "person",
+    "event"
+   ],
+   "meaning": "N1: Positively recorded reviewed finding that the Accused did not premeditate the act in the Incident. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "no_undue_advantage_found": {
+   "roles": [
+    "Accused",
+    "Incident"
+   ],
+   "types": [
+    "person",
+    "event"
+   ],
+   "meaning": "N2: Positively recorded reviewed finding that the Accused did not take undue (unfair) advantage in the Incident. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "no_cruel_or_unusual_conduct_found": {
+   "roles": [
+    "Accused",
+    "Incident"
+   ],
+   "types": [
+    "person",
+    "event"
+   ],
+   "meaning": "N3: Positively recorded reviewed finding that the Accused did not act cruelly or unusually in the Incident. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "tenancy_created_by_mortgagee_in_possession": {
+   "roles": [
+    "Mortgagee",
+    "Mortgagor_or_Owner",
+    "Occupant_Tenant",
+    "Premises",
+    "Mortgage",
+    "Lease"
+   ],
+   "types": [
+    "person",
+    "person",
+    "person",
+    "property",
+    "legal_instrument",
+    "legal_instrument"
+   ],
+   "meaning": "S1: On the source facts, the Lease of the Premises to the Occupant_Tenant was granted by the Mortgagee while in possession under the Mortgage, not by the Mortgagor_or_Owner. A hypothetical ('even assuming') or merely alleged inducting is not TRUE.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "mortgage_redeemed_and_possession_sought_against_occupant": {
+   "roles": [
+    "Mortgagor_or_Owner",
+    "Occupant_Tenant",
+    "Premises",
+    "Mortgage",
+    "Redemption"
+   ],
+   "types": [
+    "person",
+    "person",
+    "property",
+    "legal_instrument",
+    "event"
+   ],
+   "meaning": "S2: The Mortgage was redeemed in the Redemption event, so the mortgagee's interest has ended, and the Mortgagor_or_Owner seeks possession of the Premises against the Occupant_Tenant. A pending redemption suit or a mere obligation to return possession does not make this TRUE. The slot is compound and is a candidate for splitting.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "no_prudent_management_found": {
+   "roles": [
+    "Mortgagee",
+    "Lease",
+    "Premises"
+   ],
+   "types": [
+    "person",
+    "legal_instrument",
+    "property"
+   ],
+   "meaning": "N1: Positively recorded reviewed Court or lower-court assessment that the Mortgagee's letting under the Lease was not an act of prudent, bona fide management in the ordinary course. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "no_mortgagor_concurrence_found": {
+   "roles": [
+    "Mortgagor_or_Owner",
+    "Occupant_Tenant",
+    "Lease"
+   ],
+   "types": [
+    "person",
+    "person",
+    "legal_instrument"
+   ],
+   "meaning": "N2: Positively recorded reviewed finding that the Mortgagor_or_Owner did not approve, concur in or adopt a tenancy of the Occupant_Tenant under the Lease continuing after redemption. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "no_deed_authorisation_beyond_redemption_found": {
+   "roles": [
+    "Mortgage",
+    "Lease"
+   ],
+   "types": [
+    "legal_instrument",
+    "legal_instrument"
+   ],
+   "meaning": "N3: Positively recorded reviewed assessment that the Mortgage deed does not clearly and specifically authorise a tenancy such as the Lease to extend beyond redemption, or requires return of possession on redemption. This is a legal assessment of the deed, not raw deed content. Absence of an assessment is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "no_statutory_right_to_remain_found": {
+   "roles": [
+    "Occupant_Tenant",
+    "Premises"
+   ],
+   "types": [
+    "person",
+    "property"
+   ],
+   "meaning": "N4: Positively recorded reviewed Court assessment that no statute confers or enlarges an independent right for the Occupant_Tenant to remain in the Premises against the owner or mortgagor. Absence of an assessment is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "invokes_rent_control_statute_against_possession": {
+   "roles": [
+    "Occupant",
+    "Owner_or_Purchaser",
+    "Statute"
+   ],
+   "types": [
+    "person",
+    "person",
+    "legislation"
+   ],
+   "meaning": "S1: The Occupant claims or argues protection under the named rent-control or rent-restriction Statute against eviction, recovery of possession or execution sought by the Owner_or_Purchaser. This is an attributed claim, not an established entitlement.",
+   "kind": "allegation",
+   "version": 1
+  },
+  "tenancy_created_by_mortgagee_not_possession_seeker": {
+   "roles": [
+    "Occupant",
+    "Mortgagee",
+    "Owner_or_Purchaser",
+    "Tenancy"
+   ],
+   "types": [
+    "person",
+    "person",
+    "person",
+    "legal_relation"
+   ],
+   "meaning": "S2: The Occupant's Tenancy was created by the Mortgagee (in possession), not by the Owner_or_Purchaser who now seeks possession.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "mortgagee_interest_ended_by_redemption": {
+   "roles": [
+    "Mortgagee",
+    "Owner_or_Purchaser",
+    "Mortgagee_Interest_Ending_Event"
+   ],
+   "types": [
+    "person",
+    "person",
+    "event"
+   ],
+   "meaning": "S3/A1-alt1: The Mortgagee's interest ended by redemption of the mortgage by the Owner_or_Purchaser in the stated event.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "mortgagee_interest_extinguished_by_statutory_sale": {
+   "roles": [
+    "Mortgagee",
+    "Owner_or_Purchaser",
+    "Mortgagee_Interest_Ending_Event"
+   ],
+   "types": [
+    "person",
+    "person",
+    "event"
+   ],
+   "meaning": "S3/A1-alt2: The Mortgagee's interest was extinguished by a statutory sale of the mortgaged property to satisfy the mortgage debt, with the Owner_or_Purchaser acquiring title in the stated event.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "occupant_never_tenant_of_possession_seeker": {
+   "roles": [
+    "Occupant",
+    "Owner_or_Purchaser"
+   ],
+   "types": [
+    "person",
+    "person"
+   ],
+   "meaning": "S3/A1-alt3: Court assessment, positively recorded, that the Occupant never stood in a landlord-tenant relationship with the Owner_or_Purchaser who redeems and seeks possession.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "no_continuing_or_new_tenancy_with_possession_seeker_reviewed": {
+   "roles": [
+    "Occupant"
+   ],
+   "types": [
+    "person"
+   ],
+   "meaning": null,
+   "kind": null,
+   "version": 1
+  },
+  "earlier_decision_by_high_court_bench": {
+   "roles": [
+    "EarlierDecision",
+    "EarlierBench",
+    "HighCourt"
+   ],
+   "types": [
+    "court_decision",
+    "bench",
+    "court"
+   ],
+   "meaning": "S1 (part): EarlierDecision was rendered by EarlierBench of HighCourt.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "earlier_decision_decides_legal_point": {
+   "roles": [
+    "EarlierDecision",
+    "LegalPoint"
+   ],
+   "types": [
+    "court_decision",
+    "legal_proposition"
+   ],
+   "meaning": "S1 (part): EarlierDecision decided LegalPoint.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "later_bench_same_court_equal_or_lesser_strength": {
+   "roles": [
+    "LaterBench",
+    "EarlierBench",
+    "HighCourt"
+   ],
+   "types": [
+    "bench",
+    "bench",
+    "court"
+   ],
+   "meaning": "S2 (scope): LaterBench is a bench of the same HighCourt as EarlierBench and is of equal or lesser strength, so it is coordinate with or bound by EarlierBench. Bench strength is explicit only in some records.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "later_bench_decides_same_legal_point": {
+   "roles": [
+    "LaterBench",
+    "LegalPoint"
+   ],
+   "types": [
+    "bench",
+    "legal_proposition"
+   ],
+   "meaning": "S1/S2 (part): LaterBench considered and decided the same LegalPoint.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "later_bench_declined_to_follow_contrary_interpretation": {
+   "roles": [
+    "LaterBench",
+    "EarlierDecision",
+    "LegalPoint"
+   ],
+   "types": [
+    "bench",
+    "court_decision",
+    "legal_proposition"
+   ],
+   "meaning": "A1-alt1: LaterBench declined to follow EarlierDecision and reached a contrary interpretation of LegalPoint.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "later_bench_rejected_earlier_as_wrong_unable_to_distinguish": {
+   "roles": [
+    "LaterBench",
+    "EarlierDecision"
+   ],
+   "types": [
+    "bench",
+    "court_decision"
+   ],
+   "meaning": "A1-alt2: LaterBench considered EarlierDecision wrong, could not distinguish it, and rejected or overruled it.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "later_bench_treated_earlier_inapplicable_on_non_distinguishing_ground": {
+   "roles": [
+    "LaterBench",
+    "EarlierDecision"
+   ],
+   "types": [
+    "bench",
+    "court_decision"
+   ],
+   "meaning": "A1-alt3: LaterBench treated EarlierDecision as inapplicable on a ground that does not validly distinguish it, for example an argument not addressed, or appeal versus writ form. The test for valid distinction is not supplied.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "later_bench_took_contrary_view_and_acted_on_it": {
+   "roles": [
+    "LaterBench",
+    "EarlierDecision",
+    "LegalPoint"
+   ],
+   "types": [
+    "bench",
+    "court_decision",
+    "legal_proposition"
+   ],
+   "meaning": "A1-alt4: LaterBench took a view contrary to EarlierDecision on LegalPoint and acted on it, for example by extending the decision period or directing reconsideration.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "no_referral_to_larger_bench_found": {
+   "roles": [
+    "LaterBench",
+    "EarlierDecision",
+    "LegalPoint"
+   ],
+   "types": [
+    "bench",
+    "court_decision",
+    "legal_proposition"
+   ],
+   "meaning": "S3 (complement of N1): Positively recorded reviewed finding that LaterBench did not refer the question on LegalPoint to a larger bench before departing from EarlierDecision. Absence of a finding is UNKNOWN, not TRUE. A positive finding that a referral was made makes this FALSE.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "no_valid_distinction_found": {
+   "roles": [
+    "LaterBench",
+    "EarlierDecision"
+   ],
+   "types": [
+    "bench",
+    "court_decision"
+   ],
+   "meaning": "N2 guard: Positively recorded reviewed assessment that LaterBench did not validly distinguish EarlierDecision, including where the Court says the bench cannot distinguish it. Absence of an assessment is UNKNOWN, not TRUE. The valid-distinction test is not supplied.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "no_displacing_larger_bench_or_supreme_court_ruling_found": {
+   "roles": [
+    "EarlierDecision",
+    "LegalPoint"
+   ],
+   "types": [
+    "court_decision",
+    "legal_proposition"
+   ],
+   "meaning": "N3 guard: Positively recorded reviewed finding that no larger bench or Supreme Court ruling has displaced EarlierDecision on LegalPoint. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "applicable_earlier_decision_of_same_or_superior_court_found": {
+   "roles": [
+    "SingleJudge",
+    "EarlierDecision",
+    "LegalPoint"
+   ],
+   "types": [
+    "judge",
+    "court_decision",
+    "legal_proposition"
+   ],
+   "meaning": "S1: On the record, EarlierDecision (of the same High Court, or of a coordinate or superior court) is applicable to LegalPoint, which is before SingleJudge. A party's bare citation is an allegation and is not TRUE.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "judge_decided_contrary_to_or_declined_to_follow_earlier_decision": {
+   "roles": [
+    "SingleJudge",
+    "EarlierDecision"
+   ],
+   "types": [
+    "judge",
+    "court_decision"
+   ],
+   "meaning": "S2/A1-alt2: SingleJudge decided contrary to, or declined to follow, EarlierDecision. This is the account recorded in the source of the judge's conduct.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "judge_reconsidered_earlier_decision_alone": {
+   "roles": [
+    "SingleJudge",
+    "EarlierDecision"
+   ],
+   "types": [
+    "judge",
+    "court_decision"
+   ],
+   "meaning": "S2/A1-alt1 (part 1): SingleJudge, sitting alone, reconsidered EarlierDecision.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "earlier_decision_not_overruled_by_supreme_court_found": {
+   "roles": [
+    "EarlierDecision"
+   ],
+   "types": [
+    "court_decision"
+   ],
+   "meaning": "S2/A1-alt1 (part 2): Positively recorded statement that EarlierDecision had not been overruled by the Supreme Court, directly or by necessary implication. Absence of a statement is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "judge_relied_on_evidence_act_or_oath_to_disregard_precedent": {
+   "roles": [
+    "SingleJudge",
+    "EarlierDecision"
+   ],
+   "types": [
+    "judge",
+    "court_decision"
+   ],
+   "meaning": "S2/A1-alt3: SingleJudge relied on the Evidence Act (e.g. s.165) and/or the judicial oath as grounds for not being bound by EarlierDecision.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "no_larger_bench_contrary_ruling_found": {
+   "roles": [
+    "EarlierDecision",
+    "LegalPoint"
+   ],
+   "types": [
+    "court_decision",
+    "legal_proposition"
+   ],
+   "meaning": "N2 guard (explicit negative): Positively recorded assessment that no larger bench has ruled contrary to EarlierDecision on LegalPoint. A conditional 'unless a larger bench had ruled otherwise' is not a recorded negative. Absence is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "conflicting_decisions_on_legal_point": {
+   "roles": [
+    "DecidingBench",
+    "EarlierDecisionA",
+    "EarlierDecisionB",
+    "LegalPoint"
+   ],
+   "types": [
+    "bench",
+    "court_decision",
+    "court_decision",
+    "legal_proposition"
+   ],
+   "meaning": "S1: The Court's or bench's assessment is that EarlierDecisionA and EarlierDecisionB, both before the DecidingBench, conflict (or prima facie conflict) on the same LegalPoint. A hypothetical or merely argued conflict is not TRUE.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "conflict_requires_resolution_before_decision": {
+   "roles": [
+    "DecidingBench",
+    "EarlierDecisionA",
+    "EarlierDecisionB",
+    "LegalPoint"
+   ],
+   "types": [
+    "bench",
+    "court_decision",
+    "court_decision",
+    "legal_proposition"
+   ],
+   "meaning": "S2: Positively recorded assessment, by the deciding bench or by the reviewing Court, that the conflict or doubt on the LegalPoint is substantial enough to require resolution before the DecidingBench can decide the point. It does not state what the resolution course is. Absence of such an assessment is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "decisions_of_coordinate_division_benches": {
+   "roles": [
+    "DecidingBench",
+    "EarlierDecisionA",
+    "EarlierDecisionB"
+   ],
+   "types": [
+    "bench",
+    "court_decision",
+    "court_decision"
+   ],
+   "meaning": "A1-alt1: EarlierDecisionA and EarlierDecisionB are decisions of coordinate Division Benches of the same court, and the DecidingBench is a bench of that court.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "decisions_of_different_bench_strengths": {
+   "roles": [
+    "DecidingBench",
+    "EarlierDecisionA",
+    "EarlierDecisionB"
+   ],
+   "types": [
+    "bench",
+    "court_decision",
+    "court_decision"
+   ],
+   "meaning": "A1-alt2: EarlierDecisionA and EarlierDecisionB were rendered by benches of different strengths, so one is a larger-bench decision, and the DecidingBench is considering both. The relative size of the DecidingBench is not asserted.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "conflict_only_prima_facie": {
+   "roles": [
+    "DecidingBench",
+    "EarlierDecisionA",
+    "EarlierDecisionB",
+    "LegalPoint"
+   ],
+   "types": [
+    "bench",
+    "court_decision",
+    "court_decision",
+    "legal_proposition"
+   ],
+   "meaning": "A1-alt3: The DecidingBench's assessment is that the conflict between EarlierDecisionA and EarlierDecisionB on the LegalPoint is prima facie, not definitively established.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "central_mining_statute_declares_union_control_over_field": {
+   "roles": [
+    "CentralStatute",
+    "DeclarationOfUnionControl",
+    "Field"
+   ],
+   "types": [
+    "legislation",
+    "legal_provision",
+    "legislative_field"
+   ],
+   "meaning": "S1: The CentralStatute (the Mines and Minerals (Development and Regulation) Act 1957), through its DeclarationOfUnionControl (section 2), declares Union control over mine regulation and mineral development and governs the Field. This is document content of the statute, not a Court conclusion about extent.",
+   "kind": "document_content",
+   "version": 1
+  },
+  "subordinate_body_exercises_power_over_matter_by_measure": {
+   "roles": [
+    "SubordinateBody",
+    "Measure",
+    "Matter"
+   ],
+   "types": [
+    "state_legislature|state_executive|district_council",
+    "law|rule|executive_grant|levy",
+    "subject_matter"
+   ],
+   "meaning": "S2: The SubordinateBody enacts, claims or exercises power over the Matter by the Measure at issue in this record. Enacting, claiming and exercising are all covered. This says nothing about whether the power is valid.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "court_characterises_matter_as_within_occupied_field": {
+   "roles": [
+    "Matter",
+    "Field",
+    "CentralStatute"
+   ],
+   "types": [
+    "subject_matter",
+    "legislative_field",
+    "legislation"
+   ],
+   "meaning": "S3: The Court's own assessment, by pith and substance, is that the Matter falls within the Field occupied by the CentralStatute and not within a distinct State-list subject. It is an intermediate assessment, to the extent of the field actually occupied. It must not be derived from the invalidity conclusion.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "matter_is_grant_or_regulation_of_mining_leases": {
+   "roles": [
+    "Matter"
+   ],
+   "types": [
+    "subject_matter"
+   ],
+   "meaning": "A1-alt1: The Matter is the grant or regulation of mining leases (including prospecting licences and leases).",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "matter_is_levy_tied_to_mineral_development_or_royalty": {
+   "roles": [
+    "Matter"
+   ],
+   "types": [
+    "subject_matter"
+   ],
+   "meaning": "A1-alt2: The Matter is a levy or fee tied to mineral development or royalty. Whether it is a fee or a tax is a separate question and is not decided here.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "matter_is_disposal_of_mine_waste": {
+   "roles": [
+    "Matter"
+   ],
+   "types": [
+    "subject_matter"
+   ],
+   "meaning": "A1-alt3: The Matter is disposal of mine waste (for example, coal-washery slurry).",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "no_central_delegation_of_matter_to_state_found": {
+   "roles": [
+    "CentralStatute",
+    "Matter"
+   ],
+   "types": [
+    "legislation",
+    "subject_matter"
+   ],
+   "meaning": "N1: Positively recorded reviewed assessment that the CentralStatute does not itself delegate the specific Matter to the State (for example, minor-mineral lease-grant rules under sections 14 and 15 would defeat this). This is a legal assessment, not raw statute text. Absence of an assessment is UNKNOWN, not TRUE. A positive finding of delegation makes it FALSE.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "state_law_imposes_levy_on_mining_land_or_lessees": {
+   "roles": [
+    "StateLaw",
+    "Levy"
+   ],
+   "types": [
+    "legislation",
+    "tax_or_cess"
+   ],
+   "meaning": "S1: StateLaw imposes the Levy (a cess or tax) on mining or mineral-bearing land or on mining lessees. A merely alleged or hypothetical levy is not TRUE.",
+   "kind": "document_content",
+   "version": 1
+  },
+  "court_finds_levy_subject_is_royalty_or_mineral_quantity_not_land_unit": {
+   "roles": [
+    "Levy",
+    "Subject"
+   ],
+   "types": [
+    "tax_or_cess",
+    "levy_subject"
+   ],
+   "meaning": "S2: The Court's assessment is that the real subject, trigger or base of the Levy is Subject, being royalty/dead rent or the quantity of mineral raised, and not the land assessed as a unit. This is an assessed characterisation of substance over form.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "court_applies_direct_land_unit_rule_and_royalty_or_output_not_land_tax": {
+   "roles": [
+    "Levy",
+    "Entry"
+   ],
+   "types": [
+    "tax_or_cess",
+    "legislative_entry"
+   ],
+   "meaning": "S3: The Court applies, to the Levy under the Entry invoked (Entry 49 and/or Entry 50 of List II), the rule that a land tax must be imposed directly on land as a unit with a direct relationship to it, and that a tax on royalty or on the quantity of mineral produced is not a tax on land or mineral rights. This records the rule applied, not the outcome on validity.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "levy_calculated_by_reference_to_royalty_or_dead_rent": {
+   "roles": [
+    "Levy",
+    "Royalty"
+   ],
+   "types": [
+    "tax_or_cess",
+    "payment"
+   ],
+   "meaning": "A1a: The Levy is calculated as a percentage or multiple of, or an additional charge on, Royalty (royalty or dead rent), or is assessed and collected with it.",
+   "kind": "document_content",
+   "version": 1
+  },
+  "levy_imposed_per_unit_mineral_raised_or_triggered_by_mining": {
+   "roles": [
+    "Levy"
+   ],
+   "types": [
+    "tax_or_cess"
+   ],
+   "meaning": "A1b: Liability under the Levy is imposed per ton or unit of mineral raised, or is triggered by mining activity and minerals extracted.",
+   "kind": "document_content",
+   "version": 1
+  },
+  "no_land_area_or_value_liability_found": {
+   "roles": [
+    "Levy"
+   ],
+   "types": [
+    "tax_or_cess"
+   ],
+   "meaning": "N1: Positively recorded reviewed finding that liability under the Levy is not determined by the area or valuation of the land as a unit. Absence of a finding is UNKNOWN, not TRUE. This atom is declared for annotation and optional guarding. It is not referenced by the AST (see unresolved).",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "finding_concerns_landlord_bona_fide_requirement": {
+   "roles": [
+    "Finding",
+    "Landlord",
+    "Premises"
+   ],
+   "types": [
+    "court_assessment",
+    "party",
+    "property"
+   ],
+   "meaning": "S1: Finding is a court or authority assessment of the Landlord's own bona fide requirement or need (personal, business or residential) for the Premises, and the Landlord is the party whose requirement was assessed.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "finding_made_by_lower_fact_finding_authority": {
+   "roles": [
+    "Finding",
+    "FactFindingAuthority"
+   ],
+   "types": [
+    "court_assessment",
+    "court_or_tribunal"
+   ],
+   "meaning": "S2 route R1a (part 1): Finding was made by FactFindingAuthority, a lower trial court, controller, prescribed authority or appellate authority acting as fact-finder.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "fact_finder_found_landlord_greater_hardship_if_eviction_refused": {
+   "roles": [
+    "Landlord",
+    "Tenant",
+    "Premises",
+    "HardshipFinding",
+    "FindingAuthority"
+   ],
+   "types": [
+    "party",
+    "party",
+    "property",
+    "court_assessment",
+    "court"
+   ],
+   "meaning": "S1: FindingAuthority (trial court or prescribed authority) made the HardshipFinding, after comparing the parties' circumstances, that the Landlord would suffer greater hardship than the Tenant if the Premises were not released (eviction refused). A mere allegation of hardship by a party is not TRUE.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "further_court_affirmed_or_concurred_in_hardship_finding": {
+   "roles": [
+    "HardshipFinding",
+    "ConcurringCourt"
+   ],
+   "types": [
+    "court_assessment",
+    "court"
+   ],
+   "meaning": "S2: ConcurringCourt (a first appellate court, or another court further up) affirmed or concurred in the same HardshipFinding. This is a recorded procedural fact.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "reviewing_court_treats_hardship_finding_as_pure_question_of_fact": {
+   "roles": [
+    "ReviewingCourt",
+    "HardshipFinding"
+   ],
+   "types": [
+    "court",
+    "court_assessment"
+   ],
+   "meaning": "S3: The ReviewingCourt's own assessment is that the HardshipFinding is a pure finding or question of fact.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "reviewing_court_holds_hardship_finding_not_open_to_interference": {
+   "roles": [
+    "ReviewingCourt",
+    "HardshipFinding"
+   ],
+   "types": [
+    "court",
+    "court_assessment"
+   ],
+   "meaning": "S4: The ReviewingCourt holds that the HardshipFinding is not open to interference (declines to disturb it, or holds that a lower court should not have disturbed it) in the further appeal. This records the holding on non-interference; it is not an assessment about whether a proper basis was shown (that is N1).",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "no_proper_basis_for_interference_with_hardship_finding_found": {
+   "roles": [
+    "ReviewingCourt",
+    "HardshipFinding"
+   ],
+   "types": [
+    "court",
+    "court_assessment"
+   ],
+   "meaning": "N1: Positively recorded, reviewed assessment that no proper basis for interfering with the HardshipFinding is shown. The source's general statement that interference is permitted where a proper basis exists is not a recorded negative. Absence of an assessment is UNKNOWN, not TRUE. A positive finding of a proper basis makes this FALSE. The test for a 'proper basis' is not supplied.",
+   "kind": "legal_qualification",
+   "version": 1
+  },
+  "tenant_adduced_no_evidence_alternative_accommodation_unobtainable": {
+   "roles": [
+    "Tenant",
+    "AlternativeAccommodation"
+   ],
+   "types": [
+    "party",
+    "property"
+   ],
+   "meaning": "A1-alt1 (annotation only, not referenced by the AST): the record positively states that the Tenant presented no evidence that AlternativeAccommodation could not be obtained in the relevant town. A record that merely does not mention tenant evidence (A1-alt2) is NOT mapped to this atom, because absence is UNKNOWN and not negation-as-failure.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "concurrent_finding_by_trial_and_first_appellate_court": {
+   "roles": [
+    "TrialCourt",
+    "FirstAppellateCourt",
+    "Finding"
+   ],
+   "types": [
+    "court",
+    "court",
+    "court_assessment"
+   ],
+   "meaning": "S1: The TrialCourt and the FirstAppellateCourt reached the same (concurrent) Finding on a landlord-side eviction issue. An allegation or a party's description of the finding is not TRUE.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "finding_concerns_comparative_hardship": {
+   "roles": [
+    "Finding"
+   ],
+   "types": [
+    "court_assessment"
+   ],
+   "meaning": "S1 (issue type, alt 1): The Finding is an assessment of comparative hardship between landlord and tenant if eviction is granted or refused.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "finding_concerns_bona_fide_need": {
+   "roles": [
+    "Finding"
+   ],
+   "types": [
+    "court_assessment"
+   ],
+   "meaning": "S1 (issue type, alt 2): The Finding is an assessment that the landlord bona fide requires (additional) accommodation.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "high_court_disturbed_finding_in_appeal": {
+   "roles": [
+    "HighCourt",
+    "Finding",
+    "Appeal"
+   ],
+   "types": [
+    "court",
+    "court_assessment",
+    "proceeding"
+   ],
+   "meaning": "S2: The HighCourt, in the Appeal, disturbed or reversed the concurrent Finding.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "appeal_is_second_appeal": {
+   "roles": [
+    "Appeal"
+   ],
+   "types": [
+    "proceeding"
+   ],
+   "meaning": "Scope guard: The Appeal in which the High Court disturbed the finding is a second appeal, as stated in the source. It is not inferred from a generic reference to second appellate courts and not assumed from s.100 CPC.",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "appeal_arises_from_rent_eviction_proceeding": {
+   "roles": [
+    "Appeal"
+   ],
+   "types": [
+    "proceeding"
+   ],
+   "meaning": "Scope guard: The Appeal arises from a landlord's eviction proceeding under rent/tenancy law (Indian rent/eviction second appeals).",
+   "kind": "admitted_fact",
+   "version": 1
+  },
+  "finding_supported_by_inspection_or_commissioner_evidence": {
+   "roles": [
+    "Finding"
+   ],
+   "types": [
+    "court_assessment"
+   ],
+   "meaning": "A1-alt1: The record shows that evidence by inspection or a court-appointed commissioner's report supported the Finding. The existence of the report and the assessment that it supports the finding are both needed. Absence of a statement is UNKNOWN.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  },
+  "tenant_presented_no_evidence_of_unavailable_alternative_accommodation_found": {
+   "roles": [
+    "Tenant",
+    "Finding"
+   ],
+   "types": [
+    "person",
+    "court_assessment"
+   ],
+   "meaning": "A1-alt2: Positively recorded reviewed finding that the Tenant presented no evidence that alternative accommodation could not be obtained, relevant to the Finding. Absence of such a statement is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment",
+   "version": 1
+  }
+ },
+ "schema_conflicts": []
+}

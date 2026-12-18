@@ -1,0 +1,314 @@
+{
+ "family_id": "conflicting_precedents_refer_to_larger_bench_not_choose",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "The deciding bench faces earlier decisions on the same legal point that conflict (or prima facie conflict). The conflict is of a kind that requires resolution before the point can be decided. The conflict falls in at least one of three settings: coordinate Division Bench decisions, decisions of different bench strengths, or a conflict that is only prima facie. The recorded course (reference to a larger or Full Bench, or placement before the Chief Justice, without choosing between the decisions) is kept as a reference annotation (slot S3) and is not part of the antecedent. This is a MATCH_ONLY matcher and licenses no legal conclusion.",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "conflicting_decisions_on_legal_point",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecisionA",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierDecisionB",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "S1: The Court's or bench's assessment is that EarlierDecisionA and EarlierDecisionB, both before the DecidingBench, conflict (or prima facie conflict) on the same LegalPoint. A hypothetical or merely argued conflict is not TRUE.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "conflict_requires_resolution_before_decision",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecisionA",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierDecisionB",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "S2: Positively recorded assessment, by the deciding bench or by the reviewing Court, that the conflict or doubt on the LegalPoint is substantial enough to require resolution before the DecidingBench can decide the point. It does not state what the resolution course is. Absence of such an assessment is UNKNOWN, not TRUE.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "decisions_of_coordinate_division_benches",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecisionA",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierDecisionB",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "A1-alt1: EarlierDecisionA and EarlierDecisionB are decisions of coordinate Division Benches of the same court, and the DecidingBench is a bench of that court.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "decisions_of_different_bench_strengths",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecisionA",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierDecisionB",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "A1-alt2: EarlierDecisionA and EarlierDecisionB were rendered by benches of different strengths, so one is a larger-bench decision, and the DecidingBench is considering both. The relative size of the DecidingBench is not asserted.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "conflict_only_prima_facie",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecisionA",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierDecisionB",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "A1-alt3: The DecidingBench's assessment is that the conflict between EarlierDecisionA and EarlierDecisionB on the LegalPoint is prima facie, not definitively established.",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "DecidingBench",
+     "EarlierDecisionA",
+     "EarlierDecisionB",
+     "LegalPoint"
+    ]
+   },
+   {
+    "atom": "a2",
+    "vars": [
+     "DecidingBench",
+     "EarlierDecisionA",
+     "EarlierDecisionB",
+     "LegalPoint"
+    ]
+   },
+   {
+    "op": "OR",
+    "args": [
+     {
+      "atom": "a3",
+      "vars": [
+       "DecidingBench",
+       "EarlierDecisionA",
+       "EarlierDecisionB"
+      ]
+     },
+     {
+      "atom": "a4",
+      "vars": [
+       "DecidingBench",
+       "EarlierDecisionA",
+       "EarlierDecisionB"
+      ]
+     },
+     {
+      "atom": "a5",
+      "vars": [
+       "DecidingBench",
+       "EarlierDecisionA",
+       "EarlierDecisionB",
+       "LegalPoint"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "schema_delta": [
+  {
+   "predicate": "conflicting_decisions_on_legal_point",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecisionA",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierDecisionB",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "Two earlier decisions before the bench conflict, or prima facie conflict, on the same legal point.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "conflict_requires_resolution_before_decision",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecisionA",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierDecisionB",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "The conflict or doubt is assessed as substantial enough to require resolution before the bench can decide the point. No resolution course is stated.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "decisions_of_coordinate_division_benches",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecisionA",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierDecisionB",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "The two earlier decisions are by coordinate Division Benches of the same court as the deciding bench.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "decisions_of_different_bench_strengths",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecisionA",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierDecisionB",
+     "type": "court_decision"
+    }
+   ],
+   "meaning": "The two earlier decisions were rendered by benches of different strengths, so one is a larger-bench decision.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "conflict_only_prima_facie",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecisionA",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierDecisionB",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_proposition"
+    }
+   ],
+   "meaning": "The bench assesses the conflict as prima facie rather than definitively established.",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "expected": [
+  {
+   "record_id": "912722::issue_1",
+   "value": "TRUE",
+   "reason": "PROPOSED_UNCHECKED. a1 TRUE: F1 states conflicting Division Bench decisions on the widow's power to sell usufructuary-mortgaged property. a3 TRUE (coordinate Division Benches), so the OR is TRUE. a2 TRUE only on the reviewing Court's assessment that reference was required. The deciding bench itself followed one decision, so a2 is attributed to the Supreme Court, not the High Court bench. This needs source review. S3 is not tested."
+  },
+  {
+   "record_id": "1340845::issue_0",
+   "value": "TRUE",
+   "reason": "PROPOSED_UNCHECKED. a1 TRUE: earlier decisions addressed the computation question differently (F3). a4 TRUE: one relevant decision was by a three-judge bench (F3) and the issue says a larger-bench decision bears on the dispute. a2 TRUE: the Court's own doubt is the trigger, so the pattern treats prospective reference and retrospective criticism alike. The relative size of the deciding bench is not confirmed."
+  },
+  {
+   "record_id": "84294867::issue_0",
+   "value": "TRUE",
+   "reason": "PROPOSED_UNCHECKED. a1 TRUE: prima facie conflict between five-judge and seven-judge decisions (F2). a4 TRUE (different strengths) and a5 TRUE (prima facie), so the OR is TRUE. a2 TRUE: the Court considered the questions fit for a nine-judge bench before deciding them."
+  },
+  {
+   "record_id": "505842::issue_1",
+   "value": "TRUE",
+   "reason": "PROPOSED_UNCHECKED. a1 TRUE: two earlier decisions expressed conflicting views (F1). a4 TRUE: one was by a bench with more judges than the referring two-judge bench (F2). a2 TRUE: the issue says the conflict must be referred for resolution by a larger bench. The record shares a matter with 505842::issue_2."
+  },
+  {
+   "record_id": "593401::issue_9",
+   "value": "UNKNOWN",
+   "reason": "PROPOSED_UNCHECKED. The card says larger- and smaller-bench decisions conflicted, so a1 and a4 are probably TRUE. The conflict was resolved by following the larger-bench view without reference. No reviewed statement that the conflict required resolution by another bench is supplied, so a2 is UNKNOWN, not FALSE. The overall value is UNKNOWN. If a2 were TRUE the pattern would match this nonmember, because the structure alone does not separate follow-the-larger-bench from refer. This is a contrast/gap and is not turned into a NOT defeater."
+  },
+  {
+   "record_id": "56073873::issue_7",
+   "value": "UNKNOWN",
+   "reason": "PROPOSED_UNCHECKED. Nonmember text not supplied in this input. No reviewed atom values are available, so every atom is UNKNOWN and the result is UNKNOWN."
+  }
+ ],
+ "_json_repaired": true
+}

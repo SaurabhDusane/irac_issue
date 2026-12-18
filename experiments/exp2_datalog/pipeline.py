@@ -517,6 +517,16 @@ def main(argv):
                    optimality_status="OPTIMAL_WITHIN_BOUNDS (record-cover selection over compiled candidate patterns; "
                                      "clause bodies are exact compilations, not globally minimised)")
     json.dump(summary, open(os.path.join(out, "summary.json"), "w"), indent=1, default=list)
+    # state for add-on stages (addons.py): compiled clauses, records, validated facts, AST per pattern
+    json.dump({pid: dict(community=P2[pid]["family"]["community"], label=P2[pid]["family"].get("precise_label"),
+                         readiness=P2[pid]["family"].get("readiness"),
+                         members=P2[pid]["family"]["member_record_ids"],
+                         clauses=[[[p, list(v), n] for p, v, n in r] for r in cl],
+                         ast=P2[pid]["spec"].get("ast"), atom_pred=P2[pid]["atom_pred"])
+               for pid, cl in clauses.items()}, open(os.path.join(out, "compiled.json"), "w"), indent=1)
+    json.dump({rid: dict(case=v["case"], irac=v["irac"], community=v["community"], doc=v["doc"], spans=v["spans"])
+               for rid, v in R.items()}, open(os.path.join(out, "records.json"), "w"))
+    json.dump(valid, open(os.path.join(out, "facts_valid.json"), "w"), indent=1)
     json.dump(dict(p1_checks=p1_checks, compile_issues=compile_issues), open(os.path.join(out, "diagnostics.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in summary.items() if k != "per_community"}, indent=1, default=list))
     for p in per_comm:

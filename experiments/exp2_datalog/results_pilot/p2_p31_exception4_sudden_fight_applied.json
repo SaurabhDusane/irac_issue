@@ -1,0 +1,311 @@
+{
+ "family_id": "exception4_sudden_fight_applied",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "For the same Accused, Deceased and Incident, the Court's reviewed findings establish all of the following: the accused's act caused the death of a person with whom the fight occurred (S1); the incident was a sudden fight upon a sudden quarrel (S2); the act was in the heat of passion (S3); no premeditation (N1); no undue advantage (N2); no cruel or unusual conduct (N3). This is a MATCH_ONLY matcher for Exception 4 to s.300 IPC. It does not derive, and does not contain, the conclusion that the exception was applied, the conviction was replaced, or s.304 Part I or II applies. Routing to s.304 belongs to exception4_part_routing. The number of wounds, who started the quarrel and weapon use are not decisive, so they are not atoms. Findings are record-level Court assessments, not raw facts. [All equivalence and matching results are PROPOSED_UNCHECKED.]",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "death_caused_in_fight_with_deceased_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Deceased",
+     "type": "person"
+    },
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "S1: The Court's assessment is that the Accused's act caused the Deceased's death, and that the Deceased was a participant in the fight or quarrel in the Incident.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "sudden_fight_upon_sudden_quarrel_found",
+   "roles": [
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "S2: The Court's assessment is that the Incident was a sudden fight upon a sudden quarrel.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "heat_of_passion_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "S3: The Court's assessment is that the Accused committed the act in the Incident in the heat of passion, before passions cooled.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "no_premeditation_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "N1: Positively recorded reviewed finding that the Accused did not premeditate the act in the Incident. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "no_undue_advantage_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "N2: Positively recorded reviewed finding that the Accused did not take undue (unfair) advantage in the Incident. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "no_cruel_or_unusual_conduct_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "N3: Positively recorded reviewed finding that the Accused did not act cruelly or unusually in the Incident. Absence of a finding is UNKNOWN, not TRUE.",
+   "kind": "legal_qualification"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "Accused",
+     "Deceased",
+     "Incident"
+    ]
+   },
+   {
+    "atom": "a2",
+    "vars": [
+     "Incident"
+    ]
+   },
+   {
+    "atom": "a3",
+    "vars": [
+     "Accused",
+     "Incident"
+    ]
+   },
+   {
+    "atom": "a4",
+    "vars": [
+     "Accused",
+     "Incident"
+    ]
+   },
+   {
+    "atom": "a5",
+    "vars": [
+     "Accused",
+     "Incident"
+    ]
+   },
+   {
+    "atom": "a6",
+    "vars": [
+     "Accused",
+     "Incident"
+    ]
+   }
+  ]
+ },
+ "schema_delta": [
+  {
+   "predicate": "death_caused_in_fight_with_deceased_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Deceased",
+     "type": "person"
+    },
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "Court assessment that the Accused's act caused the Deceased's death and the Deceased was a participant in the fight or quarrel (S1).",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "sudden_fight_upon_sudden_quarrel_found",
+   "roles": [
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "Court qualification of the Incident as a sudden fight upon a sudden quarrel (S2).",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "heat_of_passion_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "Court qualification that the Accused acted in the heat of passion in the Incident (S3).",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "no_premeditation_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "Positive explicit-negative finding of no premeditation (N1). Not negation-as-failure.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "no_undue_advantage_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "Positive explicit-negative finding of no undue advantage (N2). Not negation-as-failure.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "no_cruel_or_unusual_conduct_found",
+   "roles": [
+    {
+     "role": "Accused",
+     "type": "person"
+    },
+    {
+     "role": "Incident",
+     "type": "event"
+    }
+   ],
+   "meaning": "Positive explicit-negative finding of no cruel or unusual conduct (N3). Not negation-as-failure.",
+   "kind": "legal_qualification"
+  }
+ ],
+ "expected": [
+  {
+   "record_id": "138302173::issue_0",
+   "value": "UNKNOWN",
+   "reason": "S1 and S2 are TRUE (sudden scuffle, fatal stab wounds). N1 is TRUE (not premeditated or planned). N2 and N3 are TRUE (F3). S3 is UNKNOWN: F1 says only 'spur of the moment' and no heat-of-passion finding appears in the visible excerpt. The ISSUE wording is not a finding and must not be used to derive it. May become TRUE after full-text review."
+  },
+  {
+   "record_id": "149668700::issue_1",
+   "value": "UNKNOWN",
+   "reason": "N1, N2 and N3 are TRUE (F2, F3). S1 and S2 are TRUE on a sudden altercation and attack, but the visible text describes the accused attacking and does not clearly show mutual combat, so a reviewer should check it. S3 is UNKNOWN: no heat-of-passion finding is visible."
+  },
+  {
+   "record_id": "1702754::issue_0",
+   "value": "UNKNOWN",
+   "reason": "S1 and S2 are TRUE (sudden fight, single blow causing death). N1 is TRUE (no premeditation). N3 is TRUE (the PRINCIPLE says the Court found no cruel or unusual conduct). S3 is UNKNOWN (no heat-of-passion statement) and N2 is UNKNOWN (no explicit undue-advantage finding visible; the single blow and departure are only suggestive)."
+  },
+  {
+   "record_id": "1737363::issue_0",
+   "value": "UNKNOWN",
+   "reason": "S1, S2 and S3 are TRUE (F1: fight, injuries inflicted in the heat of passion). N1 is TRUE (F2: the accused had not come prepared for an attack). N3 is TRUE (F4: manner not cruel or unusual). N2 is UNKNOWN: F3 gives only the absence of evidence of further injury to a helpless deceased and no explicit undue-advantage finding is visible."
+  },
+  {
+   "record_id": "274114::issue_0",
+   "value": "UNKNOWN",
+   "reason": "S1 and S2 are TRUE (sudden quarrel, appellants attacked the deceased, injuries and deaths on both sides). N1, N2 and N3 are TRUE on F3, but those findings are phrased as 'no clear evidence', which review must confirm is a Court finding of absence and not mere non-proof. S3 is UNKNOWN (no heat-of-passion statement visible). There are two appellants and two deceased, so bindings must be per Accused-Deceased pair."
+  },
+  {
+   "record_id": "831184::issue_0",
+   "value": "UNKNOWN",
+   "reason": "S1 and S2 are TRUE (heated argument, sudden quarrel, deceased intervened in the scuffle and died). N1 is TRUE (no evidence of ill-will or premeditation). N2 and N3 are TRUE (F4). S3 is UNKNOWN: 'heated argument' is not an explicit heat-of-passion finding."
+  },
+  {
+   "record_id": "9112004::issue_1",
+   "value": "UNKNOWN",
+   "reason": "S1 and S2 are TRUE (words, then scuffle, axe blow, death). N2 and N3 are TRUE (F4). S3 is UNKNOWN (no heat-of-passion statement visible). N1 is UNKNOWN: no explicit no-premeditation finding is visible, and 'initially unarmed' with the axe fetched mid-scuffle is only circumstantial."
+  },
+  {
+   "record_id": "91681326::issue_0",
+   "value": "UNKNOWN",
+   "reason": "S2 is TRUE (a verbal quarrel suddenly escalated into a physical attack). N1 is TRUE (no premeditated plan established). S1 is UNKNOWN (the visible excerpt does not say who caused the death or that the deceased fought). S3, N2 and N3 are UNKNOWN (no explicit findings visible). The excerpt is truncated."
+  },
+  {
+   "record_id": "52012574::issue_0",
+   "value": "UNKNOWN",
+   "reason": "Record text was not supplied, so nothing can be evaluated."
+  },
+  {
+   "record_id": "871035::issue_3",
+   "value": "UNKNOWN",
+   "reason": "Record text was not supplied, so nothing can be evaluated."
+  },
+  {
+   "record_id": "1884222::issue_1",
+   "value": "UNKNOWN",
+   "reason": "Record text was not supplied, so nothing can be evaluated."
+  }
+ ],
+ "unresolved": [
+  "No supplied member evaluates TRUE on the visible excerpts. The main gap is S3: heat of passion is usually not stated explicitly in the excerpts. Full-text review is needed to confirm explicit findings before annotating atoms TRUE. Do not infer S3 or N-atoms from the ISSUE or CONCLUSION wording, which would derive them from the conclusion.",
+  "Nonmember records (160034538::issue_0, 598946::issue_0, 1355674::issue_3, 273583::issue_1, 48110962::issue_2, 1173740::issue_3) and members 52012574::issue_0, 871035::issue_3 and 1884222::issue_1 were not supplied. Boundary and nonmember checks for the discriminating atoms (likely a2, a3, a5, a6) cannot be run, and no FALSE results can be asserted.",
+  "Registry is empty, so all six predicates are new schema_delta proposals for Prompt 3 to resolve. Predicate names and role order are provisional.",
+  "Atom S1 bundles two propositions: causation of death by the accused, and the deceased's participation in the fight. Prompt 3 may split it into two atoms if records annotate them separately. The conjunction semantics are unchanged.",
+  "Multi-accused or multi-deceased records (e.g. 274114) require the same Accused, Deceased and Incident bindings across a1 and a3-a6. Co-occurrence of findings about different accused does not match.",
+  "Where the Court says only 'no clear evidence' of undue advantage or cruelty, review must decide whether that is an explicit finding of absence (TRUE) or mere non-proof (UNKNOWN). Absence of evidence must not be recorded as the explicit negative.",
+  "The compiler must map N1-N3 to the positively recorded predicates a4-a6. Do not use Prolog failure or NOT over absence. No NOT operator is used in the AST.",
+  "Legal scope: the IPC s.300 Exception 4 frame has no time or version metadata. It is kept as a scope annotation, not an atom. The family is MATCH_ONLY, so no sufficiency or supported-effect rule is declared. Final orders and the s.304 Part I/II routing stay outside this family.",
+  "Number of wounds, weapon, who began the quarrel and provocation are deliberately excluded, as the cited records state they are not decisive. The weapon role in the role map is unused."
+ ],
+ "readiness": "READY"
+}

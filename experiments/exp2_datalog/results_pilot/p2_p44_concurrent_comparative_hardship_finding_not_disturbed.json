@@ -1,0 +1,280 @@
+{
+ "family_id": "concurrent_comparative_hardship_finding_not_disturbed",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "A fact-finding authority found that the landlord would suffer greater hardship than the tenant if eviction were refused (S1). A further court affirmed or concurred in that finding (S2). The reviewing court treats the finding as a pure question of fact (S3) and holds it is not open to interference (S4). A positively recorded reviewed assessment shows that no proper basis for interference exists (N1). Only the appellate-restraint step is matched; the hardship balancing itself is not turned into a Boolean test. The tenant-side alternative-accommodation burden (A1) appears in only one record and is declared as an annotation atom outside the AST. The pattern matches only. It states no sufficiency rule and licenses no supported conclusion (MATCH_ONLY). Status: PROPOSED_UNCHECKED.",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "fact_finder_found_landlord_greater_hardship_if_eviction_refused",
+   "roles": [
+    {
+     "role": "Landlord",
+     "type": "party"
+    },
+    {
+     "role": "Tenant",
+     "type": "party"
+    },
+    {
+     "role": "Premises",
+     "type": "property"
+    },
+    {
+     "role": "HardshipFinding",
+     "type": "court_assessment"
+    },
+    {
+     "role": "FindingAuthority",
+     "type": "court"
+    }
+   ],
+   "meaning": "S1: FindingAuthority (trial court or prescribed authority) made the HardshipFinding, after comparing the parties' circumstances, that the Landlord would suffer greater hardship than the Tenant if the Premises were not released (eviction refused). A mere allegation of hardship by a party is not TRUE.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "further_court_affirmed_or_concurred_in_hardship_finding",
+   "roles": [
+    {
+     "role": "HardshipFinding",
+     "type": "court_assessment"
+    },
+    {
+     "role": "ConcurringCourt",
+     "type": "court"
+    }
+   ],
+   "meaning": "S2: ConcurringCourt (a first appellate court, or another court further up) affirmed or concurred in the same HardshipFinding. This is a recorded procedural fact.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "reviewing_court_treats_hardship_finding_as_pure_question_of_fact",
+   "roles": [
+    {
+     "role": "ReviewingCourt",
+     "type": "court"
+    },
+    {
+     "role": "HardshipFinding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "S3: The ReviewingCourt's own assessment is that the HardshipFinding is a pure finding or question of fact.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "reviewing_court_holds_hardship_finding_not_open_to_interference",
+   "roles": [
+    {
+     "role": "ReviewingCourt",
+     "type": "court"
+    },
+    {
+     "role": "HardshipFinding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "S4: The ReviewingCourt holds that the HardshipFinding is not open to interference (declines to disturb it, or holds that a lower court should not have disturbed it) in the further appeal. This records the holding on non-interference; it is not an assessment about whether a proper basis was shown (that is N1).",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "no_proper_basis_for_interference_with_hardship_finding_found",
+   "roles": [
+    {
+     "role": "ReviewingCourt",
+     "type": "court"
+    },
+    {
+     "role": "HardshipFinding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "N1: Positively recorded, reviewed assessment that no proper basis for interfering with the HardshipFinding is shown. The source's general statement that interference is permitted where a proper basis exists is not a recorded negative. Absence of an assessment is UNKNOWN, not TRUE. A positive finding of a proper basis makes this FALSE. The test for a 'proper basis' is not supplied.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "tenant_adduced_no_evidence_alternative_accommodation_unobtainable",
+   "roles": [
+    {
+     "role": "Tenant",
+     "type": "party"
+    },
+    {
+     "role": "AlternativeAccommodation",
+     "type": "property"
+    }
+   ],
+   "meaning": "A1-alt1 (annotation only, not referenced by the AST): the record positively states that the Tenant presented no evidence that AlternativeAccommodation could not be obtained in the relevant town. A record that merely does not mention tenant evidence (A1-alt2) is NOT mapped to this atom, because absence is UNKNOWN and not negation-as-failure.",
+   "kind": "admitted_fact"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "Landlord",
+     "Tenant",
+     "Premises",
+     "HardshipFinding",
+     "FindingAuthority"
+    ]
+   },
+   {
+    "atom": "a2",
+    "vars": [
+     "HardshipFinding",
+     "ConcurringCourt"
+    ]
+   },
+   {
+    "atom": "a3",
+    "vars": [
+     "ReviewingCourt",
+     "HardshipFinding"
+    ]
+   },
+   {
+    "atom": "a4",
+    "vars": [
+     "ReviewingCourt",
+     "HardshipFinding"
+    ]
+   },
+   {
+    "atom": "a5",
+    "vars": [
+     "ReviewingCourt",
+     "HardshipFinding"
+    ]
+   }
+  ]
+ },
+ "schema_delta": [
+  {
+   "predicate": "fact_finder_found_landlord_greater_hardship_if_eviction_refused",
+   "roles": [
+    {
+     "role": "Landlord",
+     "type": "party"
+    },
+    {
+     "role": "Tenant",
+     "type": "party"
+    },
+    {
+     "role": "Premises",
+     "type": "property"
+    },
+    {
+     "role": "HardshipFinding",
+     "type": "court_assessment"
+    },
+    {
+     "role": "FindingAuthority",
+     "type": "court"
+    }
+   ],
+   "meaning": "FindingAuthority found, after comparing circumstances, that the Landlord would suffer greater hardship than the Tenant if the Premises were not released. Polarity positive. Scope: Indian rent/eviction proceedings. Admission: intermediate Court-recorded assessment. Source: 1015492::issue_3 F1; 580863::issue_0 F1.",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "further_court_affirmed_or_concurred_in_hardship_finding",
+   "roles": [
+    {
+     "role": "HardshipFinding",
+     "type": "court_assessment"
+    },
+    {
+     "role": "ConcurringCourt",
+     "type": "court"
+    }
+   ],
+   "meaning": "ConcurringCourt affirmed or concurred in the HardshipFinding. Polarity positive. Admission: recorded procedural fact. Source: 1015492::issue_3 F1 (first appellate court); 580863::issue_0 F2 (appellate court).",
+   "kind": "admitted_fact"
+  },
+  {
+   "predicate": "reviewing_court_treats_hardship_finding_as_pure_question_of_fact",
+   "roles": [
+    {
+     "role": "ReviewingCourt",
+     "type": "court"
+    },
+    {
+     "role": "HardshipFinding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "ReviewingCourt treats the HardshipFinding as a pure question or finding of fact. Polarity positive. Admission: Court legal qualification. Source: 1015492::issue_3 PRINCIPLE; 580863::issue_0 PRINCIPLE.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "reviewing_court_holds_hardship_finding_not_open_to_interference",
+   "roles": [
+    {
+     "role": "ReviewingCourt",
+     "type": "court"
+    },
+    {
+     "role": "HardshipFinding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "ReviewingCourt holds the HardshipFinding is not open to interference in the further appeal. Polarity positive. Admission: Court holding. Source: 1015492::issue_3 ISSUE/PRINCIPLE/CONCLUSION (truncated); 580863::issue_0 CONCLUSION.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "no_proper_basis_for_interference_with_hardship_finding_found",
+   "roles": [
+    {
+     "role": "ReviewingCourt",
+     "type": "court"
+    },
+    {
+     "role": "HardshipFinding",
+     "type": "court_assessment"
+    }
+   ],
+   "meaning": "Positively recorded reviewed assessment that no proper basis for interference with the HardshipFinding is shown. Explicit-negative predicate; polarity negative-as-recorded. Absence is UNKNOWN, not TRUE. Source: card N1 and exception; neither record states it as an explicit finding.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "tenant_adduced_no_evidence_alternative_accommodation_unobtainable",
+   "roles": [
+    {
+     "role": "Tenant",
+     "type": "party"
+    },
+    {
+     "role": "AlternativeAccommodation",
+     "type": "property"
+    }
+   ],
+   "meaning": "Record positively states the Tenant presented no evidence that AlternativeAccommodation could not be obtained in the relevant town. Explicit-negative predicate; absence of mention is UNKNOWN. Source: 1015492::issue_3 F2 only.",
+   "kind": "admitted_fact"
+  }
+ ],
+ "expected": [
+  {
+   "record_id": "1015492::issue_3",
+   "value": "UNKNOWN",
+   "reason": "PROPOSED_UNCHECKED. a1 TRUE (F1: trial court found greater hardship to the landlord). a2 TRUE (F1: first appellate court concurred). a3 TRUE (PRINCIPLE: comparative hardship is a factual question). a4 TRUE on ISSUE/PRINCIPLE and the card's reviewed assessment, but the CONCLUSION text is truncated ('should have been...'), so this needs confirmation. a5 is UNKNOWN: the principle only says non-interference holds 'absent a proper basis' and no explicit reviewed finding that no proper basis exists is recorded. AND of TRUE and UNKNOWN gives UNKNOWN. The record becomes TRUE once a5 is reviewed and recorded as an explicit negative. a6 would be TRUE (F2) but is outside the AST."
+  },
+  {
+   "record_id": "580863::issue_0",
+   "value": "UNKNOWN",
+   "reason": "PROPOSED_UNCHECKED. a1 TRUE (F1: the prescribed authority found greater hardship to the landlords). a2 TRUE (F2: the appellate court affirmed). a3 TRUE ('pure findings of fact'). a4 TRUE (the Supreme Court declined to disturb the findings). a5 is UNKNOWN: no explicit finding about the presence or absence of a proper basis for interference is recorded, and the source cites no authority. The overall result is UNKNOWN until a5 is reviewed. a6 is UNKNOWN: no tenant evidence on alternative accommodation is mentioned, which is absence and not a recorded negative."
+  },
+  {
+   "record_id": "152387::issue_0",
+   "value": "UNKNOWN",
+   "reason": "Designated nonmember, but its record text was not supplied, so no atom can be bound or evaluated here. FALSE would need a reviewed explicit negative on a mandatory atom, which is not available. The regression test must be run against the actual reviewed record, and a non-TRUE result is expected."
+  }
+ ],
+ "_json_repaired": true
+}

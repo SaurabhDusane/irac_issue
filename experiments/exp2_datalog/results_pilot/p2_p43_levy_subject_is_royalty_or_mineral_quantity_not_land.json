@@ -1,0 +1,187 @@
+{
+ "family_id": "levy_subject_is_royalty_or_mineral_quantity_not_land",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "A State law imposes a cess or levy on mining or mineral-bearing land or on mining lessees (S1), AND the Court finds the levy's subject, trigger or base to be royalty/dead rent or the quantity of mineral raised rather than land assessed as a unit (S2), AND the Court applies the rule that an Entry 49 land tax must be directly on land as a unit and that a tax on royalty or output is not a tax on land or mineral rights (S3), AND the levy is shown by at least one independent route: calculated as a percentage or multiple of royalty/dead rent (A1a), or imposed per ton of mineral raised or triggered by mining activity (A1b). All atoms share the same Case, IRAC record and Levy. This is a MATCH_ONLY matcher. It contains no ultra vires or not-a-land-tax conclusion and licenses no supported effect. All expected values are PROPOSED_UNCHECKED.",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "state_law_imposes_levy_on_mining_land_or_lessees",
+   "roles": [
+    {
+     "role": "StateLaw",
+     "type": "legislation"
+    },
+    {
+     "role": "Levy",
+     "type": "tax_or_cess"
+    }
+   ],
+   "meaning": "S1: StateLaw imposes the Levy (a cess or tax) on mining or mineral-bearing land or on mining lessees. A merely alleged or hypothetical levy is not TRUE.",
+   "kind": "document_content"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "court_finds_levy_subject_is_royalty_or_mineral_quantity_not_land_unit",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "tax_or_cess"
+    },
+    {
+     "role": "Subject",
+     "type": "levy_subject"
+    }
+   ],
+   "meaning": "S2: The Court's assessment is that the real subject, trigger or base of the Levy is Subject, being royalty/dead rent or the quantity of mineral raised, and not the land assessed as a unit. This is an assessed characterisation of substance over form.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "court_applies_direct_land_unit_rule_and_royalty_or_output_not_land_tax",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "tax_or_cess"
+    },
+    {
+     "role": "Entry",
+     "type": "legislative_entry"
+    }
+   ],
+   "meaning": "S3: The Court applies, to the Levy under the Entry invoked (Entry 49 and/or Entry 50 of List II), the rule that a land tax must be imposed directly on land as a unit with a direct relationship to it, and that a tax on royalty or on the quantity of mineral produced is not a tax on land or mineral rights. This records the rule applied, not the outcome on validity.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "levy_calculated_by_reference_to_royalty_or_dead_rent",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "tax_or_cess"
+    },
+    {
+     "role": "Royalty",
+     "type": "payment"
+    }
+   ],
+   "meaning": "A1a: The Levy is calculated as a percentage or multiple of, or an additional charge on, Royalty (royalty or dead rent), or is assessed and collected with it.",
+   "kind": "document_content"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "levy_imposed_per_unit_mineral_raised_or_triggered_by_mining",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "tax_or_cess"
+    }
+   ],
+   "meaning": "A1b: Liability under the Levy is imposed per ton or unit of mineral raised, or is triggered by mining activity and minerals extracted.",
+   "kind": "document_content"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "no_land_area_or_value_liability_found",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "tax_or_cess"
+    }
+   ],
+   "meaning": "N1: Positively recorded reviewed finding that liability under the Levy is not determined by the area or valuation of the land as a unit. Absence of a finding is UNKNOWN, not TRUE. This atom is declared for annotation and optional guarding. It is not referenced by the AST (see unresolved).",
+   "kind": "legal_qualification"
+  }
+ ],
+ "ast": {
+  "op": "AND",
+  "args": [
+   {
+    "atom": "a1",
+    "vars": [
+     "StateLaw",
+     "Levy"
+    ]
+   },
+   {
+    "atom": "a2",
+    "vars": [
+     "Levy",
+     "Subject"
+    ]
+   },
+   {
+    "atom": "a3",
+    "vars": [
+     "Levy",
+     "Entry"
+    ]
+   },
+   {
+    "op": "OR",
+    "args": [
+     {
+      "atom": "a4",
+      "vars": [
+       "Levy",
+       "Royalty"
+      ]
+     },
+     {
+      "atom": "a5",
+      "vars": [
+       "Levy"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "schema_delta": [
+  {
+   "predicate": "state_law_imposes_levy_on_mining_land_or_lessees",
+   "roles": [
+    {
+     "role": "StateLaw",
+     "type": "legislation"
+    },
+    {
+     "role": "Levy",
+     "type": "tax_or_cess"
+    }
+   ],
+   "meaning": "S1: StateLaw imposes the Levy on mining or mineral-bearing land or on mining lessees.",
+   "kind": "document_content"
+  },
+  {
+   "predicate": "court_finds_levy_subject_is_royalty_or_mineral_quantity_not_land_unit",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "tax_or_cess"
+    },
+    {
+     "role": "Subject",
+     "type": "levy_subject"
+    }
+   ],
+   "meaning": "S2: The Court finds the Levy's subject, trigger or base to be royalty/dead rent or mineral quantity raised, not land as a unit.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "court_applies_direct_land_unit_rule_and_royalty_or_output_not_land_tax",
+   "roles": [
+    {
+     "role": "Levy",
+     "type": "tax_or_cess"
+    },
+    {
+     "role": "Entry",
+     "type": "legislative_entry"
+    }
+   ],
+   "meaning": "S3: The Court applies the direct-on-land-as-a-unit rule under the Entry invoked, with a tax on royalty or output not being a tax on land or mineral rights.",
+   "kind": "legal_qualification"
+  }
+ ],
+ "_json_repaired": true
+}

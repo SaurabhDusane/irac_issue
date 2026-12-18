@@ -1,0 +1,118 @@
+{
+ "family_id": "no_landlord_tenant_relationship_after_mortgagee_interest_ends",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "The occupant invokes a rent-control or rent-restriction statute against the person now seeking possession (S1) AND the occupant's tenancy was created by a mortgagee, not by that person (S2) AND (the mortgagee's interest ended by redemption OR was extinguished by statutory sale OR the occupant was never a tenant of the person redeeming and seeking possession) (S3, alternatives A1) AND (the owner or mortgagor is positively recorded as not agreeing to continue the tenancy or create a fresh one (N1) OR a separately grounded reviewed assessment that no tenancy continued or was recreated with the person seeking possession) (S4). This is a matcher only (MATCH_ONLY). The conclusion that the statute does not protect the occupant or does not bar recovery or execution stays an annotation and does not appear in the antecedent. The raw record statement 'tenancy did not survive redemption' is also not an antecedent, because it is the conclusion of the mortgagee-lease family.",
+ "atoms": [
+  {
+   "atom_id": "a1",
+   "predicate": "invokes_rent_control_statute_against_possession",
+   "roles": [
+    {
+     "role": "Occupant",
+     "type": "person"
+    },
+    {
+     "role": "Owner_or_Purchaser",
+     "type": "person"
+    },
+    {
+     "role": "Statute",
+     "type": "legislation"
+    }
+   ],
+   "meaning": "S1: The Occupant claims or argues protection under the named rent-control or rent-restriction Statute against eviction, recovery of possession or execution sought by the Owner_or_Purchaser. This is an attributed claim, not an established entitlement.",
+   "kind": "allegation"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "tenancy_created_by_mortgagee_not_possession_seeker",
+   "roles": [
+    {
+     "role": "Occupant",
+     "type": "person"
+    },
+    {
+     "role": "Mortgagee",
+     "type": "person"
+    },
+    {
+     "role": "Owner_or_Purchaser",
+     "type": "person"
+    },
+    {
+     "role": "Tenancy",
+     "type": "legal_relation"
+    }
+   ],
+   "meaning": "S2: The Occupant's Tenancy was created by the Mortgagee (in possession), not by the Owner_or_Purchaser who now seeks possession.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "mortgagee_interest_ended_by_redemption",
+   "roles": [
+    {
+     "role": "Mortgagee",
+     "type": "person"
+    },
+    {
+     "role": "Owner_or_Purchaser",
+     "type": "person"
+    },
+    {
+     "role": "Mortgagee_Interest_Ending_Event",
+     "type": "event"
+    }
+   ],
+   "meaning": "S3/A1-alt1: The Mortgagee's interest ended by redemption of the mortgage by the Owner_or_Purchaser in the stated event.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a4",
+   "predicate": "mortgagee_interest_extinguished_by_statutory_sale",
+   "roles": [
+    {
+     "role": "Mortgagee",
+     "type": "person"
+    },
+    {
+     "role": "Owner_or_Purchaser",
+     "type": "person"
+    },
+    {
+     "role": "Mortgagee_Interest_Ending_Event",
+     "type": "event"
+    }
+   ],
+   "meaning": "S3/A1-alt2: The Mortgagee's interest was extinguished by a statutory sale of the mortgaged property to satisfy the mortgage debt, with the Owner_or_Purchaser acquiring title in the stated event.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a5",
+   "predicate": "occupant_never_tenant_of_possession_seeker",
+   "roles": [
+    {
+     "role": "Occupant",
+     "type": "person"
+    },
+    {
+     "role": "Owner_or_Purchaser",
+     "type": "person"
+    }
+   ],
+   "meaning": "S3/A1-alt3: Court assessment, positively recorded, that the Occupant never stood in a landlord-tenant relationship with the Owner_or_Purchaser who redeems and seeks possession.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "a6",
+   "predicate": "no_continuing_or_new_tenancy_with_possession_seeker_reviewed",
+   "roles": [
+    {
+     "role": "Occupant",
+     "type": "person"
+    }
+   ]
+  }
+ ],
+ "_json_repaired": true
+}
