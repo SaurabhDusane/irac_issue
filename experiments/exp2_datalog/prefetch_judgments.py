@@ -16,7 +16,7 @@ docs = set(df.doc_id[(split == "fit") & np.isin(comm, comms)])
 val = np.where(split == "val")[0]; cand = np.where((split == "fit") & ~np.isin(comm, comms))[0]
 for c in comms:
     M = E[np.where((split == "fit") & (comm == c))[0]].T
-    docs |= set(df.doc_id[val[(E[val] @ M).max(1) >= 0.85]])
+    docs |= set(df.doc_id[val[(E[val] @ M).max(1) >= 0.90]])
     m = (E[cand] @ M).max(1); o = np.argsort(-m)
     docs |= set(df.doc_id[cand[o][m[o] >= 0.85][:80]])
 p = os.path.join(HERE, "prefetch_docs.txt"); open(p, "w").write("\n".join(sorted(docs)) + "\n")
