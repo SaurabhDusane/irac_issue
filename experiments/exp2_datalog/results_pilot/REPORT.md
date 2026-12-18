@@ -86,3 +86,51 @@ all 7 new patterns certified optimal. Old + new rules matched together in SWI-Pr
 
 Iteration 2: member-pair recall 31.9%, precision vs members 69.7%, 10 matches outside Prompt-1
 membership (to review). Exact selection: 11 rules — at most 3 per community, within the 5–10 target.
+
+## Fixing the failures (`fix_failures.py`, `induce.py`)
+
+**1. Prompt 2 specs with no AST (5 residual families).** Sonnet's output was cut off after the atoms.
+Re-asking with a 16k budget (or asking only for the AST over the atoms already given) repaired all 5.
+All 5 are certified OPTIMAL. New predicates got realistic Pass B facts (IRAC + judgment opening).
+
+**2. Explicit match views (kit: FULL_RECORD_RECOGNITION must be declared).**
+REALISTIC = IRAC record + judgment opening. FULL_RECORD adds a targeted whole-judgment pass for every
+near-miss condition (1–2 missing), run the same way for members and non-members.
+It covered 81 records, added 51 verified facts, and had 0 value conflicts.
+
+**3. Community 31 stuck at 2.8%.** There were two causes:
+- *Split predicates:* one finding had two names (`court_found_intention_to_inflict_injury` vs
+  `court_inferred_intention…`, `court_found_injury_sufficient…` vs `injury_sufficient…_per_medical_evidence`).
+  An LLM merges only same-condition synonyms, and a merge is allowed only when the canonical predicate's
+  roles are a subset of the other's (args are projected). That gave 2 merges. On their own they do not move coverage.
+- *Over-long conjunctions:* clauses needed 6 co-stated conditions, and some (`no_statutory_exception_found`,
+  `no_intervening_negligent_treatment_found`) are almost never written in a record, so they stay UNKNOWN.
+  **Prompt 3 minimal rule induction:** each clause keeps the smallest literal subset (≥2 literals) that
+  adds **no new matches outside the pattern's members** over all 113 pilot records, maximising member matches.
+  Dropped literals are listed in `rules_induced.pl` as *unstated conditions*. These rules **recognise** the
+  pattern (MATCH_ONLY); they are not a full statement of the legal test.
+
+| library | view | record coverage | member recall | precision vs members | unexpected | rules / clauses / literals |
+|---|---|---|---|---|---|---|
+| certified (before) | REALISTIC | 36.3% | 34.4% | 64.6% | 17 | 11 / 21 / 75 |
+| certified (before) | FULL_RECORD | 42.5% | 41.1% | 64.9% | 20 | 13 / 25 / 93 |
+| **induced** | REALISTIC | **53.1%** | **60.0%** | **73.0%** | 20 | 17 / 29 / **57** |
+| **induced** | FULL_RECORD | **61.1%** | **67.8%** | 70.1% | 26 | 18 / 30 / 59 |
+
+Per community (REALISTIC → induced): 31 2.8→13.9%, 35 56.5→73.9%, 39 28.6→66.7%, 43 47.1→64.7%, 44 81.2→81.2%.
+The full library shrank from 243 to 67 literals across 21 patterns, all prime and essential.
+
+**Overfitting check (leave-one-case-out):** induce without a case's records, then test on that case.
+This gives precision 60.5% and recall 57.8%, against 73.0%/60.0% in-sample.
+So recall holds up, while about 12 points of precision come from fitting the pilot records.
+Membership labels are Prompt 1's own family assignments, not expert labels.
+
+Example (community 31):
+```prolog
+% unstated (not required): heat_of_passion_found, no_cruel_or_unusual_conduct_found, no_premeditation_found, no_undue_advantage_found
+matches_irac(Case, IRAC, p31_exception4_sudden_fight_applied) :-
+    death_caused_in_fight_with_deceased_found(Case, IRAC, Accused, Deceased, Incident),
+    sudden_fight_upon_sudden_quarrel_found(Case, IRAC, Incident).
+```
+Community 31 remains the weakest because many of its 36 records argue *against* Exception 4 or turn on
+clause-3 intention. Next steps: a third residual round for 31 and a held-out validation on train_val records.

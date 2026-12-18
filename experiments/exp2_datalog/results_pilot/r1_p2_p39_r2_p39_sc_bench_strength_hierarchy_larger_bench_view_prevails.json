@@ -1,1 +1,478 @@
-{}
+{
+ "family_id": "p39_sc_bench_strength_hierarchy_larger_bench_view_prevails",
+ "match_view": "STRUCTURE_ONLY",
+ "english_pattern": "Supreme Court inter-bench discipline. Either (R1) a larger-bench and a smaller-bench decision conflict on the same point and the Court applies the larger-bench-preference rule, or (R2) a smaller bench questions a larger-bench decision, refers the matter to a still larger bench, and the Court applies the bench-strength reference-discipline rule, with no intermediate-strength bench having yet found the decision incorrect. The routes are complete and correlated. Their results (R1: larger-bench view followed; R2: refer first to a bench of the earlier decision's strength) are annotations only and are not in the antecedent. The 89840135 practical continuation is not encoded.",
+ "atoms": [
+  {
+   "atom_id": "s1",
+   "predicate": "bench_is_supreme_court_of_india_bench",
+   "roles": [
+    {
+     "role": "Bench",
+     "type": "bench"
+    }
+   ],
+   "meaning": "The Bench is a bench of the Supreme Court of India (scope guard).",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a1",
+   "predicate": "conflicting_decisions_on_legal_point",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecisionA",
+     "type": "court_decision"
+    },
+    {
+     "role": "EarlierDecisionB",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "Registry atom: two decisions before the DecidingBench conflict on the same LegalPoint (bound as A=larger, B=smaller).",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "atom_id": "a2",
+   "predicate": "decision_of_larger_bench_than_other_on_point",
+   "roles": [
+    {
+     "role": "LargerBenchDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "SmallerBenchDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "LargerBenchDecision was rendered by a bench of greater strength than SmallerBenchDecision, both on the same LegalPoint.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "a3",
+   "predicate": "court_applies_larger_bench_preference_rule",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "LargerBenchDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "SmallerBenchDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "The Court states and applies the rule that a larger bench's view is followed over a conflicting smaller bench's view (K.S. Subramanian), without recording the outcome.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "b1",
+   "predicate": "earlier_decision_by_larger_bench_than_referring_bench",
+   "roles": [
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "ReferringBench",
+     "type": "bench"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "EarlierDecision on LegalPoint was rendered by a bench of greater strength than ReferringBench (e.g. three judges versus two).",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "b2",
+   "predicate": "referring_bench_questions_correctness_of_earlier_decision",
+   "roles": [
+    {
+     "role": "ReferringBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "ReferringBench questions or doubts the correctness of EarlierDecision on LegalPoint.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "b3",
+   "predicate": "bench_referred_matter_to_larger_bench",
+   "roles": [
+    {
+     "role": "ReferringBench",
+     "type": "bench"
+    },
+    {
+     "role": "TargetBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "ReferringBench referred the question on LegalPoint arising from EarlierDecision to TargetBench, which is larger than EarlierDecision's bench.",
+   "kind": "admitted_fact"
+  },
+  {
+   "atom_id": "b4",
+   "predicate": "court_applies_bench_strength_reference_discipline_rule",
+   "roles": [
+    {
+     "role": "ReferringBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "The Court applies the Pradip Chandra Parija discipline rule (follow the larger decision, or refer first to a bench of its strength), without recording the outcome.",
+   "kind": "legal_qualification"
+  },
+  {
+   "atom_id": "b5",
+   "predicate": "no_intermediate_bench_finding_earlier_decision_incorrect_found",
+   "roles": [
+    {
+     "role": "ReferringBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "Positively recorded finding that no bench of EarlierDecision's strength has yet considered EarlierDecision incorrect on LegalPoint (absence is UNKNOWN).",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "ast": {
+  "op": "OR",
+  "args": [
+   {
+    "op": "AND",
+    "args": [
+     {
+      "atom": "s1",
+      "vars": [
+       "DecidingBench"
+      ]
+     },
+     {
+      "atom": "a1",
+      "vars": [
+       "DecidingBench",
+       "LargerBenchDecision",
+       "SmallerBenchDecision",
+       "LegalPoint"
+      ]
+     },
+     {
+      "atom": "a2",
+      "vars": [
+       "LargerBenchDecision",
+       "SmallerBenchDecision",
+       "LegalPoint"
+      ]
+     },
+     {
+      "atom": "a3",
+      "vars": [
+       "DecidingBench",
+       "LargerBenchDecision",
+       "SmallerBenchDecision",
+       "LegalPoint"
+      ]
+     }
+    ]
+   },
+   {
+    "op": "AND",
+    "args": [
+     {
+      "atom": "s1",
+      "vars": [
+       "ReferringBench"
+      ]
+     },
+     {
+      "atom": "b1",
+      "vars": [
+       "EarlierDecision",
+       "ReferringBench",
+       "LegalPoint"
+      ]
+     },
+     {
+      "atom": "b2",
+      "vars": [
+       "ReferringBench",
+       "EarlierDecision",
+       "LegalPoint"
+      ]
+     },
+     {
+      "atom": "b3",
+      "vars": [
+       "ReferringBench",
+       "TargetBench",
+       "EarlierDecision",
+       "LegalPoint"
+      ]
+     },
+     {
+      "atom": "b4",
+      "vars": [
+       "ReferringBench",
+       "EarlierDecision",
+       "LegalPoint"
+      ]
+     },
+     {
+      "atom": "b5",
+      "vars": [
+       "ReferringBench",
+       "EarlierDecision",
+       "LegalPoint"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "schema_delta": [
+  {
+   "predicate": "bench_is_supreme_court_of_india_bench",
+   "roles": [
+    {
+     "role": "Bench",
+     "type": "bench"
+    }
+   ],
+   "meaning": "The Bench is a Supreme Court of India bench (scope guard).",
+   "kind": "intermediate_assessment"
+  },
+  {
+   "predicate": "decision_of_larger_bench_than_other_on_point",
+   "roles": [
+    {
+     "role": "LargerBenchDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "SmallerBenchDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "The first decision was rendered by a larger bench than the second on the same point. This is directional, unlike the symmetric registry atom decisions_of_different_bench_strengths.",
+   "kind": "admitted_fact"
+  },
+  {
+   "predicate": "court_applies_larger_bench_preference_rule",
+   "roles": [
+    {
+     "role": "DecidingBench",
+     "type": "bench"
+    },
+    {
+     "role": "LargerBenchDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "SmallerBenchDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "The Court states and applies the larger-bench-preference rule to the conflict, not its outcome.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "earlier_decision_by_larger_bench_than_referring_bench",
+   "roles": [
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "ReferringBench",
+     "type": "bench"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "EarlierDecision on LegalPoint was by a bench of greater strength than ReferringBench.",
+   "kind": "admitted_fact"
+  },
+  {
+   "predicate": "referring_bench_questions_correctness_of_earlier_decision",
+   "roles": [
+    {
+     "role": "ReferringBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "ReferringBench questions the correctness of EarlierDecision on LegalPoint.",
+   "kind": "admitted_fact"
+  },
+  {
+   "predicate": "bench_referred_matter_to_larger_bench",
+   "roles": [
+    {
+     "role": "ReferringBench",
+     "type": "bench"
+    },
+    {
+     "role": "TargetBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "ReferringBench referred the question to TargetBench, a bench larger than EarlierDecision's bench.",
+   "kind": "admitted_fact"
+  },
+  {
+   "predicate": "court_applies_bench_strength_reference_discipline_rule",
+   "roles": [
+    {
+     "role": "ReferringBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "The Court applies the rule that a smaller bench follows the larger decision or refers first to a bench of its strength, not its outcome.",
+   "kind": "legal_qualification"
+  },
+  {
+   "predicate": "no_intermediate_bench_finding_earlier_decision_incorrect_found",
+   "roles": [
+    {
+     "role": "ReferringBench",
+     "type": "bench"
+    },
+    {
+     "role": "EarlierDecision",
+     "type": "court_decision"
+    },
+    {
+     "role": "LegalPoint",
+     "type": "legal_point"
+    }
+   ],
+   "meaning": "Positively recorded finding that no bench of EarlierDecision's strength has yet considered it incorrect. Absence is UNKNOWN.",
+   "kind": "intermediate_assessment"
+  }
+ ],
+ "expected": [
+  {
+   "record_id": "593401::issue_9",
+   "value": "TRUE",
+   "reason": "PROPOSED_UNCHECKED. R1 matches with the same Case/IRAC and bound variables. Scope is explicit (Supreme Court). The Court identified larger-bench decisions and a contrary smaller-bench decision (a1, a2 as relative strength only). It states the K.S. Subramanian rule (a3). R2 atoms are absent, so R2 is UNKNOWN, and TRUE OR UNKNOWN is TRUE. Numeric bench strengths are not stated."
+  },
+  {
+   "record_id": "89840135::issue_2",
+   "value": "UNKNOWN",
+   "reason": "PROPOSED_UNCHECKED. R2 b1-b4 are TRUE: a three-judge decision, a two-judge bench questioning it, a five-judge reference, and the Parija rule applied. But s1 (Supreme Court) is only inferred, and b5 (no three-judge bench yet found incorrectness) is implied by 'should first have gone to a three-judge bench' without being positively recorded. R1 has no conflict assessment, so it is UNKNOWN. The result becomes TRUE only if review confirms s1 and b5. The Court's practical decision to answer the questions anyway is not in the matcher."
+  },
+  {
+   "record_id": "1340845::issue_0",
+   "value": "UNKNOWN",
+   "reason": "Nonmember text not supplied, so no atom can be evaluated. A regression test should assert non-match after review (UNKNOWN is not FALSE)."
+  },
+  {
+   "record_id": "214581::issue_3",
+   "value": "UNKNOWN",
+   "reason": "Nonmember text not supplied, so no atom can be evaluated. A regression test should assert non-match after review."
+  },
+  {
+   "record_id": "912722::issue_1",
+   "value": "UNKNOWN",
+   "reason": "Nonmember text not supplied, so no atom can be evaluated. A regression test should assert non-match after review."
+  }
+ ],
+ "unresolved": [
+  "The routes have different consequences (R1: follow the larger bench; R2: refer first to an intermediate bench). The matcher is an OR of two complete routes with no shared leaf atoms. Review should decide whether to keep one family or split into two, with s1 as the only shared fragment. Do not factor the routes into a free product.",
+  "Actual bench strengths are not stated in 593401 (only 'larger' and 'smaller'). a2 is therefore a relative-strength atom and numeric strength is not captured.",
+  "Supreme Court identity is explicit in 593401 but inferred in 89840135. s1 for that record needs reviewer confirmation.",
+  "b5 for 89840135 needs a reviewer decision on whether the 'improper direct reference' holding counts as a positive record that no intermediate bench has yet found the decision incorrect.",
+  "The 89840135 continuation (the Court answered the questions because of pending related issues) is outside the matcher and its legal status is unclear.",
+  "Registry atoms registered for Supreme Court bench-strength matters are limited to conflicting_decisions_on_legal_point; decisions_of_different_bench_strengths is symmetric and was not used because it does not identify the larger decision.",
+  "The registry listing was truncated, so reuse of any later entries could not be checked.",
+  "a1 is symmetric in EarlierDecisionA/B. The binding A=LargerBenchDecision, B=SmallerBenchDecision must be fixed in Prompt 3 instantiation.",
+  "MATCH_ONLY: no sufficiency or outcome rule is specified. The Court's recorded conclusions are evaluator references only and are not placed in the antecedent."
+ ],
+ "readiness": "NEEDS_RICHER_REPRESENTATION"
+}

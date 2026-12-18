@@ -1580,5 +1580,606 @@
    "a12": "reviewing_court_declined_to_decide_statutory_interpretation"
   },
   "iteration": 2
+ },
+ "p35_r2_p35_status_claim_fails_possession_derived_from_grantor_without_right": {
+  "community": "35",
+  "label": "Statutory tenant, deemed-tenant, occupancy or landholder status is refused where the claimant's possession or tenancy came from a person with no right or authority to grant it, or from no valid grant at all",
+  "readiness": "NEEDS_SOURCE_REVIEW",
+  "members": [
+   "191640611::issue_1",
+   "743042::issue_0",
+   "679611::issue_1",
+   "1625376::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "claims_statutory_status_by_possession",
+     [
+      "Claimant",
+      "Land",
+      "StatutoryStatus",
+      "Statute"
+     ],
+     false
+    ],
+    [
+     "statute_requires_validly_created_tenancy_for_status",
+     [
+      "Statute",
+      "StatutoryStatus"
+     ],
+     false
+    ],
+    [
+     "claimant_possession_derived_from_grantor",
+     [
+      "Claimant",
+      "Grantor",
+      "Land"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "claims_statutory_status_by_possession",
+     [
+      "Claimant",
+      "Land",
+      "StatutoryStatus",
+      "Statute"
+     ],
+     false
+    ],
+    [
+     "statute_requires_lawful_cultivatory_possession_for_status",
+     [
+      "Statute",
+      "StatutoryStatus"
+     ],
+     false
+    ],
+    [
+     "claimant_possession_derived_from_grantor",
+     [
+      "Claimant",
+      "Grantor",
+      "Land"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Claimant",
+      "Land",
+      "StatutoryStatus",
+      "Statute"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a2a",
+       "vars": [
+        "Statute",
+        "StatutoryStatus"
+       ]
+      },
+      {
+       "atom": "a2b",
+       "vars": [
+        "Statute",
+        "StatutoryStatus"
+       ]
+      }
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Claimant",
+      "Grantor",
+      "Land"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "claims_statutory_status_by_possession",
+   "a2a": "statute_requires_lawful_cultivatory_possession_for_status",
+   "a2b": "statute_requires_validly_created_tenancy_for_status",
+   "a3": "claimant_possession_derived_from_grantor"
+  },
+  "iteration": 2,
+  "repair": "AST-only completion"
+ },
+ "p39_r2_p39_stated_ground_for_avoiding_binding_precedent_held_insufficient": {
+  "community": "39",
+  "label": "Later bench or judge avoids an earlier binding or coordinate decision by relying on a stated ground (procedural form of the earlier case, an argument not addressed in it, evidence law, judicial oath), and the Court holds that ground does not remove its binding force",
+  "readiness": "NEEDS_SOURCE_REVIEW",
+  "members": [
+   "407786::issue_2",
+   "252896::issue_3",
+   "214581::issue_3"
+  ],
+  "clauses": [
+   [
+    [
+     "applicable_earlier_decision_of_same_or_superior_court_found",
+     [
+      "LaterBench",
+      "EarlierDecision",
+      "LegalPoint"
+     ],
+     false
+    ],
+    [
+     "judge_decided_contrary_to_or_declined_to_follow_earlier_decision",
+     [
+      "LaterBench",
+      "EarlierDecision"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "earlier_decision_by_high_court_bench",
+     [
+      "EarlierDecision",
+      "EarlierBench",
+      "HighCourt"
+     ],
+     false
+    ],
+    [
+     "earlier_decision_decides_legal_point",
+     [
+      "EarlierDecision",
+      "LegalPoint"
+     ],
+     false
+    ],
+    [
+     "later_bench_same_court_equal_or_lesser_strength",
+     [
+      "LaterBench",
+      "EarlierBench",
+      "HighCourt"
+     ],
+     false
+    ],
+    [
+     "later_bench_decides_same_legal_point",
+     [
+      "LaterBench",
+      "LegalPoint"
+     ],
+     false
+    ],
+    [
+     "later_bench_declined_to_follow_contrary_interpretation",
+     [
+      "LaterBench",
+      "EarlierDecision",
+      "LegalPoint"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "OR",
+   "args": [
+    {
+     "op": "AND",
+     "route": "R1",
+     "args": [
+      {
+       "atom": "a1",
+       "vars": [
+        "EarlierDecision",
+        "EarlierBench",
+        "HighCourt"
+       ]
+      },
+      {
+       "atom": "a2",
+       "vars": [
+        "EarlierDecision",
+        "LegalPoint"
+       ]
+      },
+      {
+       "atom": "a3",
+       "vars": [
+        "LaterBench",
+        "EarlierBench",
+        "HighCourt"
+       ]
+      },
+      {
+       "atom": "a4",
+       "vars": [
+        "LaterBench",
+        "LegalPoint"
+       ]
+      },
+      {
+       "atom": "a6",
+       "vars": [
+        "LaterBench",
+        "EarlierDecision",
+        "LegalPoint"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "AND",
+     "route": "R2",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "LaterBench",
+        "EarlierDecision",
+        "LegalPoint"
+       ]
+      },
+      {
+       "atom": "a7",
+       "vars": [
+        "LaterBench",
+        "EarlierDecision"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "earlier_decision_by_high_court_bench",
+   "a2": "earlier_decision_decides_legal_point",
+   "a3": "later_bench_same_court_equal_or_lesser_strength",
+   "a4": "later_bench_decides_same_legal_point",
+   "a5": "applicable_earlier_decision_of_same_or_superior_court_found",
+   "a6": "later_bench_declined_to_follow_contrary_interpretation",
+   "a7": "judge_decided_contrary_to_or_declined_to_follow_earlier_decision"
+  },
+  "iteration": 2,
+  "repair": "AST-only completion"
+ },
+ "p39_r2_p39_sc_bench_strength_hierarchy_larger_bench_view_prevails": {
+  "community": "39",
+  "label": "Supreme Court bench-strength hierarchy: a smaller bench must follow, or first refer to a bench of the earlier decision's strength, rather than prefer its own view over a larger-bench decision",
+  "readiness": "NEEDS_SOURCE_REVIEW",
+  "members": [
+   "593401::issue_9",
+   "89840135::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "conflicting_decisions_on_legal_point",
+     [
+      "DecidingBench",
+      "LargerBenchDecision",
+      "SmallerBenchDecision",
+      "LegalPoint"
+     ],
+     false
+    ],
+    [
+     "decision_of_larger_bench_than_other_on_point",
+     [
+      "LargerBenchDecision",
+      "SmallerBenchDecision",
+      "LegalPoint"
+     ],
+     false
+    ],
+    [
+     "court_applies_larger_bench_preference_rule",
+     [
+      "DecidingBench",
+      "LargerBenchDecision",
+      "SmallerBenchDecision",
+      "LegalPoint"
+     ],
+     false
+    ],
+    [
+     "bench_is_supreme_court_of_india_bench",
+     [
+      "DecidingBench"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "earlier_decision_by_larger_bench_than_referring_bench",
+     [
+      "EarlierDecision",
+      "ReferringBench",
+      "LegalPoint"
+     ],
+     false
+    ],
+    [
+     "referring_bench_questions_correctness_of_earlier_decision",
+     [
+      "ReferringBench",
+      "EarlierDecision",
+      "LegalPoint"
+     ],
+     false
+    ],
+    [
+     "bench_referred_matter_to_larger_bench",
+     [
+      "ReferringBench",
+      "TargetBench",
+      "EarlierDecision",
+      "LegalPoint"
+     ],
+     false
+    ],
+    [
+     "court_applies_bench_strength_reference_discipline_rule",
+     [
+      "ReferringBench",
+      "EarlierDecision",
+      "LegalPoint"
+     ],
+     false
+    ],
+    [
+     "no_intermediate_bench_finding_earlier_decision_incorrect_found",
+     [
+      "ReferringBench",
+      "EarlierDecision",
+      "LegalPoint"
+     ],
+     false
+    ],
+    [
+     "bench_is_supreme_court_of_india_bench",
+     [
+      "ReferringBench"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "OR",
+   "args": [
+    {
+     "op": "AND",
+     "args": [
+      {
+       "atom": "s1",
+       "vars": [
+        "DecidingBench"
+       ]
+      },
+      {
+       "atom": "a1",
+       "vars": [
+        "DecidingBench",
+        "LargerBenchDecision",
+        "SmallerBenchDecision",
+        "LegalPoint"
+       ]
+      },
+      {
+       "atom": "a2",
+       "vars": [
+        "LargerBenchDecision",
+        "SmallerBenchDecision",
+        "LegalPoint"
+       ]
+      },
+      {
+       "atom": "a3",
+       "vars": [
+        "DecidingBench",
+        "LargerBenchDecision",
+        "SmallerBenchDecision",
+        "LegalPoint"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "AND",
+     "args": [
+      {
+       "atom": "s1",
+       "vars": [
+        "ReferringBench"
+       ]
+      },
+      {
+       "atom": "b1",
+       "vars": [
+        "EarlierDecision",
+        "ReferringBench",
+        "LegalPoint"
+       ]
+      },
+      {
+       "atom": "b2",
+       "vars": [
+        "ReferringBench",
+        "EarlierDecision",
+        "LegalPoint"
+       ]
+      },
+      {
+       "atom": "b3",
+       "vars": [
+        "ReferringBench",
+        "TargetBench",
+        "EarlierDecision",
+        "LegalPoint"
+       ]
+      },
+      {
+       "atom": "b4",
+       "vars": [
+        "ReferringBench",
+        "EarlierDecision",
+        "LegalPoint"
+       ]
+      },
+      {
+       "atom": "b5",
+       "vars": [
+        "ReferringBench",
+        "EarlierDecision",
+        "LegalPoint"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "s1": "bench_is_supreme_court_of_india_bench",
+   "a1": "conflicting_decisions_on_legal_point",
+   "a2": "decision_of_larger_bench_than_other_on_point",
+   "a3": "court_applies_larger_bench_preference_rule",
+   "b1": "earlier_decision_by_larger_bench_than_referring_bench",
+   "b2": "referring_bench_questions_correctness_of_earlier_decision",
+   "b3": "bench_referred_matter_to_larger_bench",
+   "b4": "court_applies_bench_strength_reference_discipline_rule",
+   "b5": "no_intermediate_bench_finding_earlier_decision_incorrect_found"
+  },
+  "iteration": 2,
+  "repair": "full re-ask"
+ },
+ "p39_r2_p39_sc_divergent_views_directed_to_chief_justice_for_larger_bench": {
+  "community": "39",
+  "label": "Supreme Court bench unable to resolve divergent legal views (between earlier decisions or between its own judges) directs the matter to the Chief Justice for a larger bench and leaves the merits undecided",
+  "readiness": "NEEDS_SOURCE_REVIEW",
+  "members": [
+   "1340845::issue_0",
+   "56073873::issue_7"
+  ],
+  "clauses": [
+   [
+    [
+     "legal_point_material_to_appeal",
+     [
+      "DecidingBench"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "DecidingBench"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "legal_point_material_to_appeal"
+  },
+  "iteration": 2,
+  "repair": "AST-only completion"
+ },
+ "p44_r2_p44_concurrent_finding_on_landlord_need_not_disturbed": {
+  "community": "44",
+  "label": "Finding on the landlord's bona fide need or requirement for tenanted premises (concurrent, or a single factual finding not shown to be perverse) is left undisturbed on further appeal because no ground for interference is shown",
+  "readiness": "NEEDS_SOURCE_REVIEW",
+  "members": [
+   "152387::issue_0",
+   "1761668::issue_1",
+   "1879794::issue_1",
+   "214161::issue_2",
+   "283081::issue_1",
+   "870347::issue_3",
+   "189457863::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "landlord_need_contested_in_eviction",
+     [
+      "Landlord",
+      "Tenant",
+      "Premises"
+     ],
+     false
+    ],
+    [
+     "finding_concerns_landlord_bona_fide_requirement",
+     [
+      "Finding",
+      "Landlord",
+      "Premises"
+     ],
+     false
+    ],
+    [
+     "finding_made_by_lower_forum_below_reviewing_court",
+     [
+      "Finding"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Landlord",
+      "Tenant",
+      "Premises"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Finding",
+      "Landlord",
+      "Premises"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Finding"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "landlord_need_contested_in_eviction",
+   "a2": "finding_concerns_landlord_bona_fide_requirement",
+   "a3": "finding_made_by_lower_forum_below_reviewing_court"
+  },
+  "iteration": 2,
+  "repair": "AST-only completion"
  }
 }

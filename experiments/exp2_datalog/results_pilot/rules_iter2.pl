@@ -258,3 +258,38 @@ matches_irac(Case, IRAC, p44_r2_p44_concurrent_finding_on_tenant_defence_or_rent
     lower_forum_made_finding_on_issue(Case, IRAC, LowerForum, TenancyIssue, Finding),
     finding_affirmed_by_next_forum(Case, IRAC, NextForum, Finding),
     finding_challenged_before_reviewing_court(Case, IRAC, ReviewingCourt, Finding).
+matches_irac(Case, IRAC, p35_r2_p35_status_claim_fails_possession_derived_from_grantor_without_right) :-
+    claims_statutory_status_by_possession(Case, IRAC, Claimant, Land, StatutoryStatus, Statute),
+    statute_requires_validly_created_tenancy_for_status(Case, IRAC, Statute, StatutoryStatus),
+    claimant_possession_derived_from_grantor(Case, IRAC, Claimant, Grantor, Land).
+matches_irac(Case, IRAC, p35_r2_p35_status_claim_fails_possession_derived_from_grantor_without_right) :-
+    claims_statutory_status_by_possession(Case, IRAC, Claimant, Land, StatutoryStatus, Statute),
+    statute_requires_lawful_cultivatory_possession_for_status(Case, IRAC, Statute, StatutoryStatus),
+    claimant_possession_derived_from_grantor(Case, IRAC, Claimant, Grantor, Land).
+matches_irac(Case, IRAC, p39_r2_p39_stated_ground_for_avoiding_binding_precedent_held_insufficient) :-
+    applicable_earlier_decision_of_same_or_superior_court_found(Case, IRAC, LaterBench, EarlierDecision, LegalPoint),
+    judge_decided_contrary_to_or_declined_to_follow_earlier_decision(Case, IRAC, LaterBench, EarlierDecision).
+matches_irac(Case, IRAC, p39_r2_p39_stated_ground_for_avoiding_binding_precedent_held_insufficient) :-
+    earlier_decision_by_high_court_bench(Case, IRAC, EarlierDecision, EarlierBench, HighCourt),
+    earlier_decision_decides_legal_point(Case, IRAC, EarlierDecision, LegalPoint),
+    later_bench_same_court_equal_or_lesser_strength(Case, IRAC, LaterBench, EarlierBench, HighCourt),
+    later_bench_decides_same_legal_point(Case, IRAC, LaterBench, LegalPoint),
+    later_bench_declined_to_follow_contrary_interpretation(Case, IRAC, LaterBench, EarlierDecision, LegalPoint).
+matches_irac(Case, IRAC, p39_r2_p39_sc_bench_strength_hierarchy_larger_bench_view_prevails) :-
+    conflicting_decisions_on_legal_point(Case, IRAC, DecidingBench, LargerBenchDecision, SmallerBenchDecision, LegalPoint),
+    decision_of_larger_bench_than_other_on_point(Case, IRAC, LargerBenchDecision, SmallerBenchDecision, LegalPoint),
+    court_applies_larger_bench_preference_rule(Case, IRAC, DecidingBench, LargerBenchDecision, SmallerBenchDecision, LegalPoint),
+    bench_is_supreme_court_of_india_bench(Case, IRAC, DecidingBench).
+matches_irac(Case, IRAC, p39_r2_p39_sc_bench_strength_hierarchy_larger_bench_view_prevails) :-
+    earlier_decision_by_larger_bench_than_referring_bench(Case, IRAC, EarlierDecision, ReferringBench, LegalPoint),
+    referring_bench_questions_correctness_of_earlier_decision(Case, IRAC, ReferringBench, EarlierDecision, LegalPoint),
+    bench_referred_matter_to_larger_bench(Case, IRAC, ReferringBench, TargetBench, EarlierDecision, LegalPoint),
+    court_applies_bench_strength_reference_discipline_rule(Case, IRAC, ReferringBench, EarlierDecision, LegalPoint),
+    no_intermediate_bench_finding_earlier_decision_incorrect_found(Case, IRAC, ReferringBench, EarlierDecision, LegalPoint),
+    bench_is_supreme_court_of_india_bench(Case, IRAC, ReferringBench).
+matches_irac(Case, IRAC, p39_r2_p39_sc_divergent_views_directed_to_chief_justice_for_larger_bench) :-
+    legal_point_material_to_appeal(Case, IRAC, DecidingBench).
+matches_irac(Case, IRAC, p44_r2_p44_concurrent_finding_on_landlord_need_not_disturbed) :-
+    landlord_need_contested_in_eviction(Case, IRAC, Landlord, Tenant, Premises),
+    finding_concerns_landlord_bona_fide_requirement(Case, IRAC, Finding, Landlord, Premises),
+    finding_made_by_lower_forum_below_reviewing_court(Case, IRAC, Finding).
