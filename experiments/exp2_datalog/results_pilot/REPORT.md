@@ -52,3 +52,19 @@ certified rules; only the evidence for Pass B changes. Facts still need verbatim
 
 Diagnosis: ignoring role bindings gives the same recall (31.2%), so the remaining gap is missing
 facts, not binding mismatches; most unmatched member pairs miss only 1–2 conditions.
+
+## Add-on 4: targeted second fact pass (`addons.py targeted`)
+For every record (member or not) where a clause misses 1–2 conditions, the extractor is asked only
+about those conditions (verbatim quote required; UNKNOWN allowed; being asked is not evidence).
+
+| variant | records asked | facts added | member-pair recall | precision vs members | record coverage |
+|---|---|---|---|---|---|
+| realistic (IRAC + judgment opening) | 47 | 17 | 31.3% → **35.4%** | 62.5% → **65.4%** | 21.2% → 23.0% |
+| full judgment (upper bound) | 52 | 31 | 37.5% → **39.6%** | 69.2% → **70.4%** | 23.0% → 23.0% |
+
+No targeted fact contradicted a base fact. Gains are modest: asked directly, the extractor mostly
+finds the missing conditions are not stated. So the remaining gap is on the rule side: some Prompt-2
+bodies require conditions (e.g. "earlier decision not validly distinguished, reviewed") that most
+member judgments never state explicitly. The kit forbids weakening bodies to gain coverage; the
+faithful route is its residual-mining iteration (Prompt 1 step 7 / Prompt 3 step 7): lift the
+unmatched members into new source-grounded families or alternative routes, then re-select.

@@ -20,6 +20,7 @@
 usage: python addons.py <out_dir> minimize
        python addons.py <out_dir> consensus <model_B>
        python addons.py <out_dir> judgment <model>      # Pass B facts grounded on judgment text
+       python addons.py <out_dir> targeted <model>      # second pass for near-miss conditions
 """
 import hashlib, itertools, json, os, re, subprocess, sys
 from collections import Counter, defaultdict
@@ -362,8 +363,117 @@ def run_judgment(out, model):
     print(json.dumps(res, indent=1))
 
 
+# --------------------------------------------------------------------------- targeted second pass
+TARGET_SYSTEM = P.PB_SYSTEM + """
+TARGETED CHECK: you are asked only about the listed conditions for this record. For each, state it
+as TRUE or FALSE only if the given text states it (FALSE only for an explicit negative), with a
+verbatim quote; otherwise omit it (UNKNOWN). Being asked about a condition is not evidence for it."""
+
+
+def near_misses(comp, facts, recs, max_missing=2):
+    """{rid: set(predicates)} for every record where some clause of a pattern of its community
+    misses 1..max_missing conditions. Applied identically to members and non-members."""
+    have = defaultdict(set)
+    for f in facts:
+        have[f["rid"]].add(("neg_" if f["value"] == "FALSE" else "") + f["pred"])
+    out = defaultdict(set)
+    for pid, x in comp.items():
+        for rid, v in recs.items():
+            if v["community"] != x["community"]:
+                continue
+            for cl in x["clauses"]:
+                need = {("neg_" if n else "") + p for p, _, n in cl}
+                miss = need - have[rid]
+                if 1 <= len(miss) <= max_missing:
+                    out[rid] |= {m.removeprefix("neg_") for m in miss}
+    return out
+
+
+def run_targeted(out, model):
+    import json_repair
+    comp, recs, _, reg = load(out)
+    sys.path.insert(0, os.path.join(HERE, "..", "exp3_contrast"))
+    from reground import bm25_top, chunks
+    variants = {"realistic": "facts_judgment_opening.json", "full_judgment": "facts_judgment_opening_passages.json"}
+    os.makedirs(os.path.join(out, "facts_T"), exist_ok=True)
+    progs = {pid: flat_program(pid, x["clauses"]) for pid, x in comp.items()}
+    mem = {(pid, r) for pid, x in comp.items() for r in x["members"]}
+    nrec = len({r for r, v in recs.items() if any(x["community"] == v["community"] for x in comp.values())})
+    results = {}
+    for vname, base_file in variants.items():
+        base = json.load(open(os.path.join(out, base_file)))
+        targets = near_misses(comp, base, recs)
+
+        def one(rid):
+            preds = sorted(targets[rid])
+            key = hashlib.md5(json.dumps(preds).encode()).hexdigest()[:8]
+            path = os.path.join(out, "facts_T", f"{P.pl_atom(rid)}_{vname}_{key}.json")
+            spans = dict(recs[rid]["spans"])
+            jp = os.path.join(JDIR, f"{recs[rid]['doc']}.txt")
+            jt = re.sub(r"[ \t]+", " ", open(jp).read()) if os.path.exists(jp) else ""
+            if vname == "realistic":
+                spans["J_OPEN"] = jt[:min(12000, max(3000, int(0.3 * len(jt))))] if jt else ""
+            else:
+                ch = chunks(jt) if jt else []
+                k = 0
+                for p in preds:                              # 2 most relevant passages per condition
+                    for c in (bm25_top(ch, f"{p} {reg[p]['meaning']}", k=2) if ch else []):
+                        if c not in spans.values():
+                            k += 1; spans[f"J{k}"] = c
+            if os.path.exists(path):
+                return rid, spans, json.load(open(path))
+            r = {p: {"roles": reg[p]["roles"], "types": reg[p]["types"], "meaning": reg[p]["meaning"]} for p in preds}
+            block = f"RECORD {rid}\n" + "\n".join(f"  [{k}] {v}" for k, v in spans.items() if v)
+            user = (f"CONDITIONS TO CHECK (registry irac_registry_v1; arguments after Case, IRAC):\n{json.dumps(r)}\n\n"
+                    f"{block[:30000]}\n\n" + P.PB_FORMAT.format())
+            res = {"facts": []}
+            for _ in range(3):
+                try:
+                    t = chat([{"role": "system", "content": TARGET_SYSTEM}, {"role": "user", "content": user}],
+                             model=model, max_tokens=6000, timeout=900)
+                    body = t[t.find("{"): t.rfind("}") + 1]
+                    res = json_repair.loads(body) if body else {"facts": []}
+                    if isinstance(res, dict):
+                        break
+                except Exception:
+                    pass
+            json.dump(res, open(path, "w"), indent=1)
+            return rid, spans, res
+        with ThreadPoolExecutor(WORKERS) as ex:
+            outs = list(ex.map(one, sorted(targets)))
+        have_val = {(f["rid"], f["pred"]): f["value"] for f in base}
+        added, conflicts, rej = [], 0, Counter()
+        for rid, spans, res in outs:
+            for f in (res or {}).get("facts", []) if isinstance(res, dict) else []:
+                p = P.pl_atom(f.get("predicate"))
+                if p not in reg or p not in targets[rid]: rej["not_a_target"] += 1; continue
+                if len(f.get("args", [])) != len(reg[p]["roles"]): rej["arity"] += 1; continue
+                if f.get("value") not in ("TRUE", "FALSE"): rej["value"] += 1; continue
+                if not P.quote_ok(spans, f.get("span_id"), f.get("quote")): rej["quote_not_verbatim"] += 1; continue
+                if f.get("span_id") == "CONCLUSION": rej["conclusion_as_premise"] += 1; continue
+                if (rid, p) in have_val and have_val[(rid, p)] != f["value"]:
+                    conflicts += 1; continue                     # keep the base fact; count the conflict
+                added.append(dict(rid=rid, pred=p, args=[P.pl_atom(a) for a in f["args"]], value=f["value"],
+                                  span=f["span_id"], quote=f["quote"], kind=f.get("kind"), targeted=True))
+        merged = base + added
+        def ev(fs, tag):
+            got, err = prolog_match(progs, fs, recs, out, tag)
+            return dict(facts=len(fs), matches=len(got), member_pair_recall=len(got & mem) / max(1, len(mem)),
+                        unexpected_matches=len(got - mem), precision_vs_members=len(got & mem) / max(1, len(got)),
+                        record_coverage=len({r for _, r in got}) / max(1, nrec))
+        results[vname] = dict(base=ev(base, f"T0_{vname}"), targeted_records=len(targets),
+                              targeted_members=sum(1 for rid in targets for pid, x in comp.items() if rid in x["members"]),
+                              facts_added=len(added), conflicts_with_base=conflicts, rejected=dict(rej),
+                              after_targeted_pass=ev(merged, f"T1_{vname}"))
+        json.dump(merged, open(os.path.join(out, f"facts_targeted_{vname}.json"), "w"), indent=1)
+    json.dump(dict(model=model, **results), open(os.path.join(out, "targeted_summary.json"), "w"), indent=1)
+    print(json.dumps(results, indent=1))
+
+
 if __name__ == "__main__":
     out, stage = sys.argv[1], sys.argv[2]
+    if stage == "targeted":
+        run_targeted(out, sys.argv[3]); sys.exit(0)
     if stage == "minimize":
         run_minimize(out)
     elif stage == "consensus":
