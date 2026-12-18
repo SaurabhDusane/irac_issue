@@ -46,7 +46,8 @@ def record_spans(rec):
 
 
 def record_block(rid, sp, max_chars=1800):
-    s = f"RECORD {rid}\n" + "\n".join(f"  [{k}] {v}" for k, v in sp.items())
+    s = (f"RECORD {rid}  (case / independent matter group: {rid.split('::')[0]})\n"
+         + "\n".join(f"  [{k}] {v}" for k, v in sp.items()))
     return s[:max_chars]
 
 
@@ -252,7 +253,9 @@ def main(argv):
         if os.path.exists(path):
             return json.load(open(path))
         recs = [rid for rid in R if R[rid]["community"] == c]
-        user = ("CLUSTER " + c + " (development partition). Frozen registry: none yet. No prior families.\n\n"
+        user = ("CLUSTER " + c + " (development partition). Frozen registry: none yet. No prior families.\n"
+                "Independent matter groups: one per case (the number before '::'); different cases are\n"
+                "independent matters unless the records themselves say they are related appeals.\n\n"
                 + "\n\n".join(record_block(rid, R[rid]["spans"]) for rid in recs) + "\n\n"
                 + P1_FORMAT.format(maxf=MAX_FAMILIES))
         res = ask_json(p1_sys, user)
@@ -275,15 +278,20 @@ def main(argv):
             families.append(f)
             p1_checks.append(dict(community=c, family=f["family_id"], members=len(mem), matter_groups=len(groups),
                                   quotes=len(ok), quotes_verified=f["quote_verified"], readiness=f.get("readiness")))
-    ready = [f for f in families if f["recurring"] and f.get("readiness") == "READY_FOR_BOOLEAN_LIFT"]
-    print(f"P1: {len(families)} families, {len(ready)} recurring & READY", flush=True)
+    # Gate: recurring (>= 2 independent matters), source quotes verified (>= 80%), and not flagged as
+    # needing a richer (non-Boolean) representation. NEEDS_SOURCE_REVIEW families proceed but keep that
+    # review status on every compiled rule.
+    ready = [f for f in families if f["recurring"] and f["quote_verified"] >= 0.8
+             and f.get("readiness") != "NEEDS_RICHER_REPRESENTATION" and len(f["member_record_ids"]) >= 2]
+    print(f"P1: {len(families)} families, {len(ready)} recurring with verified sources "
+          f"(readiness: {dict(Counter(f.get('readiness') for f in ready))})", flush=True)
 
     # ---------------- P2 (sequential per community so the registry grows and is reused)
     p2_sys = kit("Prompt_2_Lift_Boolean_IRAC_Patterns.txt")
     registry = {}                           # predicate -> dict(roles, meaning, kind, version)
     lock = threading.Lock()
     def run_p2(f):
-        pid = f"{f['community']}__{pl_atom(f['family_id'])}"
+        pid = f"p{f['community']}_{pl_atom(f['family_id'])}"
         path = os.path.join(out, f"p2_{pid}.json")
         if os.path.exists(path):
             return pid, json.load(open(path))
@@ -361,10 +369,12 @@ def main(argv):
             for p, _, _ in r:
                 comm_preds[P2[pid]["family"]["community"]].add(p)
     def run_pb(rid):
-        path = os.path.join(out, "facts", f"{pl_atom(rid)}.json")
+        preds = sorted(comm_preds[R[rid]["community"]])
+        import hashlib
+        key = hashlib.md5(json.dumps(preds).encode()).hexdigest()[:8]
+        path = os.path.join(out, "facts", f"{pl_atom(rid)}_{key}.json")
         if os.path.exists(path):
             return rid, json.load(open(path))
-        preds = sorted(comm_preds[R[rid]["community"]])
         if not preds:
             return rid, {"facts": []}
         reg = {p: {"roles": registry[p]["roles"], "types": registry[p]["types"], "meaning": registry[p]["meaning"]} for p in preds}
@@ -473,6 +483,7 @@ def main(argv):
     for pid in clauses:
         f = P2[pid]["family"]; mem = set(f["member_record_ids"]); got = matched.get(pid, set())
         fams.append(dict(pid=pid, community=f["community"], label=f.get("precise_label"), members=len(mem),
+                         readiness=f.get("readiness"),
                          matched=got, covered_members=len(got & mem), unexpected=len(got - mem), **cost[pid]))
     per_comm = []
     for c in comms:
