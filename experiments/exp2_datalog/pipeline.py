@@ -64,10 +64,27 @@ def kit(name):
 
 
 def ask_json(system, user, max_tokens=16000, tries=3):
+    """Strict JSON first; if the model emits slightly malformed JSON (e.g. an unescaped quote
+    inside a verbatim source quote), repair it with json_repair. Every quote is still verified
+    verbatim against the source afterwards, so a repair cannot introduce unchecked content."""
+    import json_repair
+    err = None
     for _ in range(tries):
         try:
-            return parse(chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
-                              max_tokens=max_tokens, timeout=900))
+            text = chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
+                        max_tokens=max_tokens, timeout=900)
+        except Exception as e:
+            err = e; continue
+        try:
+            return parse(text)
+        except Exception as e:
+            err = e
+        body = text[text.find("{"): text.rfind("}") + 1] if "{" in text else text
+        try:
+            out = json_repair.loads(body)
+            if isinstance(out, dict) and out:
+                out["_json_repaired"] = True
+                return out
         except Exception as e:
             err = e
     raise RuntimeError(f"LLM/JSON failure: {err!r}"[:300])
