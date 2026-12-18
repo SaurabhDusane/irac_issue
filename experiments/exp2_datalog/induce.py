@@ -104,9 +104,24 @@ def main(out, model):
         return t
     T = truth(views["REALISTIC"])
     rec_ids = list(recs)
+    # optional near-domain negatives (fit split, other communities): never members
+    SUF = os.environ.get("NEG_SUFFIX", "")
+    negp = os.path.join(out, "negatives", "negatives.json")
+    neg_ids = []
+    if SUF and os.path.exists(negp):
+        NG = json.load(open(negp))
+        for f in NG["facts"]:
+            p, args = f["pred"], f["args"]
+            if p in syn:
+                p, args = syn[p][0], [args[i] for i in syn[p][1]]
+            T[f["rid"]].add(lit_key(p, f["value"] == "FALSE"))
+        neg_ids = list(NG["records"])
+        neg_doc = {r: v["doc"] for r, v in NG["records"].items()}
+        print(f"induction negatives: {len(neg_ids)} records", flush=True)
 
     def induce(x, exclude_docs=frozenset()):
-        pool = [r for r in rec_ids if recs[r]["doc"] not in exclude_docs]
+        pool = [r for r in rec_ids if recs[r]["doc"] not in exclude_docs] + \
+               [r for r in neg_ids if neg_doc[r] not in exclude_docs]
         mem = set(x["members"])
         new = []
         for r in x["clauses"]:
@@ -196,16 +211,16 @@ def main(out, model):
                patterns=len(induced), induced_certified_prime_essential=certified,
                literals_before=sum(r["before_literals"] for r in report), literals_after=sum(r["after_literals"] for r in report),
                leave_one_case_out=loco,
-               SYNONYMS_ONLY={v: view(comp, fs, f"syn_{v}") for v, fs in views.items()},
-               INDUCED={v: view(induced, fs, f"ind_{v}") for v, fs in views.items()}, per_pattern=report)
-    json.dump(induced, open(os.path.join(out, "compiled_induced.json"), "w"), indent=1)
+               SYNONYMS_ONLY={v: view(comp, fs, f"syn_{v}{SUF}") for v, fs in views.items()},
+               INDUCED={v: view(induced, fs, f"ind_{v}{SUF}") for v, fs in views.items()}, per_pattern=report)
+    json.dump(induced, open(os.path.join(out, f"compiled_induced{SUF}.json"), "w"), indent=1)
     for v, fs in views.items():
-        json.dump(fs, open(os.path.join(out, f"facts_induced_{v.lower()}.json"), "w"), indent=1)
-    open(os.path.join(out, "rules_induced.pl"), "w").write(
+        json.dump(fs, open(os.path.join(out, f"facts_induced_{v.lower()}{SUF}.json"), "w"), indent=1)
+    open(os.path.join(out, f"rules_induced{SUF}.pl"), "w").write(
         "\n".join(l for pid, x in induced.items() for l in
                   [f"% {pid}  unstated (not required): {', '.join(x['unstated_conditions']) or '-'}"]
                   + A.flat_program(pid, x["clauses"])) + "\n")
-    json.dump(res, open(os.path.join(out, "induce_summary.json"), "w"), indent=1)
+    json.dump(res, open(os.path.join(out, f"induce_summary{SUF}.json"), "w"), indent=1)
     for k in ("synonyms_merged", "synonym_value_conflicts", "patterns", "induced_certified_prime_essential",
               "literals_before", "literals_after", "leave_one_case_out"):
         print(k, res[k])

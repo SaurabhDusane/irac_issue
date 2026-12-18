@@ -134,3 +134,40 @@ matches_irac(Case, IRAC, p31_exception4_sudden_fight_applied) :-
 ```
 Community 31 remains the weakest because many of its 36 records argue *against* Exception 4 or turn on
 clause-3 intention. Next steps: a third residual round for 31 and a held-out validation on train_val records.
+
+## Held-out validation on train_val (`heldout.py`, `negatives.py`)
+
+**Setup.** train_val (Edward's split: 1,333 cases) was never used for the graph, families, facts or rules.
+- **Routing:** a val issue joins a pilot community if its highest gemini-001 cosine similarity to that
+  community's fit issues is ≥ 0.90 (the graph's edge threshold). That gives 32 issues from 27 cases.
+  A looser 0.85 sensitivity run gives 509 issues from 373 cases. No val case overlaps a pilot case (asserted).
+- **Facts:** realistic Pass B (IRAC + judgment opening, conclusion excluded). The extractor sees predicate
+  definitions only, never rules or pattern labels.
+- **Labels:** a blind judge from another model family (Gemini 3.1 Pro) reads each full record and the community's
+  pattern cards, and lists the patterns the record actually follows.
+  **Judge check on the 113 pilot records:** 95.2% pair agreement with Prompt 1 membership
+  (judge recall of members 93.3%, precision 84.8%).
+
+**Induction negatives.** The first held-out run showed induced rules over-generalising: in community 44, a rule
+dropped its scope conditions ("second appeal", "rent eviction proceeding"). Inside the pilot those never separated
+anything. So induction now also forbids new matches on **400 near-domain fit negatives**
+(issues from other communities with similarity ≥ 0.85 to a pilot community, 647 facts). Val stays untouched.
+
+| library | train vs judge P / R | **val @0.90** P / R / F1 (32 issues) | val @0.85 P / R / F1 (509 issues) | literals |
+|---|---|---|---|---|
+| certified | 79.2 / 38.4 | 83.3 / 22.7 / 0.36 | 54.5 / 16.7 / 0.26 | 243 |
+| induced | 79.7 / 59.6 | 75.0 / **40.9** / **0.53** | 36.1 / 36.1 / 0.36 | 67 |
+| induced + negatives | 79.2 / 57.6 | **80.0** / 36.4 / 0.50 | **56.2** / 25.0 / 0.35 | 74 |
+
+**Reading.**
+- On truly held-out issues routed the way the graph routes, the rules keep their precision
+  (80% for induced + negatives vs 79% in-sample). Recall drops from about 58% to about 36%.
+- The recall gap is mostly missing facts. Val facts come only from the IRAC record + judgment opening; train
+  records also had the targeted and judgment passes.
+- At looser routing (0.85), only 30 of 509 val issues follow any pilot pattern (judge). Plain induction then
+  loses precision (36%), mostly from community 44's broad rule. Negatives restore it to 56%, matching the certified library.
+- **Recommended library: induced + negatives.** It has about 1/3 the literals of the certified library, 1.6× its val
+  recall at 0.90, and the same precision.
+- **Caveats:** the val set at 0.90 is small (22 judged pattern-pairs), so the intervals are wide. Labels come from an LLM
+  judge, not experts. Communities 43 and 44 get no val matches at 0.85: their val neighbours use different
+  predicates (no shared facts), which points to the next step, running the targeted fact pass on val near-misses.
