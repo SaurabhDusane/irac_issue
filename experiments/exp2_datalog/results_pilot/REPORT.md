@@ -39,3 +39,16 @@ noise: rules need 3–6 conditions while the IRAC summaries state ~2 per record 
 As in Exp 3, the lever is grounding Pass B facts on the judgment text, not looser rules.
 "Precision vs members" counts matches outside Prompt-1 membership as unexpected; several are genuine
 (e.g. other mortgage-lease records) and need review rather than rejection.
+
+## Add-on 3: Pass B facts grounded on the judgment text (`addons.py judgment`)
+Judgments fetched from the public Drive folder (96 cases, 0 failures). Same pinned registry, same
+certified rules; only the evidence for Pass B changes. Facts still need verbatim quotes (2 rejected).
+
+| evidence | facts (citing judgment) | member-pair recall | precision vs members | record coverage | exact selection |
+|---|---|---|---|---|---|
+| IRAC summary only | 199 (0) | 14.6% | 54% | 11.5% | 13 records, 3 clauses / 9 literals |
+| + judgment opening (realistic) | 268 (84) | **31.3%** | **62.5%** | **21.2%** | 24 records, 18 / 83 |
+| + opening + 6 relevant passages (upper bound) | 294 (188) | 37.5% | 69% | 23.0% | 26 records, 17 / 77 |
+
+Diagnosis: ignoring role bindings gives the same recall (31.2%), so the remaining gap is missing
+facts, not binding mismatches; most unmatched member pairs miss only 1–2 conditions.

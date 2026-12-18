@@ -19,6 +19,7 @@
 
 usage: python addons.py <out_dir> minimize
        python addons.py <out_dir> consensus <model_B>
+       python addons.py <out_dir> judgment <model>      # Pass B facts grounded on judgment text
 """
 import hashlib, itertools, json, os, re, subprocess, sys
 from collections import Counter, defaultdict
@@ -253,6 +254,119 @@ def run_consensus(out, model_b):
     print(json.dumps(res, indent=1))
 
 
+# --------------------------------------------------------------------------- judgment grounding
+JDIR = os.path.join(HERE, "..", "exp3_contrast", "out", "judgments")
+
+
+def judgment_spans(doc, reg_text, passages):
+    """Extra quotable source spans from the judgment: J_OPEN = opening (first 30%, <= 12k chars:
+    header, history, facts, arguments); with passages=True also J1..J6 = the BM25 passages of the
+    whole judgment most relevant to the registry predicates (may include the court's findings)."""
+    p = os.path.join(JDIR, f"{doc}.txt")
+    if not os.path.exists(p):
+        return {}
+    t = re.sub(r"[ \t]+", " ", open(p).read())
+    sp = {"J_OPEN": t[:min(12000, max(3000, int(0.3 * len(t))))]}
+    if passages:
+        sys.path.insert(0, os.path.join(HERE, "..", "exp3_contrast"))
+        from reground import bm25_top, chunks
+        for k, c in enumerate(bm25_top(chunks(t), reg_text, k=6), 1):
+            sp[f"J{k}"] = c
+    return sp
+
+
+def run_judgment(out, model):
+    import json_repair
+    comp, recs, facts_irac, reg = load(out)
+    comm_preds = defaultdict(set)
+    for x in comp.values():
+        for r in x["clauses"]:
+            for p, _, _ in r:
+                comm_preds[x["community"]].add(p)
+    todo = [rid for rid in recs if comm_preds.get(recs[rid]["community"])]
+    os.makedirs(os.path.join(out, "facts_J"), exist_ok=True)
+
+    def one(args):
+        rid, passages = args
+        preds = sorted(comm_preds[recs[rid]["community"]])
+        tag = "jp" if passages else "jo"
+        key = hashlib.md5(json.dumps(preds).encode()).hexdigest()[:8]
+        path = os.path.join(out, "facts_J", f"{P.pl_atom(rid)}_{tag}_{key}.json")
+        r = {p: {"roles": reg[p]["roles"], "types": reg[p]["types"], "meaning": reg[p]["meaning"]} for p in preds}
+        spans = dict(recs[rid]["spans"])
+        spans.update(judgment_spans(recs[rid]["doc"], " ".join(f"{p} {v['meaning']}" for p, v in r.items()), passages))
+        if os.path.exists(path):
+            return rid, tag, spans, json.load(open(path))
+        block = f"RECORD {rid}\n" + "\n".join(f"  [{k}] {v}" for k, v in spans.items())
+        user = (f"PINNED REGISTRY irac_registry_v1 (arguments after Case, IRAC):\n{json.dumps(r)}\n\n"
+                f"{block[:30000]}\n\nThe [J_*] spans are text of this record's judgment; facts may cite them.\n\n"
+                + P.PB_FORMAT.format())
+        res = {"facts": []}
+        for _ in range(3):
+            try:
+                t = chat([{"role": "system", "content": P.PB_SYSTEM}, {"role": "user", "content": user}],
+                         model=model, max_tokens=8000, timeout=900)
+                body = t[t.find("{"): t.rfind("}") + 1]
+                res = json_repair.loads(body) if body else {"facts": []}
+                if isinstance(res, dict):
+                    break
+            except Exception:
+                pass
+        json.dump(res, open(path, "w"), indent=1)
+        return rid, tag, spans, res
+    jobs = [(rid, pas) for rid in todo for pas in (False, True)]
+    with ThreadPoolExecutor(WORKERS) as ex:
+        outs = list(ex.map(one, jobs))
+    variants, rej = {"opening": [], "opening_passages": []}, Counter()
+    for rid, tag, spans, res in outs:
+        name = "opening" if tag == "jo" else "opening_passages"
+        for f in (res or {}).get("facts", []) if isinstance(res, dict) else []:
+            p = P.pl_atom(f.get("predicate"))
+            if p not in reg: rej["unknown_predicate"] += 1; continue
+            if len(f.get("args", [])) != len(reg[p]["roles"]): rej["arity"] += 1; continue
+            if f.get("value") not in ("TRUE", "FALSE"): rej["value"] += 1; continue
+            if not P.quote_ok(spans, f.get("span_id"), f.get("quote")): rej["quote_not_verbatim"] += 1; continue
+            if f.get("span_id") == "CONCLUSION": rej["conclusion_as_premise"] += 1; continue
+            variants[name].append(dict(rid=rid, pred=p, args=[P.pl_atom(a) for a in f["args"]], value=f["value"],
+                                       span=f["span_id"], quote=f["quote"], kind=f.get("kind")))
+    progs = {pid: flat_program(pid, x["clauses"]) for pid, x in comp.items()}
+    mem = {(pid, r) for pid, x in comp.items() for r in x["members"]}
+    def evaluate(fs, tag):
+        got, err = prolog_match(progs, fs, recs, out, tag)
+        fams = []
+        for pid, x in comp.items():
+            m = {r for p_, r in got if p_ == pid}
+            fams.append(dict(pid=pid, community=x["community"], matched=m, clauses=len(x["clauses"]),
+                             literals=sum(map(len, x["clauses"]))))
+        sel_cov, sel_cost = 0, [0, 0]
+        for c in sorted({x["community"] for x in comp.values()}):
+            fs_c = [f for f in fams if f["community"] == c]
+            chosen, _ = P.select_min(fs_c, None)
+            ch = [f for f in fs_c if f["pid"] in chosen]
+            sel_cov += len(set().union(*[f["matched"] for f in ch])) if ch else 0
+            sel_cost[0] += sum(f["clauses"] for f in ch); sel_cost[1] += sum(f["literals"] for f in ch)
+        j_span = sum(1 for f in fs if f["span"].startswith("J"))
+        return dict(facts=len(fs), facts_citing_judgment=j_span, matches=len(got),
+                    member_pair_recall=len(got & mem) / max(1, len(mem)), unexpected_matches=len(got - mem),
+                    precision_vs_members=len(got & mem) / max(1, len(got)),
+                    record_coverage=len({r for _, r in got}) / max(1, len(todo)),
+                    minimal_selection=dict(records_covered=sel_cov, clauses=sel_cost[0], literals=sel_cost[1]),
+                    prolog_errors=None if not err or "Singleton" in err else err)
+    res = dict(model=model, records=len(todo), rejected=dict(rej),
+               irac_only=evaluate(facts_irac, "irac"),
+               irac_plus_judgment_opening=evaluate(variants["opening"], "jo"),
+               irac_plus_opening_and_passages=evaluate(variants["opening_passages"], "jp"))
+    for k, v in variants.items():
+        json.dump(v, open(os.path.join(out, f"facts_judgment_{k}.json"), "w"), indent=1)
+    json.dump(res, open(os.path.join(out, "judgment_summary.json"), "w"), indent=1)
+    print(json.dumps(res, indent=1))
+
+
 if __name__ == "__main__":
     out, stage = sys.argv[1], sys.argv[2]
-    run_minimize(out) if stage == "minimize" else run_consensus(out, sys.argv[3])
+    if stage == "minimize":
+        run_minimize(out)
+    elif stage == "consensus":
+        run_consensus(out, sys.argv[3])
+    else:
+        run_judgment(out, sys.argv[3])
