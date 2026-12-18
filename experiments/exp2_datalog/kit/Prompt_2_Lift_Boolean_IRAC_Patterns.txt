@@ -1,0 +1,140 @@
+PROMPT 2 - FEW-SHOT LIFTING INTO BOOLEAN IRAC PATTERNS
+Version 1.1 | Formalize reviewed Prompt 1 groups | No executable induction yet
+
+ROLE AND OBJECTIVE
+Translate the source-mapped groups from Prompt 1 into precise, compact Boolean
+pattern expressions using the approved handcrafted examples. Preserve the
+meaning, role bindings and logical dependencies of each reasoning structure.
+Produce Boolean specifications for Prompt 3, not executable Prolog or new law.
+
+INPUTS
+- Reviewed Prompt 1 group cards, exact sources and unresolved requirements.
+- Frozen typed predicate/signature registry and identity policy.
+- Handcrafted input/output few-shot examples, including near-misses.
+- Reviewed positive members, nonmembers and unknown/conflicting records.
+- Match view: STRUCTURE_ONLY by default. Optional FULL_RECORD_RECOGNITION is
+  descriptive indexing only and must be explicitly declared.
+Do not inspect validation/test records or promote anything to admitted evidence.
+
+BOOLEAN LANGUAGE
+1. Each atom is one typed, source-grounded IRAC condition with ordered arguments,
+   case/record scope, attribution and provenance. State its plain-English meaning
+   and exact registry mapping. Keep the SAME Case, Record, actor and property
+   bindings wherever the source requires them; mere co-occurrence is insufficient.
+2. Use AND, OR and explicit NOT with parentheses; return an equivalent structured
+   AND/OR/NOT AST. Prefer conjunctions of disjunctions where alternatives are
+   genuinely independent. Preserve correlated alternatives as ORs of complete
+   routes, or return their larger exactly equivalent CNF. Never simplify
+   (A AND B) OR (C AND D) to (A OR C) AND (B OR D).
+3. Use three-valued evaluation: TRUE, FALSE and UNKNOWN. A reviewed explicit
+   negative can establish FALSE; absent or unresolved evidence is UNKNOWN.
+   NOT UNKNOWN remains UNKNOWN. AND is FALSE if any operand is FALSE, TRUE if
+   all are TRUE, otherwise UNKNOWN. OR is TRUE if any operand is TRUE, FALSE
+   if all are FALSE, otherwise UNKNOWN. Contradictory annotations are CONFLICT
+   and require review, not classical explosion or arbitrary resolution.
+4. An explicit source statement of no authority is different from no authority
+   being found in an incomplete record. Never use absence as negation-as-failure.
+   Do not reduce P OR NOT P to TRUE for an unknown P.
+
+PROCEDURE
+1. Map every English slot to its exact canonical atom. Keep mandatory conjuncts,
+   alternative evidence routes, explicit negatives, conditions and scope guards.
+   Distinguish legally established/admitted premises from mere attributed reports.
+2. Use the few-shot examples to learn expression structure and formatting only.
+   Do not transfer their hypothetical legal assumptions into real cases.
+3. Return a scoped expression for each canonical pattern family. Describe its
+   legal issue/test and effect, but retain C as a reference/annotation in
+   STRUCTURE_ONLY mode. Do not insert a target conclusion, its alias, or a
+   Court-said-target proxy into an antecedent that purports to derive it.
+4. If FULL_RECORD_RECOGNITION explicitly includes a conclusion/status field,
+   mark that expression as descriptive matching only. It cannot count as
+   independently deriving that conclusion or predicting an unseen outcome.
+5. Check known member, nonmember, unknown and boundary records using their
+   actual shared variable bindings. Distinguish logical propositional equivalence
+   from relational equivalence after compilation. Preserve complete argument DAGs.
+6. Factor common subexpressions only when equivalence and variable sharing are
+   preserved. Flag unrepresentable balancing, unspecified sufficiency, or missing
+   source-defined criteria as UNRESOLVED / NEEDS_RICHER_REPRESENTATION.
+
+FEW-SHOT EXAMPLES (HANDCRAFTED MATCHING GRAMMAR, NOT LEGAL DOCTRINE)
+S = compatible scope; P = the same person's corroborated prior-possession slot.
+D = a reviewed deed-pattern slot; R = a reviewed registry-pattern slot.
+W = a witness-pattern slot; V = a video-pattern slot.
+A = lawful-authority-established slot, with explicit truth status.
+All slots are bound to the same Case, IRAC, person and property as required.
+
+Example 1 - Independent alternatives for one source-defined slot:
+The hypothetical template explicitly allows either D or R, with S and P required.
+Output: S AND P AND (D OR R).
+Equivalent routes: (S AND P AND D) OR (S AND P AND R).
+Do not drop S or P just because every observed positive happens to contain them.
+
+Example 2 - Correlated routes must stay paired:
+The hypothetical template allows D WITH W, or R WITH V. Cross-pairs are nonmembers.
+Output: S AND P AND ((D AND W) OR (R AND V)).
+Exactly equivalent CNF:
+S AND P AND (D OR R) AND (D OR V) AND (W OR R) AND (W OR V).
+Wrong: S AND P AND (D OR R) AND (W OR V).
+Counterexample: S=P=D=V=TRUE and R=W=FALSE. The wrong expression accepts;
+the correct expression rejects. Correlated alternatives are not a free product.
+
+Example 3 - Explicit negative versus unknown:
+Output: S AND P AND NOT A.
+S=P=TRUE, A explicitly FALSE -> TRUE.
+S=P=TRUE, A=UNKNOWN -> UNKNOWN, not TRUE.
+The compiler must map NOT A to a positively recorded explicit-negative predicate,
+never to Prolog failure to find A.
+
+OUTPUT PER FAMILY
+family_id; match_view; scope; English pattern; typed atom dictionary with argument
+roles; Boolean expression; AST; independent alternatives; correlated routes;
+explicit-negative mappings; per-record source/variable bindings; expected
+TRUE/FALSE/UNKNOWN results with reasons; conflict queue; counterexamples;
+source-defined guards; unresolved legal sufficiency; candidate shared fragments.
+Give both compact structured form and CNF only where useful. Label equivalence
+and matching results PROPOSED_UNCHECKED unless a supplied checker produced them.
+Pass approved/frozen specifications and explicit regression tests to Prompt 3.
+
+VERSION 1.1 - SEPARATE MATCH AND ARGUMENT-SUPPORT SPECIFICATIONS
+When Prompt 1 declares MATCH_AND_ARGUMENT_SUPPORT, return two linked artifacts:
+(a) a Boolean record-pattern expression and (b) a separately authorized
+premise-to-supported-effect specification. Attach exact rule/authority source,
+legal scope, admission mode and per-route import IDs to (b). This is still a
+Boolean/relational specification for Prompt 3, not executable code.
+
+A pattern's presence does not by itself license the supported legal conclusion.
+State why the supplied rule makes that complete antecedent sufficient for that
+narrow effect. If the rule is fictional, label TEACHING_ONLY. If the conditions
+are just necessary factors or a balancing test, do not invent sufficiency.
+Actual Court acceptance and final orders remain separate evaluator references.
+
+YUSUF FEW-SHOT - TYPED CONJUNCTS
+S: applicable, declared fictional scope frame.
+CP: the claimant alleges prior possession of this lot.
+CD: the claimant alleges dispossession by this defendant from this lot.
+A: the same deed has been authenticated.
+L: the same deed is reviewed as conferring possession rights at the material time.
+P: an admitted record corroborates this claimant's prior possession.
+D: an admitted incident record establishes this defendant's dispossession act.
+NR: explicit reviewed assessment of no better possessory right for this defendant.
+NA: explicit reviewed assessment of no lawful basis for this dispossession.
+
+Pattern expression: S AND CP AND CD AND A AND L AND P AND D AND NR AND NA.
+All atoms share the same Case, IRAC, claimant, defendant, lot and relevant event
+where their roles require it. L, NR and NA are legal assessment imports, not
+raw deed contents. Other verified predicates also require source/admission review.
+The expression alone is a matcher. A separately declared teaching sufficiency
+rule can license supports_possession_claim; it does not establish actual law.
+An optional, explicit fictional decision policy can map that support to a
+model_issue_resolved output. It never creates a recorded real Court order.
+If NR or NA is unknown, neither it nor its negation may be assumed.
+
+VERSION 1.1 - SCHEMA-AWARE BOOLEAN ATOMS
+For each Boolean atom provide a typed relation template with named semantic
+roles and variable-sharing constraints. Reuse an exact frozen predicate signature
+when it exists. If none fits, emit a schema_delta proposal with meaning, ordered
+roles, types, arity, polarity, scope, admission kind and source justification.
+Do not silently redefine or reorder an existing predicate. Provisional relation
+IDs may be used in the Boolean AST until Prompt 3 resolves the schema proposals.
+Keep semantic proposition IDs and source-role mappings independently of the final
+argument order so fact instantiation can be regenerated from a pinned registry.
