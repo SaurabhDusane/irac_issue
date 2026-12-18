@@ -230,7 +230,10 @@ def main(argv):
     asg = asg[(asg.split == "fit") & (asg.community != "-1")]
     sizes = asg.groupby("community").size()
     pool = sorted(sizes[(sizes >= 15) & (sizes <= 40)].index, key=int)
-    comms = sorted(random.Random(seed).sample(pool, min(n_comm, len(pool))), key=int)
+    if "--comms" in argv:
+        comms = sorted(argv[argv.index("--comms") + 1].split(","), key=int)
+    else:
+        comms = sorted(random.Random(seed).sample(pool, min(n_comm, len(pool))), key=int)
     raw = {}
     def rec(doc, k):
         if doc not in raw:
@@ -258,7 +261,11 @@ def main(argv):
                 "independent matters unless the records themselves say they are related appeals.\n\n"
                 + "\n\n".join(record_block(rid, R[rid]["spans"]) for rid in recs) + "\n\n"
                 + P1_FORMAT.format(maxf=MAX_FAMILIES))
-        res = ask_json(p1_sys, user)
+        try:
+            res = ask_json(p1_sys, user)
+        except Exception as e:                     # fail soft; not cached, so a rerun retries it
+            print(f"P1 failed for community {c}: {e!r}"[:200], flush=True)
+            return {"families": [], "error": repr(e)[:200]}
         json.dump(res, open(path, "w"), indent=1)
         return res
     with ThreadPoolExecutor(min(WORKERS, len(comms))) as ex:
@@ -301,7 +308,11 @@ def main(argv):
         user = ("APPROVED PROMPT 1 GROUP CARD:\n" + json.dumps({k: v for k, v in f.items() if k not in ("per_member_slot_bindings",)})[:9000]
                 + "\n\nMEMBER RECORDS:\n" + "\n\n".join(record_block(m, R[m]["spans"], 1200) for m in mem)
                 + "\n\nREGISTRY (frozen so far):\n" + reg_txt + "\n\n" + P2_FORMAT)
-        res = ask_json(p2_sys, user, max_tokens=8000)
+        try:
+            res = ask_json(p2_sys, user, max_tokens=12000)
+        except Exception as e:                     # fail soft; fix_failures.py re-asks specs without an AST
+            print(f"P2 failed for {pid}: {e!r}"[:200], flush=True)
+            res = {"error": repr(e)[:200]}
         json.dump(res, open(path, "w"), indent=1)
         return pid, res
     P2 = {}

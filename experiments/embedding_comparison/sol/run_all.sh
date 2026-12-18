@@ -4,7 +4,8 @@
 #     bash experiments/embedding_comparison/sol/run_all.sh
 # Resumable: if the job dies, resubmit and every stage continues from its cached output.
 #
-# Optional env: MODE=exp2_prolog (only: Exp 2 rules as Prolog on all validation issues, reusing built rules),
+# Optional env: MODE=exp2_datalog (Boolean-pattern Datalog pipeline, exp2_datalog/run_scale.sh, on COMMS),
+#               MODE=exp2_prolog (only: Exp 2 rules as Prolog on all validation issues, reusing built rules),
 #               RUN_EXP3=1 (also run Experiment 3 LLM steps on the same server),
 #               MODEL (default openai/gpt-oss-120b), PORT (8000), WORKERS (32),
 #               ENV_NAME (irac), HF_HOME (/scratch/$USER/hf_cache), SKIP_ENV=1 if you activate the env yourself
@@ -25,7 +26,8 @@ done
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || { echo "no GPU visible"; exit 1; }
 
 echo "== starting vLLM ($MODEL) on port $PORT"
-vllm serve "$MODEL" --port "$PORT" --max-model-len 32768 --gpu-memory-utilization 0.92 > "logs/vllm_$TAG.log" 2>&1 &
+[ "${MODE:-all}" = "exp2_datalog" ] && MAXLEN=${MAXLEN:-65536}
+vllm serve "$MODEL" --port "$PORT" --max-model-len ${MAXLEN:-32768} --gpu-memory-utilization 0.92 > "logs/vllm_$TAG.log" 2>&1 &
 VLLM=$!
 trap 'kill $VLLM 2>/dev/null || true' EXIT
 for i in $(seq 1 120); do                                 # up to 20 min for weights to load
@@ -38,6 +40,20 @@ curl -s --noproxy '*' "http://localhost:$PORT/v1/models" >/dev/null || { echo "v
 export LLM_API_BASE="http://localhost:$PORT/v1" GEN_MODEL="$MODEL" JUDGE_MODEL="$MODEL"
 export WORKERS=${WORKERS:-32} NO_PROXY="localhost,127.0.0.1,${NO_PROXY:-}" no_proxy="localhost,127.0.0.1,${no_proxy:-}"
 echo "== LLM check"; python llm.py
+
+if [ "${MODE:-all}" = "exp2_datalog" ]; then
+  command -v swipl >/dev/null || { echo "swipl missing: mamba install -y -n <env> -c conda-forge swi-prolog"; exit 1; }
+  python -c "import json_repair, scipy" || { echo "pip install json_repair scipy"; exit 1; }
+  COMMS=${COMMS:-31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47}
+  OUTD=${OUTD:-out_scale_oss}
+  echo "== Boolean-pattern Datalog pipeline on communities $COMMS -> exp2_datalog/$OUTD"
+  PY=python JUDGE="$MODEL" bash ../exp2_datalog/run_scale.sh "$OUTD" "$COMMS" "$MODEL" 2>&1 | tee "logs/exp2_datalog_$TAG.log"
+  python ../exp2_datalog/scale_report.py ../exp2_datalog/$OUTD | tee "logs/exp2_datalog_report_$TAG.txt" || true
+  ( cd ../exp2_datalog && tar -czf "../embedding_comparison/sol_results_datalog_$TAG.tar.gz" \
+      --exclude="$OUTD/_run_*.pl" --exclude="$OUTD/*/_run_*.pl" "$OUTD" )
+  echo "DONE -> experiments/embedding_comparison/sol_results_datalog_$TAG.tar.gz (logs in logs/exp2_datalog_$TAG.log)"
+  exit 0
+fi
 
 if [ "${MODE:-all}" = "exp2_prolog" ]; then
   echo "== Exp 2 rules as Prolog on all validation issues (MODE=exp2_prolog: pipeline and Exp 3 skipped)"
