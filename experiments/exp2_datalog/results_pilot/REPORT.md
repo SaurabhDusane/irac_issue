@@ -171,3 +171,34 @@ anything. So induction now also forbids new matches on **400 near-domain fit neg
 - **Caveats:** the val set at 0.90 is small (22 judged pattern-pairs), so the intervals are wide. Labels come from an LLM
   judge, not experts. Communities 43 and 44 get no val matches at 0.85: their val neighbours use different
   predicates (no shared facts), which points to the next step, running the targeted fact pass on val near-misses.
+
+## Targeted fact pass on held-out val (`val_targeted.py`)
+
+**What it does.** For every routed val issue, label-blind: each clause of the three libraries that the issue misses
+by 1–2 conditions triggers a lookup of those conditions in the issue's **whole judgment** (BM25 passages per
+predicate, verbatim quotes, existing values never overwritten). This is the FULL_RECORD view.
+
+**First run: problem found.** The new false positives (mostly community 39) came from passages about **cited
+precedents and general statements of law**. A judgment that quotes another case's facts looked like evidence for
+this case. **Fix: a case-specific guard** in the targeted prompt. A fact must concern this record's own parties,
+proceedings and issue. Cited cases, counsel's arguments, hypotheticals and general propositions are excluded.
+
+Val @0.90 routing (32 issues, 22 judged pattern-pairs), P / R / F1:
+
+| library | realistic | targeted (unguarded) | **targeted + guard** |
+|---|---|---|---|
+| certified | 83.3 / 22.7 / 0.36 | 66.7 / 27.3 / 0.39 | 63.6 / 31.8 / 0.42 |
+| induced | 75.0 / 40.9 / 0.53 | 62.5 / 68.2 / 0.65 | 65.0 / 59.1 / 0.62 |
+| **induced + negatives** | 80.0 / 36.4 / 0.50 | 56.0 / 63.6 / 0.60 | **63.6 / 63.6 / 0.64** |
+
+Val @0.85 routing (509 issues, only 36 judged pairs): the targeted pass **hurts**. Induced + negatives goes from
+56.2/25.0 realistic to 23.4/50.0 even with the guard, and certified falls to 17.9/19.4. Most of these issues follow
+no pilot pattern. When conditions are searched for across a whole judgment, some get found, and the rule fires.
+
+**Operating points (induced + negatives):**
+- *High precision:* route at ≥ 0.90, realistic facts → **80% precision, 36% recall**.
+- *Balanced:* route at ≥ 0.90, plus the guarded targeted pass → **64% / 64% (F1 0.64)**. On train the same library
+  reaches 79/58 vs the judge, so the val gap is now mainly in precision, not recall.
+- *Do not* run the targeted pass on loosely routed issues: rule-aware fact search needs confident routing first.
+
+Caveat as before: the 0.90 val set is small (22 pairs), and labels come from an LLM judge.
