@@ -1,0 +1,6523 @@
+{
+ "p31_f_single_blow_intent": {
+  "community": "31",
+  "label": "Single fatal blow does not alone determine murder; intention inferred from weapon, force, target and absence of sudden\u2011fight exception",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1173740::issue_3",
+   "1221178::issue_1",
+   "160034538::issue_0",
+   "1660548::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "weapon_type",
+     [
+      "Weapon"
+     ],
+     false
+    ],
+    [
+     "sudden_fight_exception",
+     [
+      "CaseContext"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Weapon"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Injury"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Accused",
+      "Victim"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "CaseContext"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "weapon_type",
+   "a2": "force_target",
+   "a3": "sudden_fight_exception",
+   "a4": "inferred_intent_knowledge"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "force_target",
+   "inferred_intent_knowledge"
+  ]
+ },
+ "p31_f_sudden_fight_exception": {
+  "community": "31",
+  "label": "Application of Section\u202f300\u202fException\u202f4 (sudden fight) leading to culpable homicide not murder (Part\u202fI or Part\u202fII depending on intention/knowledge)",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "138302173::issue_0",
+   "149668700::issue_1",
+   "1702754::issue_0",
+   "1737363::issue_0",
+   "274114::issue_0",
+   "52012574::issue_0",
+   "831184::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "sudden_fight_without_premeditation",
+     [
+      "Accused",
+      "Victim"
+     ],
+     false
+    ],
+    [
+     "court_finding_knowledge_of_fatal_risk",
+     [
+      "Accused",
+      "Victim"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "sudden_fight_without_premeditation",
+     [
+      "Accused",
+      "Victim"
+     ],
+     false
+    ],
+    [
+     "court_finding_intention_to_cause_death",
+     [
+      "Accused",
+      "Victim"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "Accused",
+        "Victim"
+       ]
+      }
+     ]
+    },
+    {
+     "atom": "a1",
+     "vars": [
+      "Accused",
+      "Victim"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Accused",
+      "Victim"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a3_intent",
+       "vars": [
+        "Accused",
+        "Victim"
+       ]
+      },
+      {
+       "atom": "a3_knowledge",
+       "vars": [
+        "Accused",
+        "Victim"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "sudden_fight_without_premeditation",
+   "a2": "no_undue_advantage_or_cruelty",
+   "a3_intent": "court_finding_intention_to_cause_death",
+   "a3_knowledge": "court_finding_knowledge_of_fatal_risk",
+   "a4": "premeditation_proven"
+  },
+  "induced_from": 8,
+  "unstated_conditions": [
+   "neg_premeditation_proven",
+   "no_undue_advantage_or_cruelty"
+  ]
+ },
+ "p31_f_intent_injury_sufficient_murder": {
+  "community": "31",
+  "label": "Intentional infliction of an injury sufficient in the ordinary course of nature to cause death constitutes murder even without intent to kill (IPC\u202f300\u202fclause\u202fIII)",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "14816::issue_1",
+   "728049::issue_1",
+   "598946::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "injury_sufficient_to_cause_death",
+     [
+      "Injury"
+     ],
+     false
+    ],
+    [
+     "applies_clause_iii_section_300",
+     [
+      "Accused"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Accused"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Injury"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Accused"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "intentional_injury",
+   "a2": "injury_sufficient_to_cause_death",
+   "a3": "applies_clause_iii_section_300"
+  },
+  "induced_from": 3,
+  "unstated_conditions": [
+   "intentional_injury"
+  ]
+ },
+ "p31_f_insufficient_causal_link_grievous_hurt": {
+  "community": "31",
+  "label": "Lack of reliable causal link to fatal injury leads to conviction for grievous hurt (IPC\u202f325) rather than culpable homicide",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1603327::issue_0",
+   "1944328::issue_4"
+  ],
+  "clauses": [
+   [
+    [
+     "no_causal_link",
+     [
+      "Accused",
+      "Evidence"
+     ],
+     false
+    ],
+    [
+     "apply_section_325_or_324_34",
+     [
+      "Accused",
+      "Court"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Accused",
+      "Evidence"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Victim",
+      "Evidence"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Accused",
+      "Court"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "no_causal_link",
+   "a2": "grievous_hurt_evidence",
+   "a3": "apply_section_325_or_324_34"
+  },
+  "induced_from": 3,
+  "unstated_conditions": [
+   "grievous_hurt_evidence"
+  ]
+ },
+ "p32_tax_land_value": {
+  "community": "32",
+  "label": "State competence to levy a direct tax on land or buildings measured by a valuation (capital, market or annual) without it being a tax on total assets",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1018531::issue_1",
+   "1180216::issue_0",
+   "1706637::issue_0",
+   "258508::issue_0",
+   "1945589::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "direct_tax_on_property",
+     [
+      "State",
+      "Tax",
+      "LandOrBuilding"
+     ],
+     false
+    ],
+    [
+     "valuation_basis_type",
+     [
+      "Tax",
+      "ValuationType"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "State",
+      "Tax",
+      "LandOrBuilding"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "Tax",
+        "ValuationType"
+       ]
+      },
+      {
+       "atom": "a6",
+       "vars": [
+        "Tax",
+        "ValuationType"
+       ]
+      },
+      {
+       "atom": "a7",
+       "vars": [
+        "Tax",
+        "ValuationType"
+       ]
+      },
+      {
+       "atom": "a8",
+       "vars": [
+        "Tax",
+        "ValuationType"
+       ]
+      },
+      {
+       "atom": "a9",
+       "vars": [
+        "Tax",
+        "ValuationType"
+       ]
+      }
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "State"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "direct_tax_on_property",
+   "a5": "valuation_basis_type",
+   "a6": "valuation_basis_type",
+   "a7": "valuation_basis_type",
+   "a8": "valuation_basis_type",
+   "a9": "valuation_basis_type",
+   "a3": "court_cites_entries",
+   "a4": "state_competence"
+  },
+  "induced_from": 20,
+  "unstated_conditions": [
+   "court_cites_entries",
+   "state_competence"
+  ]
+ },
+ "p33_f1": {
+  "community": "33",
+  "label": "Prima\u2011facie offence test for quashing under Sec\u202f482 CrPC",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "10151882::issue_0",
+   "103100::issue_0",
+   "1073085::issue_0",
+   "118777590::issue_1",
+   "133586924::issue_0",
+   "137316962::issue_0",
+   "1429052::issue_0",
+   "166329624::issue_2",
+   "182415069::issue_0",
+   "194035::issue_0",
+   "42336483::issue_0",
+   "72067405::issue_0",
+   "72576504::issue_0",
+   "7831680::issue_0",
+   "927359::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "alleged_factual_matrix",
+     [
+      "AllegedActor",
+      "AllegedVictim",
+      "AllegedConduct",
+      "Statute"
+     ],
+     false
+    ],
+    [
+     "prima_facie_disclosure",
+     [
+      "Court",
+      "Statute"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "AllegedActor",
+      "AllegedVictim",
+      "AllegedConduct",
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Court",
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "op": "OR",
+       "args": [
+        {
+         "atom": "a4",
+         "vars": [
+          "Court",
+          "Statute"
+         ]
+        },
+        {
+         "atom": "a5",
+         "vars": [
+          "Court"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "alleged_factual_matrix",
+   "a2": "prima_facie_disclosure",
+   "a3": "quashing_unsustainable",
+   "a4": "fails_to_disclose_offence",
+   "a5": "frivolous_vexatious_malafide"
+  },
+  "induced_from": 5,
+  "unstated_conditions": [
+   "neg_fails_to_disclose_offence",
+   "neg_frivolous_vexatious_malafide",
+   "quashing_unsustainable"
+  ]
+ },
+ "p33_f2": {
+  "community": "33",
+  "label": "Civil decree/finding does not bind criminal proceeding",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "101241441::issue_2",
+   "1067095::issue_0",
+   "618763::issue_1",
+   "1498375::issue_0",
+   "1868892::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "civil_finding_exists",
+     [
+      "CivilCourt"
+     ],
+     false
+    ],
+    [
+     "civil_not_binding_principle",
+     [
+      "CivilCourt"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "CivilCourt"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "CriminalCourt"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "CivilCourt"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "CriminalCourt"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "civil_finding_exists",
+   "a2": "criminal_proceeding_exists",
+   "a3": "civil_not_binding_principle",
+   "a4": "criminal_proceeding_self_evidence"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "criminal_proceeding_exists",
+   "criminal_proceeding_self_evidence"
+  ]
+ },
+ "p33_f4": {
+  "community": "33",
+  "label": "Availability of a civil remedy does not bar criminal prosecution",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "103100::issue_0",
+   "133586924::issue_0",
+   "166329624::issue_2",
+   "182415069::issue_0",
+   "1498375::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "civil_claim_exists",
+     [
+      "CivilPlaintiff",
+      "Remedy"
+     ],
+     false
+    ],
+    [
+     "quashing_impermissible_prima_facie",
+     [
+      "CriminalDefendant"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "CivilPlaintiff",
+      "Remedy"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "CriminalDefendant",
+      "CivilPlaintiff"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": []
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "CriminalDefendant"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "civil_claim_exists",
+   "a2": "complaint_alleges_shared_conduct",
+   "a3": "principle_civil_not_bar_criminal",
+   "a4": "quashing_impermissible_prima_facie"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "complaint_alleges_shared_conduct",
+   "principle_civil_not_bar_criminal"
+  ]
+ },
+ "p33_f5": {
+  "community": "33",
+  "label": "Court may not assess reliability of evidence or decide disputed facts at the quashing stage",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1033301::issue_1",
+   "1073085::issue_0",
+   "137316962::issue_0",
+   "72067405::issue_0",
+   "72576504::issue_0",
+   "7831680::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "court_examined_evidence",
+     [
+      "Court",
+      "EvidenceItem"
+     ],
+     false
+    ],
+    [
+     "principle_no_reliability_assessment_at_quash",
+     [],
+     false
+    ],
+    [
+     "quashing_unsustainable",
+     [
+      "Court"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Court",
+      "EvidenceItem"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": []
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "court_examined_evidence",
+   "a2": "principle_no_reliability_assessment_at_quash",
+   "a3": "conclusion_quash_unsustainable_due_to_trial_assessment"
+  },
+  "induced_from": 3,
+  "unstated_conditions": []
+ },
+ "p34_f1": {
+  "community": "34",
+  "label": "Limitation bar apparent from plaint (and annexures) at the pleading stage",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1399941::issue_0",
+   "142886208::issue_1",
+   "154710601::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "plaint_averments_limitation_dates",
+     [
+      "Plaintiff"
+     ],
+     false
+    ],
+    [
+     "annexed_document_content",
+     [
+      "Document"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Plaintiff"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Document"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "Plaintiff"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "plaint_averments_limitation_dates",
+   "a2": "annexed_document_content",
+   "a3": "external_evidence_needed_for_limitation"
+  },
+  "induced_from": 3,
+  "unstated_conditions": [
+   "neg_external_evidence_needed_for_limitation"
+  ]
+ },
+ "p34_f2": {
+  "community": "34",
+  "label": "Rejection of plaint on the basis that it alone shows a statutory bar or no cause of action (defence ignored)",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1261076::issue_0",
+   "137645444::issue_0",
+   "1841885::issue_0",
+   "71668524::issue_2",
+   "53410471::issue_0",
+   "661632::issue_0",
+   "83964629::issue_1",
+   "85467018::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "plaint_averments_disclose_statutory_bar",
+     [
+      "Plaintiff"
+     ],
+     false
+    ],
+    [
+     "no_cause_of_action_disclosed",
+     [
+      "Plaintiff"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "plaint_averments_disclose_statutory_bar",
+     [
+      "Plaintiff"
+     ],
+     false
+    ],
+    [
+     "statutory_provision_identified",
+     [
+      "StatutoryProvision"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Plaintiff"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a2",
+       "vars": [
+        "StatutoryProvision"
+       ]
+      },
+      {
+       "atom": "a3",
+       "vars": [
+        "Plaintiff"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "Defendant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "plaint_averments_disclose_statutory_bar",
+   "a2": "statutory_provision_identified",
+   "a3": "no_cause_of_action_disclosed",
+   "a4": "reliance_on_defendant_statement"
+  },
+  "induced_from": 6,
+  "unstated_conditions": [
+   "neg_reliance_on_defendant_statement"
+  ]
+ },
+ "p34_f4": {
+  "community": "34",
+  "label": "Fraud or collusion exception to the bar on separate suits to set aside a compromise decree (Order 23/XXIII)",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1306104::issue_0",
+   "150118615::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "civil_finding_exists",
+     [
+      "Court"
+     ],
+     false
+    ],
+    [
+     "no_fraud_or_collusion_pleaded",
+     [
+      "Plaintiff",
+      "Defendant",
+      "CompromiseDecree"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Court"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Plaintiff",
+      "Defendant",
+      "CompromiseDecree"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "CitingCourt",
+      "Statute"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "Plaintiff",
+        "Defendant",
+        "CompromiseDecree"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "civil_finding_exists",
+   "a2": "alleged_fraud_or_collusion",
+   "a3": "cites_statutory_provision",
+   "a4": "no_fraud_or_collusion_pleaded"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "alleged_fraud_or_collusion",
+   "cites_statutory_provision"
+  ]
+ },
+ "p35_mort_tenancy_ends": {
+  "community": "35",
+  "label": "Tenancy created by a mortgagee in possession ends on redemption unless the lease is an act of prudent management or the mortgagor consents",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1000162::issue_0",
+   "1348467::issue_0",
+   "1571096::issue_0",
+   "1795976::issue_0",
+   "1166417::issue_1",
+   "1106652::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "lease_granted_by_mortgagee_in_possession",
+     [
+      "Mortgagee",
+      "Tenant",
+      "Lease"
+     ],
+     false
+    ],
+    [
+     "statutory_tenancy_right",
+     [
+      "StatutoryProvision",
+      "Lease"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "lease_granted_by_mortgagee_in_possession",
+     [
+      "Mortgagee",
+      "Tenant",
+      "Lease"
+     ],
+     false
+    ],
+    [
+     "lease_authorised_by_mortgage_deed",
+     [
+      "MortgageDeed",
+      "Lease"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "lease_is_prudent_management",
+     [
+      "Lease"
+     ],
+     true
+    ],
+    [
+     "mortgagor_consents_continuation",
+     [
+      "Mortgagor",
+      "Lease"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Mortgagee",
+      "Tenant",
+      "Lease"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "MortgageDeed",
+      "RedemptionEvent"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "op": "AND",
+       "args": [
+        {
+         "op": "NOT",
+         "args": [
+          {
+           "atom": "a3",
+           "vars": [
+            "Lease"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "NOT",
+         "args": [
+          {
+           "atom": "a4",
+           "vars": [
+            "Mortgagor",
+            "Lease"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "atom": "a5",
+       "vars": [
+        "MortgageDeed",
+        "Lease"
+       ]
+      },
+      {
+       "atom": "a6",
+       "vars": [
+        "StatutoryProvision",
+        "Lease"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "lease_granted_by_mortgagee_in_possession",
+   "a2": "mortgage_redemption_occurred",
+   "a3": "lease_is_prudent_management",
+   "a4": "mortgagor_consents_continuation",
+   "a5": "lease_authorised_by_mortgage_deed",
+   "a6": "statutory_tenancy_right"
+  },
+  "induced_from": 10,
+  "unstated_conditions": [
+   "lease_granted_by_mortgagee_in_possession",
+   "mortgage_redemption_occurred"
+  ]
+ },
+ "p35_rent_control_no_survival": {
+  "community": "35",
+  "label": "Rent\u2011control or rent\u2011restriction protection does not apply when the tenancy created by a mortgagee ends on redemption and no landlord\u2011tenant relationship survives",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1000162::issue_1",
+   "1274804::issue_1",
+   "1348467::issue_0",
+   "1166417::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "tenancy_created_by_mortgagee_in_possession",
+     [
+      "Tenant",
+      "Mortgagee"
+     ],
+     false
+    ],
+    [
+     "mortgage_redemption_occurred_v1",
+     [
+      "Mortgagee"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Tenant",
+      "Mortgagee"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Mortgagee"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "Tenant",
+        "Owner"
+       ]
+      },
+      {
+       "atom": "a4",
+       "vars": [
+        "RentControlAct",
+        "Tenant"
+       ]
+      },
+      {
+       "atom": "a5",
+       "vars": [
+        "Tenant",
+        "Owner"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a6",
+       "vars": [
+        "RentControlAct",
+        "Tenant",
+        "Owner"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "tenancy_created_by_mortgagee_in_possession",
+   "a2": "mortgage_redemption_occurred_v1",
+   "a3": "no_landlord_tenant_relationship_survived",
+   "a4": "statutory_preserves_tenancy_despite_redemption",
+   "a5": "fresh_tenancy_obtained_from_owner",
+   "a6": "rent_control_act_applies_due_to_surviving_tenancy"
+  },
+  "induced_from": 12,
+  "unstated_conditions": [
+   "neg_rent_control_act_applies_due_to_surviving_tenancy",
+   "no_landlord_tenant_relationship_survived"
+  ]
+ },
+ "p35_statutory_prohibition_tenancy": {
+  "community": "35",
+  "label": "A tenancy created after a statutory prohibition on new tenancies is invalid and cannot confer possession rights",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1230472::issue_2",
+   "679611::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "statute_prohibits_new_tenancies",
+     [
+      "Statute"
+     ],
+     false
+    ],
+    [
+     "tenancy_created_after_prohibition_date",
+     [
+      "Tenant",
+      "Tenancy"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Tenant",
+      "Tenancy"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "Tenant",
+        "Tenancy"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "statute_prohibits_new_tenancies",
+   "a2": "tenancy_created_after_prohibition_date",
+   "a3": "tenancy_created_before_prohibition_date"
+  },
+  "induced_from": 3,
+  "unstated_conditions": [
+   "neg_tenancy_created_before_prohibition_date"
+  ]
+ },
+ "p35_lawful_cultivation_for_statutory_rights": {
+  "community": "35",
+  "label": "Statutory occupancy or tenancy rights require lawful cultivatory possession for the relevant agricultural year",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1625376::issue_1",
+   "191640611::issue_1",
+   "1724646::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "statutory_requires_cultivation_possession",
+     [
+      "statute"
+     ],
+     false
+    ],
+    [
+     "lawful_cultivation_possession",
+     [
+      "claimant"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "statute"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a2",
+       "vars": [
+        "claimant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "statutory_requires_cultivation_possession",
+   "a2": "lawful_cultivation_possession"
+  },
+  "induced_from": 2,
+  "unstated_conditions": []
+ },
+ "p36_fee_tax_1": {
+  "community": "36",
+  "label": "Contribution to religious trusts is a fee, not a tax, when earmarked for administration of the trusts",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1307370::issue_3",
+   "1778510::issue_2",
+   "254621::issue_3",
+   "1743364::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "statutory_contribution",
+     [
+      "Legislature",
+      "Trust",
+      "Fund"
+     ],
+     false
+    ],
+    [
+     "earmarked_for_administration",
+     [
+      "Fund",
+      "Trust"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Legislature",
+      "Trust",
+      "Fund"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Fund",
+      "Trust"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Fund",
+      "Trust"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Court",
+      "Principle"
+     ]
+    },
+    {
+     "atom": "a5",
+     "vars": [
+      "Fund"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "statutory_contribution",
+   "a2": "earmarked_for_administration",
+   "a3": "correlation_collections_expenses",
+   "a4": "court_fee_tax_analysis",
+   "a5": "not_general_tax"
+  },
+  "induced_from": 5,
+  "unstated_conditions": [
+   "correlation_collections_expenses",
+   "court_fee_tax_analysis",
+   "not_general_tax"
+  ]
+ },
+ "p36_rel_duty_reg_1": {
+  "community": "36",
+  "label": "Regulation of religious duties/functions does not violate Article\u202f25 freedom of religion",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1262157::issue_2",
+   "1262157::issue_4",
+   "537047::issue_1",
+   "537047::issue_2",
+   "537047::issue_3"
+  ],
+  "clauses": [
+   [
+    [
+     "authorises_regulation_of_religious_duties",
+     [
+      "regulatory_body"
+     ],
+     false
+    ],
+    [
+     "requires_observe_religious_law",
+     [
+      "regulatory_body"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "regulatory_body"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "regulatory_body"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "regulatory_body"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "regulatory_body"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "authorises_regulation_of_religious_duties",
+   "a2": "requires_observe_religious_law",
+   "a3": "targets_duties_not_practice",
+   "a4": "prohibits_religious_practice"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "neg_prohibits_religious_practice",
+   "targets_duties_not_practice"
+  ]
+ },
+ "p36_heredity_abolish_1": {
+  "community": "36",
+  "label": "Abolition of hereditary succession or hereditary emoluments in religious offices does not violate Articles\u202f25/26",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "49052391::issue_0",
+   "49052391::issue_1",
+   "291828::issue_1",
+   "923604::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "statute_abolishes_hereditary_right",
+     [
+      "Statute",
+      "ReligiousOfficeHolder"
+     ],
+     false
+    ],
+    [
+     "statute_preserves_religious_practices",
+     [
+      "Statute"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Statute",
+      "ReligiousOfficeHolder"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court",
+      "ReligiousOfficeHolder"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "ReligiousOfficeHolder"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "statute_abolishes_hereditary_right",
+   "a2": "statute_preserves_religious_practices",
+   "a3": "court_finds_secular_custom",
+   "a4": "hereditary_right_not_essential"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "court_finds_secular_custom",
+   "hereditary_right_not_essential"
+  ]
+ },
+ "p37_excess_private_defence": {
+  "community": "37",
+  "label": "Excess of private\u2011defence right removes murder liability and triggers Exception\u202fII of Sec.\u202f300 or a conviction under Sec.\u202f304",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1058748::issue_1",
+   "1561519::issue_0",
+   "1884217::issue_0",
+   "1839895::issue_4"
+  ],
+  "clauses": [
+   [
+    [
+     "lawful_possession",
+     [
+      "Defendant",
+      "Land"
+     ],
+     false
+    ],
+    [
+     "no_excess",
+     [
+      "Defendant"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Defendant",
+      "Land"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Defendant"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Defendant"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Defendant"
+     ]
+    },
+    {
+     "atom": "a5",
+     "vars": [
+      "Defendant"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a6",
+       "vars": [
+        "Defendant"
+       ]
+      }
+     ]
+    },
+    {
+     "atom": "a7",
+     "vars": [
+      "Defendant"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "lawful_possession",
+   "a2": "not_initial_aggressor",
+   "a3": "reasonable_apprehension_of_harm",
+   "a4": "force_employed_in_response",
+   "a5": "force_excessive",
+   "a6": "no_excess",
+   "a7": "murder_conviction_reduced"
+  },
+  "induced_from": 7,
+  "unstated_conditions": [
+   "force_employed_in_response",
+   "force_excessive",
+   "murder_conviction_reduced",
+   "not_initial_aggressor",
+   "reasonable_apprehension_of_harm"
+  ]
+ },
+ "p37_no_private_defence_property_exclusive": {
+  "community": "37",
+  "label": "No private\u2011defence of property when land is in exclusive possession of the opponent or when claimant is the aggressor",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1418428::issue_0",
+   "1661290::issue_1",
+   "168010::issue_1",
+   "1690015::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "exclusive_possession",
+     [
+      "ResistingParty",
+      "Land"
+     ],
+     false
+    ],
+    [
+     "outcome_reject_defence_claim",
+     [
+      "Claimant"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "ResistingParty",
+      "Land"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Claimant"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Claimant"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Claimant"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "ResistingParty",
+        "Land"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "exclusive_possession",
+   "a2": "aggressor",
+   "a3": "defence_claim",
+   "a4": "outcome_reject_defence_claim",
+   "a5": "no_exclusive_possession"
+  },
+  "induced_from": 5,
+  "unstated_conditions": [
+   "aggressor",
+   "defence_claim",
+   "neg_no_exclusive_possession"
+  ]
+ },
+ "p38_family_a": {
+  "community": "38",
+  "label": "Intra\u2011court appeal not maintainable when a Single Judge\u2019s decision is exercised in supervisory jurisdiction (Arts\u202f226/227)",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "157067218::issue_1",
+   "157067218::issue_2",
+   "184238590::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "challenge_single_judge_decision",
+     [
+      "Appellant",
+      "Respondent",
+      "SingleJudge"
+     ],
+     false
+    ],
+    [
+     "single_judge_supervisory_jurisdiction",
+     [
+      "SingleJudge"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Appellant",
+      "Respondent",
+      "SingleJudge"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "SingleJudge"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "SingleJudge"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Appellant",
+      "Respondent"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "challenge_single_judge_decision",
+   "a2": "single_judge_supervisory_jurisdiction",
+   "a3": "no_intra_court_appeal_from_supervisory",
+   "a4": "appeal_not_maintainable"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "appeal_not_maintainable",
+   "no_intra_court_appeal_from_supervisory"
+  ]
+ },
+ "p38_family_b": {
+  "community": "38",
+  "label": "Charter\u2011based intra\u2011court appeal from a Single Judge\u2019s judgment is permissible unless the statute expressly excludes it",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1607096::issue_0",
+   "184238590::issue_0",
+   "1999300::issue_0",
+   "1795100::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "single_judge_decision",
+     [
+      "Judge"
+     ],
+     false
+    ],
+    [
+     "statute_excludes_charter_appeal",
+     [
+      "Statute"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Judge"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Court"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "Statute"
+       ]
+      }
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": []
+    },
+    {
+     "atom": "a5",
+     "vars": [
+      "Appellant"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "single_judge_judgment",
+   "a2": "charter_appeal_provision_exists",
+   "a3": "statute_excludes_charter_appeal",
+   "a4": "charter_appeal_available_unless_excluded",
+   "a5": "appeal_maintainable"
+  },
+  "induced_from": 5,
+  "unstated_conditions": [
+   "appeal_maintainable",
+   "charter_appeal_available_unless_excluded",
+   "charter_appeal_provision_exists"
+  ]
+ },
+ "p38_family_c": {
+  "community": "38",
+  "label": "Statutory exclusion of appeals does not bar Supreme Court special\u2011leave jurisdiction under Article\u202f136",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1144022::issue_2",
+   "1722040::issue_0",
+   "187246407::issue_3",
+   "254621::issue_4"
+  ],
+  "clauses": [
+   [
+    [
+     "statutory_bar_on_appeal",
+     [
+      "StatutoryProvision",
+      "Proceeding"
+     ],
+     false
+    ],
+    [
+     "article_136_not_limited_by_statutory_bar",
+     [
+      "SupremeCourt",
+      "StatutoryProvision"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "SupremeCourt",
+      "Appellant"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "StatutoryProvision",
+      "Proceeding"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "SupremeCourt",
+      "StatutoryProvision"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "SupremeCourt",
+      "Appellant",
+      "Respondent"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "reached_by_special_leave",
+   "a2": "statutory_bar_on_appeal",
+   "a3": "article_136_not_limited_by_statutory_bar",
+   "a4": "supreme_court_can_entertain"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "reached_by_special_leave",
+   "supreme_court_can_entertain"
+  ]
+ },
+ "p38_family_d": {
+  "community": "38",
+  "label": "Article\u202f133 certificate must certify a substantial question of law and cannot be limited by the High Court",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "187251491::issue_0",
+   "240169::issue_0",
+   "421372::issue_4"
+  ],
+  "clauses": [
+   [
+    [
+     "certificate_granted_by_single_judge",
+     [
+      "Judge"
+     ],
+     false
+    ],
+    [
+     "certificate_basis",
+     [
+      "Basis"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Judge"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Basis"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": []
+    },
+    {
+     "atom": "a4",
+     "vars": []
+    },
+    {
+     "atom": "a5",
+     "vars": []
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "certificate_granted_by_single_judge",
+   "a2": "certificate_basis",
+   "a3": "article133_substantial_question_required",
+   "a4": "high_court_cannot_limit_certificate_scope",
+   "a5": "certificate_revoked_or_insufficient"
+  },
+  "induced_from": 5,
+  "unstated_conditions": [
+   "article133_substantial_question_required",
+   "certificate_revoked_or_insufficient",
+   "high_court_cannot_limit_certificate_scope"
+  ]
+ },
+ "p38_family_e": {
+  "community": "38",
+  "label": "Section\u202f100\u2011A (CPC) amendment is prospective; pre\u2011amendment intra\u2011court appeals remain valid",
+  "readiness": null,
+  "members": [
+   "78422638::issue_0",
+   "800514::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "single_judge_decision",
+     [
+      "Judge"
+     ],
+     false
+    ],
+    [
+     "intra_court_appeal_filed",
+     [
+      "Appellant",
+      "FilingTiming"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Judge"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Appellant",
+      "FilingTiming"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "LegalPrinciple"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Appellant",
+      "FilingTiming"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "single_judge_decision",
+   "a2": "intra_court_appeal_filed",
+   "a3": "amendment_non_retrospective",
+   "a4": "appeal_maintainable_v2"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "amendment_non_retrospective",
+   "appeal_maintainable_v2"
+  ]
+ },
+ "p39_f_a": {
+  "community": "39",
+  "label": "Referral to a larger bench when a High Court judge or bench disagrees with an earlier decision of the same High Court (coordinate bench)",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1009476::issue_1",
+   "132692083::issue_2",
+   "1385217::issue_3",
+   "1471463::issue_2",
+   "1758738::issue_1",
+   "1931795::issue_2",
+   "1999403::issue_1",
+   "252896::issue_3",
+   "407786::issue_2",
+   "510213::issue_1",
+   "777303::issue_1",
+   "912722::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "later_disagreement_exists",
+     [
+      "LaterBench",
+      "Judge"
+     ],
+     false
+    ],
+    [
+     "earlier_decision_not_binding_due_to_different_strength",
+     [
+      "EarlierDecision"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "later_disagreement_exists",
+     [
+      "LaterBench",
+      "Judge"
+     ],
+     false
+    ],
+    [
+     "larger_bench_overruled",
+     [
+      "LargerBench"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "later_disagreement_exists",
+     [
+      "LaterBench",
+      "Judge"
+     ],
+     false
+    ],
+    [
+     "referral_required",
+     [
+      "LaterBench",
+      "LargerBench"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "EarlierDecision"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "LaterBench",
+      "Judge"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "op": "AND",
+       "args": [
+        {
+         "atom": "a3",
+         "vars": [
+          "LaterBench",
+          "LargerBench"
+         ]
+        },
+        {
+         "atom": "a4",
+         "vars": [
+          "LargerBench"
+         ]
+        }
+       ]
+      },
+      {
+       "atom": "a5",
+       "vars": [
+        "LargerBench"
+       ]
+      },
+      {
+       "atom": "a6",
+       "vars": [
+        "EarlierDecision"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "earlier_decision_exists",
+   "a2": "later_disagreement_exists",
+   "a3": "referral_required",
+   "a4": "no_larger_bench_ruling",
+   "a5": "larger_bench_overruled",
+   "a6": "earlier_decision_not_binding_due_to_different_strength"
+  },
+  "induced_from": 10,
+  "unstated_conditions": [
+   "earlier_decision_exists",
+   "no_larger_bench_ruling"
+  ]
+ },
+ "p39_f_d": {
+  "community": "39",
+  "label": "Larger\u2011bench decision prevails over smaller\u2011bench or conflicting decisions; smaller benches must refer to a larger bench",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "505842::issue_1",
+   "593401::issue_9",
+   "84294867::issue_0",
+   "56073873::issue_7"
+  ],
+  "clauses": [
+   [
+    [
+     "conflict_exists_on_issue",
+     [
+      "LargerBenchDecision",
+      "Issue"
+     ],
+     false
+    ],
+    [
+     "smaller_bench_hearing",
+     [
+      "SmallerBench",
+      "Issue"
+     ],
+     false
+    ],
+    [
+     "larger_bench_binds_or_referral",
+     [
+      "LargerBenchDecision",
+      "SmallerBench",
+      "Issue"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "LargerBenchDecision",
+      "Issue"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "SmallerBench",
+      "Issue"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "LargerBenchDecision",
+      "SmallerBench",
+      "Issue"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "conflict_exists_on_issue",
+   "a2": "smaller_bench_hearing",
+   "a3": "larger_bench_binds_or_referral"
+  },
+  "induced_from": 3,
+  "unstated_conditions": []
+ },
+ "p40_fam01": {
+  "community": "40",
+  "label": "Non\u2011pleaded or vaguely pleaded issue decided when parties were aware and no prejudice",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1010762::issue_0",
+   "111156387::issue_3",
+   "129916211::issue_2",
+   "130798::issue_2",
+   "18551101::issue_1",
+   "846379::issue_1",
+   "86693::issue_1",
+   "82220204::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "failure_to_frame_issue",
+     [],
+     false
+    ],
+    [
+     "objection_new_claim",
+     [
+      "Defendant"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a5",
+     "vars": [
+      "Plaintiff",
+      "Defendant"
+     ]
+    },
+    {
+     "atom": "a6",
+     "vars": [
+      "Plaintiff",
+      "Defendant"
+     ]
+    },
+    {
+     "atom": "a7",
+     "vars": [
+      "Plaintiff",
+      "Defendant"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a1",
+       "vars": []
+      },
+      {
+       "atom": "a2",
+       "vars": []
+      },
+      {
+       "atom": "a3",
+       "vars": []
+      },
+      {
+       "atom": "a4",
+       "vars": []
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a8",
+       "vars": [
+        "Defendant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "issue_vague_or_omitted",
+   "a2": "vague_pleading",
+   "a3": "omission_specific_term",
+   "a4": "failure_to_frame_issue",
+   "a5": "parties_aware_and_tried",
+   "a6": "evidence_adduced",
+   "a7": "no_prejudice",
+   "a8": "objection_new_claim"
+  },
+  "induced_from": 20,
+  "unstated_conditions": [
+   "evidence_adduced",
+   "no_prejudice",
+   "parties_aware_and_tried"
+  ]
+ },
+ "p40_fam02": {
+  "community": "40",
+  "label": "Ejectment on permissive occupation where tenancy unproved but parties litigated the licence issue",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1167532::issue_0",
+   "1286314::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "unproved_tenancy_claim",
+     [
+      "Plaintiff"
+     ],
+     false
+    ],
+    [
+     "defendant_permissive_occupation_basis",
+     [
+      "Defendant"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Plaintiff"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Defendant"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Plaintiff",
+      "Defendant"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Plaintiff",
+      "Defendant"
+     ]
+    },
+    {
+     "atom": "a5",
+     "vars": [
+      "Defendant"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "unproved_tenancy_claim",
+   "a2": "defendant_permissive_occupation_basis",
+   "a3": "evidence_on_permissive_occupation",
+   "a4": "no_prejudice_from_absence_of_specific_pleading",
+   "a5": "no_brand_new_defence_raised"
+  },
+  "induced_from": 5,
+  "unstated_conditions": [
+   "evidence_on_permissive_occupation",
+   "no_brand_new_defence_raised",
+   "no_prejudice"
+  ]
+ },
+ "p40_fam03": {
+  "community": "40",
+  "label": "Non\u2011disclosure of other accommodation not fatal to a bona\u2011fide residential eviction claim",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "104106942::issue_1",
+   "189515::issue_0",
+   "401288::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "non_disclosure_other_accommodation",
+     [
+      "Landlord"
+     ],
+     false
+    ],
+    [
+     "parties_addressed_accommodation_suitability",
+     [
+      "Landlord",
+      "Tenant"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Landlord"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Landlord",
+      "Tenant"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Landlord"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Tenant"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "Landlord"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "non_disclosure_other_accommodation",
+   "a2": "parties_addressed_accommodation_suitability",
+   "a3": "bona_fide_requirement_proved",
+   "a4": "no_prejudice_from_non_disclosure",
+   "a5": "non_disclosure_device_conceal_mala_fides"
+  },
+  "induced_from": 5,
+  "unstated_conditions": [
+   "bona_fide_requirement_proved",
+   "neg_non_disclosure_device_conceal_mala_fides",
+   "no_prejudice_from_non_disclosure"
+  ]
+ },
+ "p41_ep15_5": {
+  "community": "41",
+  "label": "East\u202fPunjab\u202fUrban\u202fRent\u202fRestriction\u202fAct\u202f\u00a715(5) \u2013 statutory revisional power to examine legality or propriety, including factual findings, but not a second appeal",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1022319::issue_2",
+   "1073578::issue_0",
+   "1182204::issue_0",
+   "128395::issue_0",
+   "1496167::issue_0",
+   "469352::issue_1",
+   "483548::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "statute_section",
+     [
+      "Statute"
+     ],
+     false
+    ],
+    [
+     "no_substitution_when_supported",
+     [
+      "Court",
+      "Finding",
+      "Evidence"
+     ],
+     true
+    ]
+   ],
+   [
+    [
+     "express_grant_examine_legality_or_propriety",
+     [
+      "Court"
+     ],
+     false
+    ],
+    [
+     "infirmity_of_finding_in_law",
+     [
+      "Infirmity"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Court"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "Finding",
+        "Evidence"
+       ]
+      },
+      {
+       "atom": "a4",
+       "vars": [
+        "Court"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "Infirmity"
+       ]
+      },
+      {
+       "atom": "a6",
+       "vars": [
+        "Evidence"
+       ]
+      },
+      {
+       "atom": "a7",
+       "vars": [
+        "Finding"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a8",
+       "vars": [
+        "Court",
+        "Finding",
+        "Evidence"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "statute_section",
+   "a2": "express_grant_examine_legality_or_propriety",
+   "a3": "scope_review_factual_findings",
+   "a4": "limitation_not_full_appeal",
+   "a5": "infirmity_of_finding_in_law",
+   "a6": "material_subsequent_evidence_admitted",
+   "a7": "perverse_or_unsupported_factual_conclusion",
+   "a8": "no_substitution_when_supported"
+  },
+  "induced_from": 30,
+  "unstated_conditions": [
+   "express_grant_examine_legality_or_propriety",
+   "limitation_not_full_appeal",
+   "material_subsequent_evidence_admitted",
+   "neg_no_substitution_when_supported",
+   "scope_review_factual_findings",
+   "statute_section"
+  ]
+ },
+ "p41_ka50": {
+  "community": "41",
+  "label": "Karnataka Rent Control Act\u202f\u00a750 \u2013 revisional power to examine legality/correctness, including factual errors, but not a full appeal",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1053321::issue_0",
+   "126075287::issue_0",
+   "1593488::issue_0",
+   "87180::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "statute_section",
+     [
+      "Statute"
+     ],
+     false
+    ],
+    [
+     "no_de_novo_rehearing",
+     [
+      "Restriction"
+     ],
+     true
+    ]
+   ],
+   [
+    [
+     "statute_section",
+     [
+      "Statute"
+     ],
+     false
+    ],
+    [
+     "factual_correction_authority",
+     [
+      "Authority"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "statute_section",
+     [
+      "Statute"
+     ],
+     false
+    ],
+    [
+     "material_subsequent_evidence_admitted",
+     [
+      "Evidence"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Grant"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "Authority"
+       ]
+      },
+      {
+       "atom": "a4",
+       "vars": [
+        "Finding"
+       ]
+      },
+      {
+       "atom": "a5",
+       "vars": [
+        "Evidence"
+       ]
+      },
+      {
+       "atom": "a6",
+       "vars": [
+        "Limitation"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a7",
+       "vars": [
+        "Restriction"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "statutory_provision",
+   "a2": "revision_grant_examine",
+   "a3": "factual_correction_authority",
+   "a4": "finding_perverse_or_unsupported",
+   "a5": "material_subsequent_evidence_admitted",
+   "a6": "revision_not_full_appeal",
+   "a7": "no_de_novo_rehearing"
+  },
+  "induced_from": 16,
+  "unstated_conditions": [
+   "finding_perverse_or_unsupported",
+   "neg_no_de_novo_rehearing",
+   "revision_grant_examine"
+  ]
+ },
+ "p42_delay_harassment_civil_parallel": {
+  "community": "42",
+  "label": "Quash where a criminal complaint is filed after a pending civil dispute, with unexplained delay or ulterior motive (Section\u202f482 CrPC)",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1067095::issue_1",
+   "136041984::issue_0",
+   "77738016::issue_0",
+   "68286503::issue_0",
+   "940076::issue_3",
+   "96209512::issue_0",
+   "108233196::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "civil_claim_exists",
+     [
+      "CivilPlaintiff",
+      "Remedy"
+     ],
+     false
+    ],
+    [
+     "unexplained_delay_between",
+     [
+      "CivilProceeding",
+      "CriminalComplaint",
+      "TemporalFactor"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "CivilPlaintiff",
+      "Remedy"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "CivilProceeding",
+      "CriminalComplaint",
+      "TemporalFactor"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": []
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "LegalRule",
+      "LegalProceeding"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "CriminalComplaint"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "civil_claim_exists",
+   "a2": "unexplained_delay_between",
+   "a3": "frivolous_vexatious_malafide_v0",
+   "a4": "invokes_statutory_provision",
+   "a5": "prompt_filing_or_unrelated"
+  },
+  "induced_from": 5,
+  "unstated_conditions": [
+   "frivolous_vexatious_malafide_v0",
+   "invokes_statutory_provision",
+   "neg_prompt_filing_or_unrelated"
+  ]
+ },
+ "p42_settlement_futility_noncompoundable": {
+  "community": "42",
+  "label": "Quash of non\u2011compoundable offences after settlement where prosecution is futile (Section\u202f482 CrPC)",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "119280989::issue_0",
+   "1282121::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "bona_fide_settlement",
+     [
+      "complainant",
+      "accused",
+      "settlement"
+     ],
+     false
+    ],
+    [
+     "offence_compoundable",
+     [
+      "offence"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "complainant",
+      "accused",
+      "settlement"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "court_futility_assessment"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "statutory_provision"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "offence"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "settlement"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "bona_fide_settlement",
+   "a2": "court_futility_assessment",
+   "a3": "invocation_section_482",
+   "a4": "offence_compoundable",
+   "a5": "settlement_fails_to_remove_criminal_element"
+  },
+  "induced_from": 5,
+  "unstated_conditions": [
+   "court_futility_assessment",
+   "invocation_section_482",
+   "neg_settlement_fails_to_remove_criminal_element"
+  ]
+ },
+ "p43_f_a1": {
+  "community": "43",
+  "label": "Union pre\u2011emptive control over mining legislation bars State or District\u2011Council law\u2011making on mining leases",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "103351709::issue_6",
+   "1247047::issue_2",
+   "1752601::issue_0",
+   "1752601::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "claim_of_authority",
+     [
+      "Claimant"
+     ],
+     false
+    ],
+    [
+     "no_express_reservation",
+     [
+      "CentralAct"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Claimant"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "CentralAct"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "ConstitutionalEntry"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Claimant"
+     ]
+    },
+    {
+     "atom": "a5",
+     "vars": [
+      "CentralAct"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "claim_of_authority",
+   "a2": "central_mining_legislation",
+   "a3": "constitutional_entries_cited",
+   "a4": "court_conclusion_lacks_power",
+   "a5": "no_express_reservation"
+  },
+  "induced_from": 5,
+  "unstated_conditions": [
+   "central_mining_legislation",
+   "constitutional_entries_cited",
+   "court_conclusion_lacks_power"
+  ]
+ },
+ "p44_fa1": {
+  "community": "44",
+  "label": "Undisturbed concurrent factual finding on appeal absent perverse, misinterpretation, or substantial question of law",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1015492::issue_3",
+   "1223440::issue_2",
+   "1512333::issue_1",
+   "152387::issue_0",
+   "1543625::issue_1",
+   "1717694::issue_1",
+   "1748770::issue_0",
+   "1761668::issue_1",
+   "1879794::issue_1",
+   "189457863::issue_1",
+   "214161::issue_2",
+   "283081::issue_1",
+   "580863::issue_0",
+   "870347::issue_3"
+  ],
+  "clauses": [
+   [
+    [
+     "finding_left_undisturbed",
+     [
+      "Conclusion"
+     ],
+     false
+    ],
+    [
+     "perverse_finding",
+     [
+      "Finding"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Finding"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "AppellateStage"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Conclusion"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "Finding"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "Authority"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a6",
+       "vars": [
+        "Statute"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "concurrent_factual_finding",
+   "a2": "appellate_stage",
+   "a3": "finding_left_undisturbed",
+   "a4": "perverse_finding",
+   "a5": "law_misinterpreted_or_misapplied",
+   "a6": "substantial_question_of_law"
+  },
+  "induced_from": 6,
+  "unstated_conditions": [
+   "appellate_stage",
+   "concurrent_factual_finding",
+   "neg_law_misinterpreted_or_misapplied",
+   "neg_substantial_question_of_law"
+  ]
+ },
+ "p45_f1": {
+  "community": "45",
+  "label": "Statutory vesting of proprietary forest/estate rights extinguishes or transfers pre\u2011vest contractual rights unless expressly saved",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1075992::issue_0",
+   "12663::issue_3",
+   "1963535::issue_0",
+   "587965::issue_0",
+   "948679::issue_0",
+   "1418357::issue_1",
+   "1163919::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "vests_proprietary_rights",
+     [
+      "Statute"
+     ],
+     false
+    ],
+    [
+     "prevest_contract_claim",
+     [
+      "Contract",
+      "Right",
+      "Estate"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Estate",
+      "VestingDate"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Contract",
+      "Right",
+      "Estate"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "Contract"
+       ]
+      },
+      {
+       "atom": "a5",
+       "vars": [
+        "Contract"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a6",
+       "vars": [
+        "Statute"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "vests_proprietary_rights",
+   "a2": "estate_vested_in_state",
+   "a3": "prevest_contract_claim",
+   "a4": "contract_made_after_cutoff",
+   "a5": "contract_made_before_cutoff_not_saved",
+   "a6": "express_saving_clause_present"
+  },
+  "induced_from": 10,
+  "unstated_conditions": [
+   "contract_made_after_cutoff",
+   "estate_vested_in_state",
+   "neg_express_saving_clause_present"
+  ]
+ },
+ "p45_f2": {
+  "community": "45",
+  "label": "Agreements granting forest\u2011produce rights are licences (not leases) and do not create a proprietary interest in land",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1594031::issue_0",
+   "258864::issue_0",
+   "258864::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "agreement_no_estate_interest",
+     [
+      "Agreement"
+     ],
+     false
+    ],
+    [
+     "right_to_enter_ancillary",
+     [
+      "Agreement",
+      "Land"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Agreement"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Grantee"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Agreement",
+      "Land"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Agreement"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "StatutoryProvision"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a6",
+       "vars": [
+        "Agreement",
+        "Grantee",
+        "Land"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "agreement_no_estate_interest",
+   "a2": "grantee_no_exclusive_possession",
+   "a3": "right_to_enter_ancillary",
+   "a4": "agreement_express_licence",
+   "a5": "statutory_provision_exclusive_possession",
+   "a6": "agreement_confers_easement_right"
+  },
+  "induced_from": 6,
+  "unstated_conditions": [
+   "agreement_express_licence",
+   "grantee_no_exclusive_possession",
+   "neg_agreement_confers_easement_right",
+   "neg_statutory_provision_exclusive_possession"
+  ]
+ },
+ "p46_earnest_refund_interest": {
+  "community": "46",
+  "label": "Refund of earnest or purchase money with interest when sale or specific performance is not confirmed/annulled",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "10528123::issue_2",
+   "129607868::issue_1",
+   "631820::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "sale_not_confirmed",
+     [
+      "Authority"
+     ],
+     false
+    ],
+    [
+     "court_orders_repayment_with_interest",
+     [
+      "Court",
+      "Purchaser",
+      "Money"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Purchaser",
+      "Money"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Authority"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court",
+      "Purchaser",
+      "Money"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "Court",
+        "Money"
+       ]
+      },
+      {
+       "atom": "a5",
+       "vars": [
+        "Court",
+        "Money"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "deposited_earnest_money",
+   "a2": "sale_not_confirmed",
+   "a3": "court_orders_repayment_with_interest",
+   "a4": "interest_rate_specified",
+   "a5": "interest_rate_to_be_determined"
+  },
+  "induced_from": 8,
+  "unstated_conditions": [
+   "deposited_earnest_money",
+   "interest_rate_specified"
+  ]
+ },
+ "p46_sale_setaside_restitution_interest": {
+  "community": "46",
+  "label": "Restitution of purchase money (with or without interest) when an execution/auction sale is set aside and purchaser had possession",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "20344::issue_2",
+   "1993194::issue_2",
+   "529217::issue_3",
+   "828882::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "purchaser_possession",
+     [
+      "Purchaser",
+      "Property"
+     ],
+     false
+    ],
+    [
+     "blocked_money_earned_interest",
+     [
+      "Money"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "purchase_money_deposited",
+     [
+      "Purchaser",
+      "Money"
+     ],
+     false
+    ],
+    [
+     "purchaser_no_possession",
+     [
+      "Purchaser",
+      "Property"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "purchase_money_deposited",
+     [
+      "Purchaser",
+      "Money"
+     ],
+     false
+    ],
+    [
+     "blocked_money_no_interest",
+     [
+      "Money"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Purchaser",
+      "Money"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Court",
+      "Property"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "Purchaser",
+        "Property"
+       ]
+      },
+      {
+       "atom": "a4",
+       "vars": [
+        "Purchaser",
+        "Property"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "Money"
+       ]
+      },
+      {
+       "atom": "a6",
+       "vars": [
+        "Money"
+       ]
+      }
+     ]
+    },
+    {
+     "atom": "a7",
+     "vars": [
+      "Court"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "purchase_money_deposited",
+   "a2": "sale_set_aside",
+   "a3": "purchaser_possession",
+   "a4": "purchaser_no_possession",
+   "a5": "blocked_money_earned_interest",
+   "a6": "blocked_money_no_interest",
+   "a7": "court_decides_interest_payable"
+  },
+  "induced_from": 20,
+  "unstated_conditions": [
+   "blocked_money_earned_interest",
+   "court_decides_interest_payable",
+   "purchase_money_deposited",
+   "purchaser_possession",
+   "sale_set_aside"
+  ]
+ },
+ "p46_auction_purchaser_protection": {
+  "community": "46",
+  "label": "Application of Section\u202f144 CPC protection to auction purchasers \u2013 exclusion for decree\u2011holder, collusive or knowledgeable purchasers",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1125222::issue_0",
+   "1965204::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "purchaser_had_knowledge_of_pending_appeal",
+     [
+      "Purchaser"
+     ],
+     false
+    ],
+    [
+     "section_144_protection_applied",
+     [
+      "Purchaser"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "purchaser_collusive",
+     [
+      "Purchaser"
+     ],
+     false
+    ],
+    [
+     "section_144_protection_applied",
+     [
+      "Purchaser"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "purchaser_is_decree_holder",
+     [
+      "Purchaser"
+     ],
+     false
+    ],
+    [
+     "section_144_protection_applied",
+     [
+      "Purchaser"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "purchaser_is_stranger",
+     [
+      "Purchaser"
+     ],
+     false
+    ],
+    [
+     "purchaser_had_knowledge_of_pending_appeal",
+     [
+      "Purchaser"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a5",
+     "vars": [
+      "Purchaser"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "op": "AND",
+       "args": [
+        {
+         "atom": "a1",
+         "vars": [
+          "Purchaser"
+         ]
+        },
+        {
+         "op": "NOT",
+         "args": [
+          {
+           "atom": "a3",
+           "vars": [
+            "Purchaser"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "NOT",
+         "args": [
+          {
+           "atom": "a4",
+           "vars": [
+            "Purchaser"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "OR",
+       "args": [
+        {
+         "atom": "a2",
+         "vars": [
+          "Purchaser"
+         ]
+        },
+        {
+         "atom": "a3",
+         "vars": [
+          "Purchaser"
+         ]
+        },
+        {
+         "atom": "a4",
+         "vars": [
+          "Purchaser"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a6",
+       "vars": [
+        "Purchaser"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "purchaser_is_stranger",
+   "a2": "purchaser_is_decree_holder",
+   "a3": "purchaser_had_knowledge_of_pending_appeal",
+   "a4": "purchaser_collusive",
+   "a5": "section_144_protection_applied",
+   "a6": "protection_denied_due_to_decree_holder_or_name_lender"
+  },
+  "induced_from": 14,
+  "unstated_conditions": [
+   "neg_protection_denied_due_to_decree_holder_or_name_lender",
+   "neg_purchaser_collusive",
+   "section_144_protection_applied"
+  ]
+ },
+ "p46_inherent_compensation": {
+  "community": "46",
+  "label": "Equitable compensation to auction purchasers when statutory compensation under Order\u202f34\u202fRule\u202f5(2) is inapplicable, invoked via inherent powers and Article\u202f142",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "801506::issue_2",
+   "828882::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "purchase_money_blocked",
+     [
+      "Purchaser",
+      "Court"
+     ],
+     false
+    ],
+    [
+     "stat_compensation_not_applicable",
+     [
+      "Statute"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Purchaser",
+      "Court"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "Purchaser",
+        "Court"
+       ]
+      },
+      {
+       "atom": "a5",
+       "vars": [
+        "Purchaser",
+        "Court"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "purchase_money_blocked",
+   "a2": "stat_compensation_not_applicable",
+   "a3": "court_invokes_inherent_powers",
+   "a4": "compensation_equal_blocked_money",
+   "a5": "compensation_equitable_basis"
+  },
+  "induced_from": 8,
+  "unstated_conditions": [
+   "compensation_equal_blocked_money",
+   "court_invokes_inherent_powers"
+  ]
+ },
+ "p47_ultra_vires_estoppel": {
+  "community": "47",
+  "label": "Promissory estoppel cannot compel a public authority to perform a promise that is ultra vires or contrary to law",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1053043::issue_2",
+   "1271427::issue_1",
+   "146451::issue_3",
+   "1936933::issue_1",
+   "1902038::issue_6",
+   "951807::issue_3"
+  ],
+  "clauses": [
+   [
+    [
+     "representation_made",
+     [
+      "PublicAuthority",
+      "Statement"
+     ],
+     false
+    ],
+    [
+     "representation_within_statutory_competence",
+     [
+      "PublicAuthority",
+      "Statement"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "PublicAuthority",
+      "Statement"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "PrivateParty",
+      "Allegation"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "PublicAuthority",
+      "StatutoryCompetence"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "PublicAuthority",
+        "Statement"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "representation_made",
+   "a2": "detrimental_reliance",
+   "a3": "authority_lacks_legal_power",
+   "a4": "representation_within_statutory_competence"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "authority_lacks_legal_power",
+   "detrimental_reliance"
+  ]
+ },
+ "p47_no_detrimental_reliance": {
+  "community": "47",
+  "label": "Absence of material detrimental reliance defeats promissory estoppel",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "27844805::issue_1",
+   "296937::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "representation_made_by_authority",
+     [
+      "Promisor",
+      "Promisee",
+      "Statement"
+     ],
+     false
+    ],
+    [
+     "no_material_detriment",
+     [
+      "Claimant"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Promisor",
+      "Promisee",
+      "Statement"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Claimant"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "Authority"
+       ]
+      },
+      {
+       "op": "TRUE"
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "representation_made_by_authority",
+   "a2": "no_material_detriment",
+   "a3": "public_interest_justification"
+  },
+  "induced_from": 2,
+  "unstated_conditions": []
+ },
+ "p47_sovereign_executive_limit": {
+  "community": "47",
+  "label": "Promissory estoppel cannot override sovereign or executive powers of the State",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "116716678::issue_2",
+   "1651733::issue_4",
+   "1936933::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "representation_made",
+     [
+      "Promisor",
+      "Representation"
+     ],
+     false
+    ],
+    [
+     "sovereign_executive_function",
+     [
+      "Promisor"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Promisor",
+      "Representation"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Promisee"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Promisor"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Promisor",
+      "Representation"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "representation_made",
+   "a2": "detrimental_reliance_v1",
+   "a3": "sovereign_executive_function",
+   "a4": "representation_not_statutory_or_revisional_power"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "detrimental_reliance_v1",
+   "representation_not_statutory_or_revisional_power"
+  ]
+ },
+ "p47_statutory_procedure_obstacle": {
+  "community": "47",
+  "label": "Promissory estoppel cannot validate a representation that violates a mandatory statutory procedure",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1651733::issue_4",
+   "758867::issue_3",
+   "1937304::issue_4"
+  ],
+  "clauses": [
+   [
+    [
+     "representation_issued",
+     [
+      "PublicAuthority",
+      "Order"
+     ],
+     false
+    ],
+    [
+     "statutory_procedure_required",
+     [
+      "Procedure"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "PublicAuthority",
+      "Order"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Procedure"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Procedure"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "PublicAuthority",
+      "Order"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "representation_issued",
+   "a2": "statutory_procedure_required",
+   "a3": "procedure_not_complied",
+   "a4": "representation_ultra_vires"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "procedure_not_complied",
+   "representation_ultra_vires"
+  ]
+ },
+ "p47_public_interest_evidence": {
+  "community": "47",
+  "label": "Public\u2011interest evidence is required to defeat promissory estoppel against the State",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "74190276::issue_5",
+   "27844805::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "representation_made",
+     [
+      "Promisor",
+      "Promisee"
+     ],
+     false
+    ],
+    [
+     "no_concrete_public_interest_evidence",
+     [
+      "Promisor"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Promisor",
+      "Promisee"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Promisee",
+      "Promisor"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Promisor",
+      "PublicInterestEvidence"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "Promisor"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "representation_made",
+   "a2": "reliance_on_representation",
+   "a3": "public_interest_evidence",
+   "a4": "no_concrete_public_interest_evidence"
+  },
+  "induced_from": 4,
+  "unstated_conditions": [
+   "public_interest_evidence",
+   "reliance_on_representation"
+  ]
+ },
+ "p31_r2_p31_f_common_intention_ch": {
+  "community": "31",
+  "label": "Common\u2011intention participation (Sec\u202f34 IPC) resulting in culpable homicide (or murder) for fatal injuries",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1355674::issue_3",
+   "48110962::issue_2",
+   "871035::issue_3"
+  ],
+  "clauses": [
+   [
+    [
+     "common_intention_participation",
+     [
+      "Accused",
+      "CoAccused"
+     ],
+     false
+    ],
+    [
+     "generic_conviction_homicide_or_murder",
+     [
+      "Accused",
+      "ConvictionCategory"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Accused",
+      "CoAccused"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Accused",
+      "Victim",
+      "Injury"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Accused",
+      "ConvictionCategory"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a5_1",
+       "vars": [
+        "Accused"
+       ]
+      },
+      {
+       "atom": "a5_2",
+       "vars": [
+        "Accused"
+       ]
+      },
+      {
+       "atom": "a5_3",
+       "vars": [
+        "Accused"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "common_intention_participation",
+   "a2": "caused_fatal_injury",
+   "a3": "court_applied_section_34",
+   "a4": "generic_conviction_homicide_or_murder",
+   "a5_1": "conviction_under_304_part_i",
+   "a5_2": "conviction_under_304_part_ii",
+   "a5_3": "conviction_under_302"
+  },
+  "iteration": 2,
+  "induced_from": 15,
+  "unstated_conditions": [
+   "caused_fatal_injury",
+   "conviction_under_302",
+   "court_applied_section_34"
+  ]
+ },
+ "p32_r2_p32_dev_plan": {
+  "community": "32",
+  "label": "State planning/ development statutes incidentally authorising land acquisition coexist with central acquisition law",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1096367::issue_1",
+   "1383496::issue_3",
+   "1214980::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "state_law_dominant_field",
+     [
+      "StateLegislature",
+      "Statute",
+      "Field"
+     ],
+     false
+    ],
+    [
+     "land_acquisition_incidental",
+     [
+      "StateLegislature",
+      "Statute"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "StateLegislature",
+      "Statute",
+      "Field"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "StateLegislature",
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "CentralLegislature",
+      "Statute"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a4_inc",
+       "vars": [
+        "Statute"
+       ]
+      },
+      {
+       "atom": "a4_harm",
+       "vars": [
+        "Statute"
+       ]
+      }
+     ]
+    },
+    {
+     "atom": "a5",
+     "vars": [
+      "CentralLegislature",
+      "Statute"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "state_law_dominant_field",
+   "a2": "land_acquisition_incidental",
+   "a3": "no_irreconcilable_conflict",
+   "a4_inc": "incidental_encroachment_test",
+   "a4_harm": "harmonious_construction_test",
+   "a5": "central_law_not_expressly_occupy_field"
+  },
+  "iteration": 2,
+  "induced_from": 10,
+  "unstated_conditions": [
+   "central_law_not_expressly_occupy_field",
+   "incidental_encroachment_test",
+   "no_irreconcilable_conflict"
+  ]
+ },
+ "p32_r2_p32_state_mineral_vest": {
+  "community": "32",
+  "label": "State vesting of mineral rights without repugnancy to central mining legislation",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1201636::issue_0",
+   "1293816::issue_0",
+   "1515136::issue_0",
+   "4436830::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "state_vests_mineral_ownership",
+     [
+      "State",
+      "MineralDeposit"
+     ],
+     false
+    ],
+    [
+     "central_legislation_not_occupy_ownership_field",
+     [
+      "Union",
+      "MineralDeposit"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "State",
+      "MineralDeposit"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Union",
+      "MineralDeposit"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Union",
+      "MineralDeposit"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "State"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "state_vests_mineral_ownership",
+   "a2": "central_legislation_not_occupy_ownership_field",
+   "a3": "central_licences_survive",
+   "a4": "state_law_not_regulate_mining"
+  },
+  "iteration": 2,
+  "induced_from": 4,
+  "unstated_conditions": [
+   "central_licences_survive",
+   "state_law_not_regulate_mining"
+  ]
+ },
+ "p32_r2_p32_agrarian_reform": {
+  "community": "32",
+  "label": "State land\u2011ceiling and surplus\u2011land acquisition schemes as valid agrarian\u2011reform measures",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1500251::issue_4",
+   "1878241::issue_1",
+   "913722::issue_1",
+   "919121::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "law_dominant_purpose_agrarian_reform",
+     [
+      "StateLegislature"
+     ],
+     false
+    ],
+    [
+     "characterised_as_debt_of_agriculturists",
+     [
+      "StateLegislature"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "law_dominant_purpose_agrarian_reform",
+     [
+      "StateLegislature"
+     ],
+     false
+    ],
+    [
+     "ceiling_acquisition_incidental",
+     [
+      "StateLegislature"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "StateLegislature"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "StateLegislature"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "StateLegislature"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "StateLegislature"
+       ]
+      },
+      {
+       "atom": "a5",
+       "vars": [
+        "StateLegislature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a6",
+       "vars": [
+        "StateLegislature"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "law_dominant_purpose_agrarian_reform",
+   "a2": "ceiling_acquisition_incidental",
+   "a3": "acquisition_supported_by_concurrent_power",
+   "a4": "characterised_as_tax_on_land",
+   "a5": "characterised_as_debt_of_agriculturists",
+   "a6": "solely_revenue_raising_measure"
+  },
+  "iteration": 2,
+  "induced_from": 10,
+  "unstated_conditions": [
+   "acquisition_supported_by_concurrent_power",
+   "ceiling_acquisition_incidental",
+   "characterised_as_tax_on_land",
+   "neg_solely_revenue_raising_measure"
+  ]
+ },
+ "p32_r2_p32_mineral_reservation": {
+  "community": "32",
+  "label": "State reservation of mineral\u2011bearing land for public\u2011sector exploitation without violating Union mining legislation",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "620816::issue_0",
+   "6263106::issue_0",
+   "656488::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "state_owns_mineral_land",
+     [
+      "StateGov",
+      "MineralLand"
+     ],
+     false
+    ],
+    [
+     "no_conflict_with_union_provision",
+     [
+      "StateGov",
+      "MineralLand"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "StateGov",
+      "MineralLand"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "StateGov",
+      "MineralLand"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "StateGov",
+      "MineralLand"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "StateGov",
+      "MineralLand"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "state_owns_mineral_land",
+   "a2": "reservation_for_public_exploitation",
+   "a3": "union_legislation_not_divest_state_ownership",
+   "a4": "no_conflict_with_union_provision"
+  },
+  "iteration": 2,
+  "induced_from": 4,
+  "unstated_conditions": [
+   "reservation_for_public_exploitation",
+   "union_legislation_not_divest_state_ownership"
+  ]
+ },
+ "p32_r2_p32_central_mining_reg": {
+  "community": "32",
+  "label": "Union competence to regulate mines and mineral development (including amendment of rules) without acquisition of State property",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1690233::issue_2",
+   "603736::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "pertains_to_mine_regulation",
+     [
+      "Parliament",
+      "MiningRule"
+     ],
+     false
+    ],
+    [
+     "no_acquisition_justification",
+     [
+      "Parliament",
+      "MiningRule"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Parliament",
+      "MiningRule"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Parliament",
+      "MiningRule"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "pertains_to_mine_regulation",
+   "a2": "no_acquisition_justification"
+  },
+  "iteration": 2,
+  "induced_from": 2,
+  "unstated_conditions": []
+ },
+ "p32_r2_p32_land_tenure_reform": {
+  "community": "32",
+  "label": "State reforms limiting land\u2011owner holdings and altering landlord\u2011tenant relations within competence",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1764620::issue_0",
+   "1802623::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "legislation_targets_land_holdings_tenure_or_landlord_tenant",
+     [
+      "StateLegislature",
+      "LandOwner"
+     ],
+     false
+    ],
+    [
+     "law_attempts_agricultural_income_regulation_without_land_tenure_power",
+     [
+      "StateLegislature"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "StateLegislature",
+      "LandOwner"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "StateLegislature"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "StateLegislature"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "legislation_targets_land_holdings_tenure_or_landlord_tenant",
+   "a2": "measures_aimed_at_cultivation_resettlement_or_tenancy_improvement",
+   "a3": "law_attempts_agricultural_income_regulation_without_land_tenure_power"
+  },
+  "iteration": 2,
+  "induced_from": 3,
+  "unstated_conditions": [
+   "measures_aimed_at_cultivation_resettlement_or_tenancy_improvement"
+  ]
+ },
+ "p34_r2_p34_f5": {
+  "community": "34",
+  "label": "Civil\u2011court jurisdiction retained despite a statutory exclusion; CPC\u202f\u00a79 overrides the exclusion when the relief sought is not within the barred class",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "128921130::issue_2",
+   "168358062::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "statutory_provision_excludes_jurisdiction",
+     [
+      "StatutoryProvision"
+     ],
+     false
+    ],
+    [
+     "cpc_section_preserves_jurisdiction",
+     [
+      "CPCSection"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a1",
+       "vars": [
+        "StatutoryProvision"
+       ]
+      },
+      {
+       "atom": "a2",
+       "vars": [
+        "StatutoryProvision"
+       ]
+      }
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "CPCSection"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "ReliefSought"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "statutory_provision_excludes_jurisdiction",
+   "a2": "statutory_provision_excludes_jurisdiction",
+   "a3": "cpc_section_preserves_jurisdiction",
+   "a4": "relief_not_barred_by_statute"
+  },
+  "iteration": 2,
+  "induced_from": 6,
+  "unstated_conditions": [
+   "relief_not_barred_by_statute"
+  ]
+ },
+ "p34_r2_p34_f6": {
+  "community": "34",
+  "label": "Res\u202fjudicata cannot be decided at the plaint\u2011rejection stage when its application requires factual inquiry; Order\u202fVII\u202fRule\u202f11(d) limits the inquiry to the plaint\u2019s averments alone",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "62758350::issue_0",
+   "77558937::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "res_judicata_claim",
+     [
+      "ResJudiataClaim"
+     ],
+     false
+    ],
+    [
+     "order7_rule11d_limits_to_plaint",
+     [
+      "PlaintAverments"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "ResJudiataClaim"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "PriorSuit"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "PlaintAverments"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "res_judicata_claim",
+   "a2": "requires_examination_of_prior_suit",
+   "a3": "order7_rule11d_limits_to_plaint"
+  },
+  "iteration": 2,
+  "induced_from": 3,
+  "unstated_conditions": [
+   "requires_examination_of_prior_suit"
+  ]
+ },
+ "p35_r2_mort_tenancy_deed_auth": {
+  "community": "35",
+  "label": "Tenancy created by a mortgagee in possession ends on redemption unless the mortgage deed expressly authorises continuation beyond redemption",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1166417::issue_1",
+   "1571096::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "lease_granted_by_mortgagee_in_possession",
+     [
+      "Mortgagee",
+      "Tenant",
+      "Lease"
+     ],
+     false
+    ],
+    [
+     "lease_not_authorised_by_mortgage_deed",
+     [
+      "MortgageDeed",
+      "Lease"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Mortgagee",
+      "Tenant",
+      "Lease"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "MortgageDeed",
+      "Lease"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "MortgageDeed",
+      "RedemptionEvent"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "lease_granted_by_mortgagee_in_possession",
+   "a2": "lease_not_authorised_by_mortgage_deed",
+   "a3": "mortgage_redemption_occurred"
+  },
+  "iteration": 2,
+  "induced_from": 3,
+  "unstated_conditions": [
+   "mortgage_redemption_occurred"
+  ]
+ },
+ "p36_r2_temp_admin_arr_1": {
+  "community": "36",
+  "label": "Temporary administrative arrangements for religious offices do not violate Articles 25/26 when they do not extinguish title or bar religious practice",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1262157::issue_4",
+   "537047::issue_1",
+   "537047::issue_2",
+   "537047::issue_3",
+   "1377776::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "temp_arrangement_created",
+     [
+      "creator",
+      "religious_officeholder"
+     ],
+     false
+    ],
+    [
+     "arrangement_limited_time_purpose",
+     [
+      "temporary_administrator",
+      "religious_officeholder"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "creator",
+      "religious_officeholder"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "temporary_administrator",
+      "religious_officeholder"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "religious_officeholder"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "religious_officeholder"
+     ]
+    },
+    {
+     "atom": "a5",
+     "vars": [
+      "court"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a6",
+       "vars": [
+        "record_id"
+       ]
+      },
+      {
+       "atom": "a7",
+       "vars": [
+        "record_id"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a8",
+       "vars": [
+        "order"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "temp_arrangement_created",
+   "a2": "arrangement_limited_time_purpose",
+   "a3": "arrangement_preserves_title",
+   "a4": "arrangement_no_religious_restriction",
+   "a5": "court_conclusion_no_violation",
+   "a6": "alternative_vacancy_provisional",
+   "a7": "alternative_suspension_temporary",
+   "a8": "order_extinguishes_title_or_transfers"
+  },
+  "iteration": 2,
+  "induced_from": 14,
+  "unstated_conditions": [
+   "alternative_vacancy_provisional",
+   "arrangement_no_religious_restriction",
+   "arrangement_preserves_title",
+   "court_conclusion_no_violation",
+   "neg_order_extinguishes_title_or_transfers"
+  ]
+ },
+ "p36_r2_sec_admin_reg_1": {
+  "community": "36",
+  "label": "Regulation of secular administration of religious trusts/property does not infringe Articles\u202f25/26 when it does not affect religious rites or beliefs",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1307370::issue_0",
+   "703666::issue_1",
+   "923604::issue_1",
+   "254621::issue_1",
+   "254621::issue_2",
+   "527065::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "court_finds_no_interference",
+     [
+      "Court",
+      "RegulatoryBody",
+      "Trust"
+     ],
+     false
+    ],
+    [
+     "regulation_of_jain_trust_investment",
+     [
+      "Record"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "statute_requires_secular_admin",
+     [
+      "Legislature",
+      "Trust"
+     ],
+     false
+    ],
+    [
+     "regulation_of_trust_property",
+     [
+      "Record"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "statute_requires_secular_admin",
+     [
+      "Legislature",
+      "Trust"
+     ],
+     false
+    ],
+    [
+     "agrarian_reform_regulation_of_denominational_land",
+     [
+      "Record"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "statute_requires_secular_admin",
+     [
+      "Legislature",
+      "Trust"
+     ],
+     false
+    ],
+    [
+     "supervisory_powers_over_religious_trusts",
+     [
+      "Record"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "statute_requires_secular_admin",
+     [
+      "Legislature",
+      "Trust"
+     ],
+     false
+    ],
+    [
+     "transfer_of_temple_management",
+     [
+      "Record"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Legislature",
+      "Trust"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "RegulatoryBody",
+      "Trust"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court",
+      "RegulatoryBody",
+      "Trust"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Court",
+      "RegulatoryBody"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a5_1",
+       "vars": [
+        "Record"
+       ]
+      },
+      {
+       "atom": "a5_2",
+       "vars": [
+        "Record"
+       ]
+      },
+      {
+       "atom": "a5_3",
+       "vars": [
+        "Record"
+       ]
+      },
+      {
+       "atom": "a5_4",
+       "vars": [
+        "Record"
+       ]
+      },
+      {
+       "atom": "a5_5",
+       "vars": [
+        "Record"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a6",
+       "vars": [
+        "RegulatoryBody",
+        "ReligiousContent"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "statute_requires_secular_admin",
+   "a2": "regulation_is_secular_control",
+   "a3": "court_finds_no_interference",
+   "a4": "regulation_constitutionally_valid",
+   "a5_1": "regulation_of_trust_property",
+   "a5_2": "regulation_of_jain_trust_investment",
+   "a5_3": "transfer_of_temple_management",
+   "a5_4": "supervisory_powers_over_religious_trusts",
+   "a5_5": "agrarian_reform_regulation_of_denominational_land",
+   "a6": "regulation_dictates_religious_content"
+  },
+  "iteration": 2,
+  "induced_from": 30,
+  "unstated_conditions": [
+   "court_finds_no_interference",
+   "neg_regulation_dictates_religious_content",
+   "regulation_constitutionally_valid",
+   "regulation_is_secular_control",
+   "statute_requires_secular_admin"
+  ]
+ },
+ "p36_r2_article27_levy_1": {
+  "community": "36",
+  "label": "Contributions/levies for secular administration of religious trusts do not breach Article\u202f27 prohibition on religious appropriation",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1430396::issue_5",
+   "1778510::issue_3"
+  ],
+  "clauses": [
+   [
+    [
+     "contribution_levy_imposed",
+     [
+      "Statute",
+      "ReligiousTrust"
+     ],
+     false
+    ],
+    [
+     "court_finds_no_link_to_denominaton",
+     [
+      "Levy",
+      "ReligionDenomination"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Statute",
+      "ReligiousTrust"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Levy",
+      "ReligiousTrust"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Levy",
+      "ReligionDenomination"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Levy"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "Record"
+       ]
+      },
+      {
+       "atom": "a6",
+       "vars": [
+        "Record"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a7",
+       "vars": [
+        "Levy"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "contribution_levy_imposed",
+   "a2": "purpose_secular_administration",
+   "a3": "court_finds_no_link_to_denominaton",
+   "a4": "conclusion_no_article27_violation",
+   "a5": "contribution_instance_public_trust_admin",
+   "a6": "contribution_instance_commissioner_admin",
+   "a7": "levy_intended_for_religious_promotion"
+  },
+  "iteration": 2,
+  "induced_from": 12,
+  "unstated_conditions": [
+   "conclusion_no_article27_violation",
+   "contribution_instance_public_trust_admin",
+   "neg_levy_intended_for_religious_promotion",
+   "purpose_secular_administration"
+  ]
+ },
+ "p37_r2_p37_aggressor_no_defence": {
+  "community": "37",
+  "label": "Aggressor cannot claim private\u2011defence of person or property",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1661290::issue_1",
+   "168010::issue_1",
+   "1690015::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "aggressor",
+     [
+      "Defendant"
+     ],
+     false
+    ],
+    [
+     "not_initial_aggressor",
+     [
+      "Defendant"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Defendant"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Defender",
+      "Land"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Defendant"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "Defendant"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "aggressor",
+   "a2": "defender_possession",
+   "a3": "defence_claim",
+   "a4": "not_initial_aggressor"
+  },
+  "iteration": 2,
+  "induced_from": 4,
+  "unstated_conditions": [
+   "defence_claim",
+   "defender_possession"
+  ]
+ },
+ "p37_r2_p37_defence_third_party": {
+  "community": "37",
+  "label": "Private defence of a third\u2011person (e.g., father) when a reasonable apprehension of danger to that person exists",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1620689::issue_0",
+   "1724851::issue_4",
+   "855583::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "protected_person_identity",
+     [
+      "ProtectedPerson"
+     ],
+     false
+    ],
+    [
+     "force_employed_in_response",
+     [
+      "Defender"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "ProtectedPerson"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Defender",
+      "ProtectedPerson"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Defender"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "Defender",
+        "ProtectedPerson"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "protected_person_identity",
+   "a2": "reasonable_apprehension_of_danger",
+   "a3": "force_employed_in_response",
+   "a4": "no_reasonable_apprehension_of_danger"
+  },
+  "iteration": 2,
+  "induced_from": 4,
+  "unstated_conditions": [
+   "neg_no_reasonable_apprehension_of_danger",
+   "reasonable_apprehension_of_danger"
+  ]
+ },
+ "p41_r2_writ_fact_det": {
+  "community": "41",
+  "label": "Writ Court Power to Determine Disputed Facts without Acting as Appellate Tribunal",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1141333::issue_1",
+   "373267::issue_4"
+  ],
+  "clauses": [
+   [
+    [
+     "writ_fact_issue",
+     [
+      "Court",
+      "FactIssue"
+     ],
+     false
+    ],
+    [
+     "court_not_appellate",
+     [
+      "Court"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Court",
+      "FactIssue"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Court",
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court",
+      "FactIssue"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Court"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "writ_fact_issue",
+   "a2": "writ_fact_principle",
+   "a3": "writ_fact_conclusion",
+   "a4": "court_not_appellate"
+  },
+  "iteration": 2,
+  "induced_from": 3,
+  "unstated_conditions": [
+   "writ_fact_principle"
+  ]
+ },
+ "p41_r2_stat_rev_factual": {
+  "community": "41",
+  "label": "Statutory Revisional Authority (Non\u2011Rent) May Examine Factual Findings but Not Re\u2011appraise De\u202fNovo",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1224932::issue_3",
+   "367798::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "revisional_authority_may_examine_facts",
+     [
+      "RevisionalAuthority",
+      "Statute",
+      "FactFinding"
+     ],
+     false
+    ],
+    [
+     "statutory_revisional_scope",
+     [
+      "RevisionalAuthority",
+      "Statute"
+     ],
+     false
+    ],
+    [
+     "revisional_authority_exercised_power_correctly",
+     [
+      "RevisionalAuthority",
+      "Statute"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "RevisionalAuthority",
+      "Statute",
+      "FactFinding"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "RevisionalAuthority",
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "RevisionalAuthority",
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "RevisionalAuthority"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "revisional_authority_may_examine_facts",
+   "a2": "statutory_revisional_scope",
+   "a3": "revisional_authority_exercised_power_correctly",
+   "a4": "authority_not_substitute_facts"
+  },
+  "iteration": 2,
+  "induced_from": 4,
+  "unstated_conditions": [
+   "authority_not_substitute_facts"
+  ]
+ },
+ "p43_r2_p43_f_b1": {
+  "community": "43",
+  "label": "State levy/cess on royalty is not a tax on land or mineral rights; such levy is invalid as a tax or fee",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1035057::issue_4",
+   "1035057::issue_5",
+   "1714839::issue_0",
+   "1714839::issue_1",
+   "1907642::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "principle_tax_must_be_direct_on_land",
+     [
+      "Court",
+      "State"
+     ],
+     false
+    ],
+    [
+     "no_direct_land_tax",
+     [
+      "State",
+      "Cess"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "State",
+      "Cess",
+      "Royalty"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "State",
+      "Cess",
+      "Royalty"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court",
+      "State"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Court",
+      "State",
+      "Cess"
+     ]
+    },
+    {
+     "op": "OR",
+     "args": [
+      {
+       "atom": "a5",
+       "vars": [
+        "State",
+        "Cess"
+       ]
+      },
+      {
+       "atom": "a6",
+       "vars": [
+        "State",
+        "Cess"
+       ]
+      }
+     ]
+    },
+    {
+     "atom": "a7",
+     "vars": [
+      "State",
+      "Cess"
+     ]
+    },
+    {
+     "atom": "a8",
+     "vars": [
+      "State",
+      "Cess"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "issue_royalty_cess_tax",
+   "a2": "levy_calculated_on_royalty",
+   "a3": "principle_tax_must_be_direct_on_land",
+   "a4": "conclusion_levy_invalid",
+   "a5": "lacks_service_relation",
+   "a6": "not_preserved_by_article277",
+   "a7": "no_direct_land_tax",
+   "a8": "no_service_relation"
+  },
+  "iteration": 2,
+  "induced_from": 6,
+  "unstated_conditions": [
+   "conclusion_levy_invalid",
+   "issue_royalty_cess_tax",
+   "levy_calculated_on_royalty",
+   "no_service_relation"
+  ]
+ },
+ "p45_r2_p45_f3": {
+  "community": "45",
+  "label": "Forest\u2011produce agreements are not contracts for sale of goods; they are not taxable as sales of goods",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "12663::issue_2",
+   "593401::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "statutory_definition_goods",
+     [
+      "Statute"
+     ],
+     false
+    ],
+    [
+     "agreement_fails_sale_of_goods_test",
+     [
+      "Agreement"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Agreement",
+      "Produce"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Agreement"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "agreement_granting_harvest_rights",
+   "a2": "statutory_definition_goods",
+   "a3": "court_conclusion_not_contract_for_sale",
+   "a4": "agreement_fails_sale_of_goods_test"
+  },
+  "iteration": 2,
+  "induced_from": 4,
+  "unstated_conditions": [
+   "agreement_granting_harvest_rights",
+   "court_conclusion_not_contract_for_sale"
+  ]
+ },
+ "p46_r2_int_interest_held_money": {
+  "community": "46",
+  "label": "Interest on purchase money held by court after a sale is set aside, distinguishing earned vs. non\u2011earned interest and equitable allocation",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "529217::issue_3",
+   "828882::issue_1"
+  ],
+  "clauses": [
+   [
+    [
+     "sale_set_aside",
+     [
+      "Court",
+      "Sale"
+     ],
+     false
+    ],
+    [
+     "purchase_money_remained_in_court",
+     [
+      "Purchaser",
+      "Court",
+      "Money"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Court",
+      "Sale"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Purchaser",
+      "Court",
+      "Money"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Purchaser",
+      "Court",
+      "Money",
+      "Interest"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "Purchaser",
+      "Court",
+      "Money",
+      "Interest"
+     ]
+    },
+    {
+     "atom": "a5",
+     "vars": [
+      "Court",
+      "Purchaser",
+      "Money",
+      "Interest"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "sale_set_aside",
+   "a2": "purchase_money_remained_in_court",
+   "a3": "interest_earned_while_held",
+   "a4": "interest_payable_for_non_earned_period",
+   "a5": "court_directs_repayment_with_interest"
+  },
+  "iteration": 2,
+  "induced_from": 5,
+  "unstated_conditions": [
+   "court_directs_repayment_with_interest",
+   "interest_earned_while_held",
+   "interest_payable_for_non_earned_period"
+  ]
+ },
+ "p47_r2_p47_no_specific_representation": {
+  "community": "47",
+  "label": "Absence of a specific, identifiable representation of a benefit defeats promissory estoppel against a public authority",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "116716678::issue_2",
+   "951807::issue_3",
+   "296937::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "specific_representation",
+     [
+      "Promisor",
+      "Promisee",
+      "Representation"
+     ],
+     false
+    ],
+    [
+     "no_specific_representation",
+     [
+      "Promisor",
+      "Promisee",
+      "Representation"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Promisor",
+      "Promisee",
+      "Representation"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Promisee",
+      "Reliance"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "Promisor",
+        "Promisee",
+        "Representation"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "specific_representation",
+   "a2": "induced_reliance",
+   "a3": "no_specific_representation"
+  },
+  "iteration": 2,
+  "induced_from": 3,
+  "unstated_conditions": [
+   "induced_reliance"
+  ]
+ },
+ "p47_r2_p47_authorized_representation_estoppel": {
+  "community": "47",
+  "label": "Promissory estoppel can bind a public authority when the representation is authorized and within its power, but cannot validate an ultra vires act or override legislative functions",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1902038::issue_6",
+   "1936933::issue_2"
+  ],
+  "clauses": [
+   [
+    [
+     "authorized_representation",
+     [
+      "PublicAuthority",
+      "PublicOfficer",
+      "Statement"
+     ],
+     false
+    ],
+    [
+     "representation_ultra_vires_v3",
+     [
+      "PublicAuthority",
+      "PublicOfficer",
+      "Statement"
+     ],
+     true
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "PublicAuthority",
+      "PublicOfficer",
+      "Statement"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "PrivateParty",
+      "Action"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "op": "OR",
+       "args": [
+        {
+         "atom": "a3",
+         "vars": [
+          "PublicAuthority",
+          "PublicOfficer",
+          "Statement"
+         ]
+        },
+        {
+         "atom": "a4",
+         "vars": [
+          "PublicAuthority",
+          "Statement"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "authorized_representation",
+   "a2": "detrimental_reliance",
+   "a3": "representation_ultra_vires_v3",
+   "a4": "representation_legislative_function"
+  },
+  "iteration": 2,
+  "induced_from": 4,
+  "unstated_conditions": [
+   "detrimental_reliance",
+   "neg_representation_legislative_function"
+  ]
+ },
+ "p31_r2_p31_f_knowledge_partii": {
+  "community": "31",
+  "label": "Knowledge of likely fatal injury without intention leads to culpable homicide not amounting to murder (IPC\u202f304\u202fPart\u202fII)",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "131010::issue_0",
+   "189893384::issue_0",
+   "273583::issue_1",
+   "52012574::issue_0",
+   "91681326::issue_1",
+   "138302173::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "caused_fatal_injury",
+     [
+      "Accused",
+      "Victim",
+      "Injury"
+     ],
+     false
+    ],
+    [
+     "court_finding_knowledge_of_fatal_risk",
+     [
+      "Accused",
+      "Victim"
+     ],
+     false
+    ],
+    [
+     "applied_legal_rule",
+     [
+      "LegalRule"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Accused",
+      "Victim",
+      "Injury"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Accused",
+      "Victim"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a3",
+       "vars": [
+        "Accused",
+        "Victim"
+       ]
+      }
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "LegalRule"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "caused_fatal_injury",
+   "a2": "court_finding_knowledge_of_fatal_risk",
+   "a3": "court_finding_intention_to_cause_death",
+   "a4": "applied_legal_rule"
+  },
+  "iteration": 2,
+  "repair": "full re-ask",
+  "induced_from": 4,
+  "unstated_conditions": [
+   "neg_court_finding_intention_to_cause_death"
+  ]
+ },
+ "p32_r2_p32_state_acquisition": {
+  "community": "32",
+  "label": "State acquisition of property (including fairs, estates, or cultural assets) within competence and without repugnancy",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "1253855::issue_0",
+   "1524072::issue_5",
+   "815666::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "state_law_dominant_purpose_field",
+     [
+      "State",
+      "Property"
+     ],
+     false
+    ],
+    [
+     "no_direct_conflict_irreconcilable",
+     [
+      "State",
+      "Property"
+     ],
+     false
+    ],
+    [
+     "central_law_not_exhaustive",
+     [
+      "CentralLaw",
+      "Property"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "State",
+      "Property"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "State",
+      "Property"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "State",
+      "Property"
+     ]
+    },
+    {
+     "atom": "a4",
+     "vars": [
+      "CentralLaw",
+      "Property"
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "state_law_dominant_purpose_field",
+   "a2": "acquisition_incidental_to_purpose",
+   "a3": "no_direct_conflict_irreconcilable",
+   "a4": "central_law_not_exhaustive"
+  },
+  "iteration": 2,
+  "repair": "full re-ask",
+  "induced_from": 4,
+  "unstated_conditions": [
+   "acquisition_incidental_to_purpose"
+  ]
+ },
+ "p42_r2_f1_no_offence_disclosed": {
+  "community": "42",
+  "label": "Quash where complaint, even if taken at face value, fails to disclose the essential ingredients of the charged offence (Bhajan\u202fLal\u2011category\u202f1)",
+  "readiness": "READY_FOR_BOOLEAN_LIFT",
+  "members": [
+   "103100::issue_1",
+   "118326933::issue_2",
+   "361176::issue_1",
+   "853800::issue_1",
+   "53801355::issue_3",
+   "68286503::issue_0",
+   "77738016::issue_0",
+   "31538746::issue_0"
+  ],
+  "clauses": [
+   [
+    [
+     "complaint_not_frivolous",
+     [
+      "Court"
+     ],
+     false
+    ],
+    [
+     "section_482_invoked",
+     [
+      "Court"
+     ],
+     false
+    ]
+   ]
+  ],
+  "ast": {
+   "op": "AND",
+   "args": [
+    {
+     "atom": "a1",
+     "vars": [
+      "Court",
+      "Statute"
+     ]
+    },
+    {
+     "atom": "a2",
+     "vars": [
+      "Court"
+     ]
+    },
+    {
+     "atom": "a3",
+     "vars": [
+      "Court"
+     ]
+    },
+    {
+     "op": "NOT",
+     "args": [
+      {
+       "atom": "a4",
+       "vars": [
+        "Court",
+        "Statute"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "atom_pred": {
+   "a1": "fails_to_disclose_offence",
+   "a2": "complaint_not_frivolous",
+   "a3": "section_482_invoked",
+   "a4": "discloses_offence"
+  },
+  "iteration": 2,
+  "repair": "full re-ask",
+  "induced_from": 4,
+  "unstated_conditions": [
+   "fails_to_disclose_offence",
+   "neg_discloses_offence"
+  ]
+ }
+}

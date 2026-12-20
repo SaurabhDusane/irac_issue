@@ -80,7 +80,11 @@ def certify(pid, x):
     lits = sorted({(p, tuple(v), n) for r in x["clauses"] for p, v, n in r})
     idx = {l: k for k, l in enumerate(lits)}
     min_cl = [frozenset(idx[(p, tuple(v), n)] for p, v, n in r) for r in x["clauses"]]
-    raw = [frozenset(idx[(x["atom_pred"][a], tuple(v), n)] for a, v, n in r) for r in P.dnf(x["ast"])]
+    # routes dropped at compile time (e.g. a literal with the wrong arity) are excluded and counted
+    raw_all = P.dnf(x["ast"])
+    raw = [frozenset(idx[(x["atom_pred"].get(a), tuple(v), n)] for a, v, n in r) for r in raw_all
+           if all((x["atom_pred"].get(a), tuple(v), n) in idx for a, v, n in r)]
+    dropped_routes = len(raw_all) - len(raw)
     f = lambda cl, val: any(all(val[k] for k in c) for c in cl)
     nvar = len(lits)
     if nvar <= 20:
@@ -117,6 +121,7 @@ def certify(pid, x):
             fact = dict(parts=parts, cost=(clauses_n, literals_n, max(len(parts), 1)))
     choice = "helper_factored" if fact and fact["cost"] < flat_cost else "flat"
     return dict(pattern=pid, literals_universe=nvar, equivalence_check=mode, valuations_checked=checked,
+                routes_dropped_at_compile=dropped_routes,
                 all_clauses_prime=prime, all_clauses_essential=essential,
                 original_cost=dict(zip(("clauses", "literals", "longest"),
                                        (len(raw), sum(map(len, raw)), max(map(len, raw))))),
