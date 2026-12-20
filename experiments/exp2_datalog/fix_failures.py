@@ -152,6 +152,49 @@ def main(out, model):
     allc = dict(comp); allc.update(new_comp)
     certs = [A.certify(pid, x)[0] for pid, x in repaired.items()]
 
+    # ---------------- 1b. REALISTIC targeted pass (IRAC + judgment opening only) for EVERY pattern incl. iteration 2
+    #      (the addons targeted pass ran before residual mining, so iteration-2 patterns never had one)
+    have_r = defaultdict(set)
+    for f in facts:
+        have_r[f["rid"]].add(("neg_" if f["value"] == "FALSE" else "") + f["pred"])
+    targets_r = defaultdict(set)
+    for pid, x in allc.items():
+        for rid, v in recs.items():
+            if v["community"] != x["community"]:
+                continue
+            for cl in x["clauses"]:
+                miss = {("neg_" if n else "") + p for p, _, n in cl} - have_r[rid]
+                if 1 <= len(miss) <= 2:
+                    targets_r[rid] |= {m.removeprefix("neg_") for m in miss if m.removeprefix("neg_") in reg}
+    def tpr(rid):
+        preds = sorted(targets_r[rid])
+        key = hashlib.md5(json.dumps(preds).encode()).hexdigest()[:8]
+        path = os.path.join(out, "facts_T2R", f"{P.pl_atom(rid)}_{key}.json")
+        spans = {k: v for k, v in recs[rid]["spans"].items() if k != "CONCLUSION"}
+        spans.update(A.judgment_spans(recs[rid]["doc"], "", False))
+        if os.path.exists(path):
+            return rid, spans, json.load(open(path))
+        r = {p: {"roles": reg[p]["roles"], "types": reg[p]["types"], "meaning": reg[p]["meaning"]} for p in preds}
+        block = f"RECORD {rid}\n" + "\n".join(f"  [{kk}] {vv}" for kk, vv in spans.items())
+        res = ask(model, A.TARGET_SYSTEM, f"CONDITIONS TO CHECK (registry irac_registry_v2; arguments after Case, IRAC):\n"
+                  f"{json.dumps(r)}\n\n{block[:30000]}\n\n" + P.PB_FORMAT.format(), 6000)
+        os.makedirs(os.path.dirname(path), exist_ok=True); json.dump(res, open(path, "w"), indent=1)
+        return rid, spans, res
+    with ThreadPoolExecutor(WORKERS) as ex:
+        routs = list(ex.map(tpr, sorted(r for r in targets_r if targets_r[r])))
+    vals_r = {(f["rid"], f["pred"]): f["value"] for f in facts}
+    added_r = 0
+    for rid, spans, res in routs:
+        for f in res.get("facts", []) if isinstance(res, dict) else []:
+            p = P.pl_atom(f.get("predicate"))
+            if p not in targets_r[rid] or len(f.get("args", [])) != len(reg[p]["roles"]) or f.get("value") not in ("TRUE", "FALSE") \
+                    or not P.quote_ok(spans, f.get("span_id"), f.get("quote")) or (rid, p) in vals_r:
+                continue
+            vals_r[(rid, p)] = f["value"]
+            facts.append(dict(rid=rid, pred=p, args=[P.pl_atom(a) for a in f["args"]], value=f["value"],
+                              span=f["span_id"], quote=f["quote"], kind=f.get("kind"), targeted_realistic=True)); added_r += 1
+    print(f"realistic targeted pass: {len(routs)} records, {added_r} facts added", flush=True)
+
     # ---------------- 2. FULL_RECORD view: targeted whole-judgment pass for every near-miss condition
     sys.path.insert(0, os.path.join(HERE, "..", "exp3_contrast"))
     from reground import bm25_top, chunks
@@ -204,6 +247,11 @@ def main(out, model):
             full.append(dict(rid=rid, pred=p, args=[P.pl_atom(a) for a in f["args"]], value=f["value"],
                              span=f["span_id"], quote=f["quote"], kind=f.get("kind"), targeted=True)); added += 1
 
+    # argument canonicalisation (same party named differently within one record)
+    from canon_args import canonicalise
+    facts, m1 = canonicalise(facts, reg); full, m2 = canonicalise(full, reg)
+    print(f"argument canonicalisation: {m1} realistic / {m2} full-record constant merges", flush=True)
+
     # ---------------- evaluate both views
     progs = {pid: A.flat_program(pid, x["clauses"]) for pid, x in allc.items()}
     mem_all = {(pid, r) for pid, x in allc.items() for r in x["members"]}
@@ -224,7 +272,7 @@ def main(out, model):
                     member_pair_recall=len(got & mem_all) / max(1, len(mem_all)),
                     precision_vs_members=len(got & mem_all) / max(1, len(got)), unexpected_matches=len(got - mem_all),
                     minimal_library=dict(rules=lib[0], clauses=lib[1], literals=lib[2]), per_community=rows)
-    res = dict(model=model, patterns=len(allc), repaired_patterns=list(repaired), repaired_certified_optimal=
+    res = dict(model=model, patterns=len(allc), realistic_targeted_facts_added=added_r, repaired_patterns=list(repaired), repaired_certified_optimal=
                sum(c["all_clauses_prime"] and c["all_clauses_essential"] for c in certs), schema_conflicts=conflicts,
                targeted_records_full=len(targets), targeted_facts_added=added, targeted_conflicts=conflicts_t,
                REALISTIC=view(facts, "v_real"), FULL_RECORD=view(full, "v_full"))
