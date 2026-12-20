@@ -51,3 +51,25 @@ facts match very little on val (3–9 matches).
    Prompts 1–2 with Sonnet on the 12 new communities (the pilot shows Sonnet's patterns transfer far better).
 2. Registry consolidation for gpt-oss runs: merge near-duplicate predicates across communities before Pass B
    (the synonym step merged only 10 of 239).
+
+## Update: realistic targeted pass + argument canonicalisation (Sol job 4698925)
+
+Diagnosis before this run: predicate duplication was minor (8 factless rule predicates had a near-duplicate
+with facts); 210 member records missed a rule by 1–2 conditions, and the 73 iteration-2 patterns had never
+had a realistic targeted pass. New in `fix_failures.py`: a realistic targeted pass (IRAC + judgment opening)
+for every pattern's near-miss conditions (**73 facts added**), and `canon_args.py` (same party named two ways
+within one record → one constant). Stage 2 now runs cleanly: 48/48 patterns certified optimal.
+
+| library | view | coverage before → after | precision vs members before → after | rules / literals after |
+|---|---|---|---|---|
+| certified | REALISTIC | 6.6% → **11.5%** | 80.0% → 72.1% | 29 / 146 |
+| induced + negatives | REALISTIC | 21.9% → **24.7%** | 92.8% → 85.4% | 51 / 135 |
+| induced + negatives | FULL_RECORD | 37.3% → 38.4% | 65.2% → 64.4% | 56 / 142 |
+
+Every community now has an induced rule in the realistic view except 44. Leave-one-case-out: 65.3% precision,
+25.5% recall (was 70.1 / 22.5). Held-out val is essentially unchanged (induced + guarded targeted: 57% / 21%),
+still judged by gpt-oss.
+
+**Reading:** a moderate gain, bought with some precision, as expected. The remaining gap to Sonnet
+(e.g. community 44: 0% vs 81%) is in the patterns gpt-oss writes, not in fact plumbing; the Sonnet rerun
+after the Jan 1 budget reset remains the main lever.

@@ -1,14 +1,14 @@
-% p31_f_single_blow_intent  unstated (not required): force_target, inferred_intent_knowledge
+% p31_f_single_blow_intent  unstated (not required): force_target, weapon_type
 matches_irac(Case, IRAC, p31_f_single_blow_intent) :-
-    weapon_type(Case, IRAC, Weapon),
-    neg_sudden_fight_exception(Case, IRAC, CaseContext).
+    neg_sudden_fight_exception(Case, IRAC, CaseContext),
+    inferred_intent_knowledge(Case, IRAC, Accused, Victim).
 % p31_f_sudden_fight_exception  unstated (not required): neg_premeditation_proven, no_undue_advantage_or_cruelty
 matches_irac(Case, IRAC, p31_f_sudden_fight_exception) :-
     sudden_fight_without_premeditation(Case, IRAC, Accused, Victim),
-    court_finding_knowledge_of_fatal_risk(Case, IRAC, Accused, Victim).
+    court_finding_intention_to_cause_death(Case, IRAC, Accused, Victim).
 matches_irac(Case, IRAC, p31_f_sudden_fight_exception) :-
     sudden_fight_without_premeditation(Case, IRAC, Accused, Victim),
-    court_finding_intention_to_cause_death(Case, IRAC, Accused, Victim).
+    court_finding_knowledge_of_fatal_risk(Case, IRAC, Accused, Victim).
 % p31_f_intent_injury_sufficient_murder  unstated (not required): intentional_injury
 matches_irac(Case, IRAC, p31_f_intent_injury_sufficient_murder) :-
     injury_sufficient_to_cause_death(Case, IRAC, Injury),
@@ -42,10 +42,10 @@ matches_irac(Case, IRAC, p33_f5) :-
 matches_irac(Case, IRAC, p34_f1) :-
     plaint_averments_limitation_dates(Case, IRAC, Plaintiff),
     annexed_document_content(Case, IRAC, Document).
-% p34_f2  unstated (not required): neg_reliance_on_defendant_statement
+% p34_f2  unstated (not required): neg_reliance_on_defendant_statement, plaint_averments_disclose_statutory_bar
 matches_irac(Case, IRAC, p34_f2) :-
-    plaint_averments_disclose_statutory_bar(Case, IRAC, Plaintiff),
-    no_cause_of_action_disclosed(Case, IRAC, Plaintiff).
+    no_cause_of_action_disclosed(Case, IRAC, Plaintiff),
+    neg_reliance_on_defendant_statement(Case, IRAC, Defendant).
 matches_irac(Case, IRAC, p34_f2) :-
     plaint_averments_disclose_statutory_bar(Case, IRAC, Plaintiff),
     statutory_provision_identified(Case, IRAC, StatutoryProvision).
@@ -142,14 +142,14 @@ matches_irac(Case, IRAC, p40_fam02) :-
 matches_irac(Case, IRAC, p40_fam03) :-
     non_disclosure_other_accommodation(Case, IRAC, Landlord),
     parties_addressed_accommodation_suitability(Case, IRAC, Landlord, Tenant).
-% p41_ep15_5  unstated (not required): express_grant_examine_legality_or_propriety, limitation_not_full_appeal, material_subsequent_evidence_admitted, neg_no_substitution_when_supported, scope_review_factual_findings, statute_section
-matches_irac(Case, IRAC, p41_ep15_5) :-
-    statute_section(Case, IRAC, Statute),
-    neg_no_substitution_when_supported(Case, IRAC, Court, Finding, Evidence).
+% p41_ep15_5  unstated (not required): express_grant_examine_legality_or_propriety, finding_perverse_or_unsupported, limitation_not_full_appeal, neg_no_substitution_when_supported, scope_review_factual_findings, statute_section
 matches_irac(Case, IRAC, p41_ep15_5) :-
     express_grant_examine_legality_or_propriety(Case, IRAC, Court),
     infirmity_of_finding_in_law(Case, IRAC, Infirmity).
-% p41_ka50  unstated (not required): finding_perverse_or_unsupported, neg_no_de_novo_rehearing, revision_grant_examine
+matches_irac(Case, IRAC, p41_ep15_5) :-
+    statute_section(Case, IRAC, Statute),
+    neg_no_substitution_when_supported(Case, IRAC, Court, Finding, Evidence).
+% p41_ka50  unstated (not required): neg_no_de_novo_rehearing, revision_grant_examine, revision_not_full_appeal
 matches_irac(Case, IRAC, p41_ka50) :-
     statute_section(Case, IRAC, Statute),
     neg_no_de_novo_rehearing(Case, IRAC, Restriction).
@@ -175,28 +175,28 @@ matches_irac(Case, IRAC, p43_f_a1) :-
 matches_irac(Case, IRAC, p44_fa1) :-
     finding_left_undisturbed(Case, IRAC, Conclusion),
     neg_perverse_finding(Case, IRAC, Finding).
-% p45_f1  unstated (not required): contract_made_after_cutoff, estate_vested_in_state, neg_express_saving_clause_present
+% p45_f1  unstated (not required): contract_made_before_cutoff_not_saved, estate_vested_in_state, neg_express_saving_clause_present
 matches_irac(Case, IRAC, p45_f1) :-
     vests_proprietary_rights(Case, IRAC, Statute),
     prevest_contract_claim(Case, IRAC, Contract, Right, Estate).
-% p45_f2  unstated (not required): agreement_express_licence, grantee_no_exclusive_possession, neg_agreement_confers_easement_right, neg_statutory_provision_exclusive_possession
+% p45_f2  unstated (not required): agreement_express_licence, grantee_no_exclusive_possession, neg_agreement_confers_easement_right, right_to_enter_ancillary
 matches_irac(Case, IRAC, p45_f2) :-
     agreement_no_estate_interest(Case, IRAC, Agreement),
-    right_to_enter_ancillary(Case, IRAC, Agreement, Land).
-% p46_earnest_refund_interest  unstated (not required): deposited_earnest_money, interest_rate_specified
+    neg_statutory_provision_exclusive_possession(Case, IRAC, StatutoryProvision).
+% p46_earnest_refund_interest  unstated (not required): court_orders_repayment_with_interest, sale_not_confirmed
 matches_irac(Case, IRAC, p46_earnest_refund_interest) :-
-    sale_not_confirmed(Case, IRAC, Authority),
-    court_orders_repayment_with_interest(Case, IRAC, Court, Purchaser, Money).
-% p46_sale_setaside_restitution_interest  unstated (not required): blocked_money_earned_interest, court_decides_interest_payable, purchase_money_deposited, purchaser_possession, sale_set_aside
+    deposited_earnest_money(Case, IRAC, Purchaser, Money),
+    interest_rate_to_be_determined(Case, IRAC, Court, Money).
+matches_irac(Case, IRAC, p46_earnest_refund_interest) :-
+    deposited_earnest_money(Case, IRAC, Purchaser, Money),
+    interest_rate_specified(Case, IRAC, Court, Money).
+% p46_sale_setaside_restitution_interest  unstated (not required): blocked_money_earned_interest, blocked_money_no_interest, court_decides_interest_payable, purchase_money_deposited, sale_set_aside
 matches_irac(Case, IRAC, p46_sale_setaside_restitution_interest) :-
     purchaser_possession(Case, IRAC, Purchaser, Property),
-    blocked_money_earned_interest(Case, IRAC, Money).
+    court_decides_interest_payable(Case, IRAC, Court).
 matches_irac(Case, IRAC, p46_sale_setaside_restitution_interest) :-
     purchase_money_deposited(Case, IRAC, Purchaser, Money),
     purchaser_no_possession(Case, IRAC, Purchaser, Property).
-matches_irac(Case, IRAC, p46_sale_setaside_restitution_interest) :-
-    purchase_money_deposited(Case, IRAC, Purchaser, Money),
-    blocked_money_no_interest(Case, IRAC, Money).
 % p46_auction_purchaser_protection  unstated (not required): neg_protection_denied_due_to_decree_holder_or_name_lender, neg_purchaser_collusive, section_144_protection_applied
 matches_irac(Case, IRAC, p46_auction_purchaser_protection) :-
     purchaser_had_knowledge_of_pending_appeal(Case, IRAC, Purchaser),
@@ -234,7 +234,7 @@ matches_irac(Case, IRAC, p47_statutory_procedure_obstacle) :-
 matches_irac(Case, IRAC, p47_public_interest_evidence) :-
     representation_made(Case, IRAC, Promisor, Promisee),
     neg_no_concrete_public_interest_evidence(Case, IRAC, Promisor).
-% p31_r2_p31_f_common_intention_ch  unstated (not required): caused_fatal_injury, conviction_under_302, court_applied_section_34
+% p31_r2_p31_f_common_intention_ch  unstated (not required): caused_fatal_injury, conviction_under_304_part_i, court_applied_section_34
 matches_irac(Case, IRAC, p31_r2_p31_f_common_intention_ch) :-
     common_intention_participation(Case, IRAC, Accused, CoAccused),
     generic_conviction_homicide_or_murder(Case, IRAC, Accused, ConvictionCategory).
@@ -253,10 +253,10 @@ matches_irac(Case, IRAC, p32_r2_p32_agrarian_reform) :-
 matches_irac(Case, IRAC, p32_r2_p32_agrarian_reform) :-
     law_dominant_purpose_agrarian_reform(Case, IRAC, StateLegislature),
     ceiling_acquisition_incidental(Case, IRAC, StateLegislature).
-% p32_r2_p32_mineral_reservation  unstated (not required): reservation_for_public_exploitation, union_legislation_not_divest_state_ownership
+% p32_r2_p32_mineral_reservation  unstated (not required): no_conflict_with_union_provision, state_owns_mineral_land
 matches_irac(Case, IRAC, p32_r2_p32_mineral_reservation) :-
-    state_owns_mineral_land(Case, IRAC, StateGov, MineralLand),
-    no_conflict_with_union_provision(Case, IRAC, StateGov, MineralLand).
+    reservation_for_public_exploitation(Case, IRAC, StateGov, MineralLand),
+    union_legislation_not_divest_state_ownership(Case, IRAC, StateGov, MineralLand).
 % p32_r2_p32_central_mining_reg  unstated (not required): -
 matches_irac(Case, IRAC, p32_r2_p32_central_mining_reg) :-
     pertains_to_mine_regulation(Case, IRAC, Parliament, MiningRule),
@@ -269,22 +269,19 @@ matches_irac(Case, IRAC, p32_r2_p32_land_tenure_reform) :-
 matches_irac(Case, IRAC, p34_r2_p34_f5) :-
     statutory_provision_excludes_jurisdiction(Case, IRAC, StatutoryProvision),
     cpc_section_preserves_jurisdiction(Case, IRAC, CPCSection).
-% p34_r2_p34_f6  unstated (not required): requires_examination_of_prior_suit
+% p34_r2_p34_f6  unstated (not required): order7_rule11d_limits_to_plaint
 matches_irac(Case, IRAC, p34_r2_p34_f6) :-
     res_judicata_claim(Case, IRAC, ResJudiataClaim),
-    order7_rule11d_limits_to_plaint(Case, IRAC, PlaintAverments).
+    requires_examination_of_prior_suit(Case, IRAC, PriorSuit).
 % p35_r2_mort_tenancy_deed_auth  unstated (not required): mortgage_redemption_occurred
 matches_irac(Case, IRAC, p35_r2_mort_tenancy_deed_auth) :-
     lease_granted_by_mortgagee_in_possession(Case, IRAC, Mortgagee, Tenant, Lease),
     lease_not_authorised_by_mortgage_deed(Case, IRAC, MortgageDeed, Lease).
-% p36_r2_temp_admin_arr_1  unstated (not required): alternative_vacancy_provisional, arrangement_no_religious_restriction, arrangement_preserves_title, court_conclusion_no_violation, neg_order_extinguishes_title_or_transfers
+% p36_r2_temp_admin_arr_1  unstated (not required): alternative_suspension_temporary, arrangement_no_religious_restriction, arrangement_preserves_title, court_conclusion_no_violation, neg_order_extinguishes_title_or_transfers
 matches_irac(Case, IRAC, p36_r2_temp_admin_arr_1) :-
     temp_arrangement_created(Case, IRAC, Creator, Religious_officeholder),
     arrangement_limited_time_purpose(Case, IRAC, Temporary_administrator, Religious_officeholder).
 % p36_r2_sec_admin_reg_1  unstated (not required): court_finds_no_interference, neg_regulation_dictates_religious_content, regulation_constitutionally_valid, regulation_is_secular_control, statute_requires_secular_admin
-matches_irac(Case, IRAC, p36_r2_sec_admin_reg_1) :-
-    court_finds_no_interference(Case, IRAC, Court, RegulatoryBody, Trust),
-    regulation_of_jain_trust_investment(Case, IRAC, Record).
 matches_irac(Case, IRAC, p36_r2_sec_admin_reg_1) :-
     statute_requires_secular_admin(Case, IRAC, Legislature, Trust),
     regulation_of_trust_property(Case, IRAC, Record).
@@ -293,10 +290,13 @@ matches_irac(Case, IRAC, p36_r2_sec_admin_reg_1) :-
     agrarian_reform_regulation_of_denominational_land(Case, IRAC, Record).
 matches_irac(Case, IRAC, p36_r2_sec_admin_reg_1) :-
     statute_requires_secular_admin(Case, IRAC, Legislature, Trust),
-    supervisory_powers_over_religious_trusts(Case, IRAC, Record).
+    transfer_of_temple_management(Case, IRAC, Record).
 matches_irac(Case, IRAC, p36_r2_sec_admin_reg_1) :-
     statute_requires_secular_admin(Case, IRAC, Legislature, Trust),
-    transfer_of_temple_management(Case, IRAC, Record).
+    supervisory_powers_over_religious_trusts(Case, IRAC, Record).
+matches_irac(Case, IRAC, p36_r2_sec_admin_reg_1) :-
+    court_finds_no_interference(Case, IRAC, Court, RegulatoryBody, Trust),
+    regulation_of_jain_trust_investment(Case, IRAC, Record).
 % p36_r2_article27_levy_1  unstated (not required): conclusion_no_article27_violation, contribution_instance_public_trust_admin, neg_levy_intended_for_religious_promotion, purpose_secular_administration
 matches_irac(Case, IRAC, p36_r2_article27_levy_1) :-
     contribution_levy_imposed(Case, IRAC, Statute, ReligiousTrust),
@@ -305,23 +305,22 @@ matches_irac(Case, IRAC, p36_r2_article27_levy_1) :-
 matches_irac(Case, IRAC, p37_r2_p37_aggressor_no_defence) :-
     aggressor(Case, IRAC, Defendant),
     neg_not_initial_aggressor(Case, IRAC, Defendant).
-% p37_r2_p37_defence_third_party  unstated (not required): neg_no_reasonable_apprehension_of_danger, reasonable_apprehension_of_danger
+% p37_r2_p37_defence_third_party  unstated (not required): force_employed_in_response, reasonable_apprehension_of_danger
 matches_irac(Case, IRAC, p37_r2_p37_defence_third_party) :-
     protected_person_identity(Case, IRAC, ProtectedPerson),
-    force_employed_in_response(Case, IRAC, Defender).
-% p41_r2_writ_fact_det  unstated (not required): writ_fact_principle
+    neg_no_reasonable_apprehension_of_danger(Case, IRAC, Defender, ProtectedPerson).
+% p41_r2_writ_fact_det  unstated (not required): court_not_appellate
 matches_irac(Case, IRAC, p41_r2_writ_fact_det) :-
     writ_fact_issue(Case, IRAC, Court, FactIssue),
-    court_not_appellate(Case, IRAC, Court).
-% p41_r2_stat_rev_factual  unstated (not required): authority_not_substitute_facts
+    writ_fact_principle(Case, IRAC, Court, Statute).
+% p41_r2_stat_rev_factual  unstated (not required): revisional_authority_may_examine_facts, statutory_revisional_scope
 matches_irac(Case, IRAC, p41_r2_stat_rev_factual) :-
-    revisional_authority_may_examine_facts(Case, IRAC, RevisionalAuthority, Statute, FactFinding),
-    statutory_revisional_scope(Case, IRAC, RevisionalAuthority, Statute),
-    revisional_authority_exercised_power_correctly(Case, IRAC, RevisionalAuthority, Statute).
-% p43_r2_p43_f_b1  unstated (not required): conclusion_levy_invalid, issue_royalty_cess_tax, levy_calculated_on_royalty, no_service_relation
+    revisional_authority_exercised_power_correctly(Case, IRAC, RevisionalAuthority, Statute),
+    authority_not_substitute_facts(Case, IRAC, RevisionalAuthority).
+% p43_r2_p43_f_b1  unstated (not required): conclusion_levy_invalid, levy_calculated_on_royalty, no_direct_land_tax, no_service_relation
 matches_irac(Case, IRAC, p43_r2_p43_f_b1) :-
-    principle_tax_must_be_direct_on_land(Case, IRAC, Court, State),
-    no_direct_land_tax(Case, IRAC, State, Cess).
+    issue_royalty_cess_tax(Case, IRAC, State, Cess, Royalty),
+    principle_tax_must_be_direct_on_land(Case, IRAC, Court, State).
 % p45_r2_p45_f3  unstated (not required): agreement_granting_harvest_rights, court_conclusion_not_contract_for_sale
 matches_irac(Case, IRAC, p45_r2_p45_f3) :-
     statutory_definition_goods(Case, IRAC, Statute),
@@ -348,7 +347,7 @@ matches_irac(Case, IRAC, p32_r2_p32_state_acquisition) :-
     state_law_dominant_purpose_field(Case, IRAC, State, Property),
     no_direct_conflict_irreconcilable(Case, IRAC, State, Property),
     central_law_not_exhaustive(Case, IRAC, CentralLaw, Property).
-% p42_r2_f1_no_offence_disclosed  unstated (not required): fails_to_disclose_offence, neg_discloses_offence
+% p42_r2_f1_no_offence_disclosed  unstated (not required): neg_discloses_offence, section_482_invoked
 matches_irac(Case, IRAC, p42_r2_f1_no_offence_disclosed) :-
-    complaint_not_frivolous(Case, IRAC, Court),
-    section_482_invoked(Case, IRAC, Court).
+    fails_to_disclose_offence(Case, IRAC, Court, Statute),
+    complaint_not_frivolous(Case, IRAC, Court).

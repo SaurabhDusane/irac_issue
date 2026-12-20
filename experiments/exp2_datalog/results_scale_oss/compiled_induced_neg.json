@@ -12,18 +12,19 @@
   "clauses": [
    [
     [
-     "weapon_type",
-     [
-      "Weapon"
-     ],
-     false
-    ],
-    [
      "sudden_fight_exception",
      [
       "CaseContext"
      ],
      true
+    ],
+    [
+     "inferred_intent_knowledge",
+     [
+      "Accused",
+      "Victim"
+     ],
+     false
     ]
    ]
   ],
@@ -71,7 +72,7 @@
   "induced_from": 4,
   "unstated_conditions": [
    "force_target",
-   "inferred_intent_knowledge"
+   "weapon_type"
   ]
  },
  "p31_f_sudden_fight_exception": {
@@ -98,7 +99,7 @@
      false
     ],
     [
-     "court_finding_knowledge_of_fatal_risk",
+     "court_finding_intention_to_cause_death",
      [
       "Accused",
       "Victim"
@@ -116,7 +117,7 @@
      false
     ],
     [
-     "court_finding_intention_to_cause_death",
+     "court_finding_knowledge_of_fatal_risk",
      [
       "Accused",
       "Victim"
@@ -821,18 +822,18 @@
   "clauses": [
    [
     [
-     "plaint_averments_disclose_statutory_bar",
+     "no_cause_of_action_disclosed",
      [
       "Plaintiff"
      ],
      false
     ],
     [
-     "no_cause_of_action_disclosed",
+     "reliance_on_defendant_statement",
      [
-      "Plaintiff"
+      "Defendant"
      ],
-     false
+     true
     ]
    ],
    [
@@ -899,7 +900,8 @@
   },
   "induced_from": 6,
   "unstated_conditions": [
-   "neg_reliance_on_defendant_statement"
+   "neg_reliance_on_defendant_statement",
+   "plaint_averments_disclose_statutory_bar"
   ]
  },
  "p34_f4": {
@@ -2634,6 +2636,22 @@
   "clauses": [
    [
     [
+     "express_grant_examine_legality_or_propriety",
+     [
+      "Court"
+     ],
+     false
+    ],
+    [
+     "infirmity_of_finding_in_law",
+     [
+      "Infirmity"
+     ],
+     false
+    ]
+   ],
+   [
+    [
      "statute_section",
      [
       "Statute"
@@ -2648,22 +2666,6 @@
       "Evidence"
      ],
      true
-    ]
-   ],
-   [
-    [
-     "express_grant_examine_legality_or_propriety",
-     [
-      "Court"
-     ],
-     false
-    ],
-    [
-     "infirmity_of_finding_in_law",
-     [
-      "Infirmity"
-     ],
-     false
     ]
    ]
   ],
@@ -2751,8 +2753,8 @@
   "induced_from": 30,
   "unstated_conditions": [
    "express_grant_examine_legality_or_propriety",
+   "finding_perverse_or_unsupported",
    "limitation_not_full_appeal",
-   "material_subsequent_evidence_admitted",
    "neg_no_substitution_when_supported",
    "scope_review_factual_findings",
    "statute_section"
@@ -2886,9 +2888,9 @@
   },
   "induced_from": 16,
   "unstated_conditions": [
-   "finding_perverse_or_unsupported",
    "neg_no_de_novo_rehearing",
-   "revision_grant_examine"
+   "revision_grant_examine",
+   "revision_not_full_appeal"
   ]
  },
  "p42_delay_harassment_civil_parallel": {
@@ -3354,7 +3356,7 @@
   },
   "induced_from": 10,
   "unstated_conditions": [
-   "contract_made_after_cutoff",
+   "contract_made_before_cutoff_not_saved",
    "estate_vested_in_state",
    "neg_express_saving_clause_present"
   ]
@@ -3378,12 +3380,11 @@
      false
     ],
     [
-     "right_to_enter_ancillary",
+     "statutory_provision_exclusive_possession",
      [
-      "Agreement",
-      "Land"
+      "StatutoryProvision"
      ],
-     false
+     true
     ]
    ]
   ],
@@ -3454,7 +3455,7 @@
    "agreement_express_licence",
    "grantee_no_exclusive_possession",
    "neg_agreement_confers_easement_right",
-   "neg_statutory_provision_exclusive_possession"
+   "right_to_enter_ancillary"
   ]
  },
  "p46_earnest_refund_interest": {
@@ -3469,17 +3470,35 @@
   "clauses": [
    [
     [
-     "sale_not_confirmed",
+     "deposited_earnest_money",
      [
-      "Authority"
+      "Purchaser",
+      "Money"
      ],
      false
     ],
     [
-     "court_orders_repayment_with_interest",
+     "interest_rate_to_be_determined",
      [
       "Court",
+      "Money"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "deposited_earnest_money",
+     [
       "Purchaser",
+      "Money"
+     ],
+     false
+    ],
+    [
+     "interest_rate_specified",
+     [
+      "Court",
       "Money"
      ],
      false
@@ -3540,8 +3559,8 @@
   },
   "induced_from": 8,
   "unstated_conditions": [
-   "deposited_earnest_money",
-   "interest_rate_specified"
+   "court_orders_repayment_with_interest",
+   "sale_not_confirmed"
   ]
  },
  "p46_sale_setaside_restitution_interest": {
@@ -3565,9 +3584,9 @@
      false
     ],
     [
-     "blocked_money_earned_interest",
+     "court_decides_interest_payable",
      [
-      "Money"
+      "Court"
      ],
      false
     ]
@@ -3586,23 +3605,6 @@
      [
       "Purchaser",
       "Property"
-     ],
-     false
-    ]
-   ],
-   [
-    [
-     "purchase_money_deposited",
-     [
-      "Purchaser",
-      "Money"
-     ],
-     false
-    ],
-    [
-     "blocked_money_no_interest",
-     [
-      "Money"
      ],
      false
     ]
@@ -3681,9 +3683,9 @@
   "induced_from": 20,
   "unstated_conditions": [
    "blocked_money_earned_interest",
+   "blocked_money_no_interest",
    "court_decides_interest_payable",
    "purchase_money_deposited",
-   "purchaser_possession",
    "sale_set_aside"
   ]
  },
@@ -4409,7 +4411,7 @@
   "induced_from": 15,
   "unstated_conditions": [
    "caused_fatal_injury",
-   "conviction_under_302",
+   "conviction_under_304_part_i",
    "court_applied_section_34"
   ]
  },
@@ -4709,7 +4711,7 @@
   "clauses": [
    [
     [
-     "state_owns_mineral_land",
+     "reservation_for_public_exploitation",
      [
       "StateGov",
       "MineralLand"
@@ -4717,7 +4719,7 @@
      false
     ],
     [
-     "no_conflict_with_union_provision",
+     "union_legislation_not_divest_state_ownership",
      [
       "StateGov",
       "MineralLand"
@@ -4768,8 +4770,8 @@
   "iteration": 2,
   "induced_from": 4,
   "unstated_conditions": [
-   "reservation_for_public_exploitation",
-   "union_legislation_not_divest_state_ownership"
+   "no_conflict_with_union_provision",
+   "state_owns_mineral_land"
   ]
  },
  "p32_r2_p32_central_mining_reg": {
@@ -4984,9 +4986,9 @@
      false
     ],
     [
-     "order7_rule11d_limits_to_plaint",
+     "requires_examination_of_prior_suit",
      [
-      "PlaintAverments"
+      "PriorSuit"
      ],
      false
     ]
@@ -5023,7 +5025,7 @@
   "iteration": 2,
   "induced_from": 3,
   "unstated_conditions": [
-   "requires_examination_of_prior_suit"
+   "order7_rule11d_limits_to_plaint"
   ]
  },
  "p35_r2_mort_tenancy_deed_auth": {
@@ -5202,7 +5204,7 @@
   "iteration": 2,
   "induced_from": 14,
   "unstated_conditions": [
-   "alternative_vacancy_provisional",
+   "alternative_suspension_temporary",
    "arrangement_no_religious_restriction",
    "arrangement_preserves_title",
    "court_conclusion_no_violation",
@@ -5222,24 +5224,6 @@
    "527065::issue_1"
   ],
   "clauses": [
-   [
-    [
-     "court_finds_no_interference",
-     [
-      "Court",
-      "RegulatoryBody",
-      "Trust"
-     ],
-     false
-    ],
-    [
-     "regulation_of_jain_trust_investment",
-     [
-      "Record"
-     ],
-     false
-    ]
-   ],
    [
     [
      "statute_requires_secular_admin",
@@ -5284,7 +5268,7 @@
      false
     ],
     [
-     "supervisory_powers_over_religious_trusts",
+     "transfer_of_temple_management",
      [
       "Record"
      ],
@@ -5301,7 +5285,25 @@
      false
     ],
     [
-     "transfer_of_temple_management",
+     "supervisory_powers_over_religious_trusts",
+     [
+      "Record"
+     ],
+     false
+    ]
+   ],
+   [
+    [
+     "court_finds_no_interference",
+     [
+      "Court",
+      "RegulatoryBody",
+      "Trust"
+     ],
+     false
+    ],
+    [
+     "regulation_of_jain_trust_investment",
      [
       "Record"
      ],
@@ -5612,11 +5614,12 @@
      false
     ],
     [
-     "force_employed_in_response",
+     "no_reasonable_apprehension_of_danger",
      [
-      "Defender"
+      "Defender",
+      "ProtectedPerson"
      ],
-     false
+     true
     ]
    ]
   ],
@@ -5665,7 +5668,7 @@
   "iteration": 2,
   "induced_from": 4,
   "unstated_conditions": [
-   "neg_no_reasonable_apprehension_of_danger",
+   "force_employed_in_response",
    "reasonable_apprehension_of_danger"
   ]
  },
@@ -5688,9 +5691,10 @@
      false
     ],
     [
-     "court_not_appellate",
+     "writ_fact_principle",
      [
-      "Court"
+      "Court",
+      "Statute"
      ],
      false
     ]
@@ -5737,7 +5741,7 @@
   "iteration": 2,
   "induced_from": 3,
   "unstated_conditions": [
-   "writ_fact_principle"
+   "court_not_appellate"
   ]
  },
  "p41_r2_stat_rev_factual": {
@@ -5751,27 +5755,17 @@
   "clauses": [
    [
     [
-     "revisional_authority_may_examine_facts",
-     [
-      "RevisionalAuthority",
-      "Statute",
-      "FactFinding"
-     ],
-     false
-    ],
-    [
-     "statutory_revisional_scope",
-     [
-      "RevisionalAuthority",
-      "Statute"
-     ],
-     false
-    ],
-    [
      "revisional_authority_exercised_power_correctly",
      [
       "RevisionalAuthority",
       "Statute"
+     ],
+     false
+    ],
+    [
+     "authority_not_substitute_facts",
+     [
+      "RevisionalAuthority"
      ],
      false
     ]
@@ -5819,7 +5813,8 @@
   "iteration": 2,
   "induced_from": 4,
   "unstated_conditions": [
-   "authority_not_substitute_facts"
+   "revisional_authority_may_examine_facts",
+   "statutory_revisional_scope"
   ]
  },
  "p43_r2_p43_f_b1": {
@@ -5836,18 +5831,19 @@
   "clauses": [
    [
     [
-     "principle_tax_must_be_direct_on_land",
+     "issue_royalty_cess_tax",
      [
-      "Court",
-      "State"
+      "State",
+      "Cess",
+      "Royalty"
      ],
      false
     ],
     [
-     "no_direct_land_tax",
+     "principle_tax_must_be_direct_on_land",
      [
-      "State",
-      "Cess"
+      "Court",
+      "State"
      ],
      false
     ]
@@ -5936,8 +5932,8 @@
   "induced_from": 6,
   "unstated_conditions": [
    "conclusion_levy_invalid",
-   "issue_royalty_cess_tax",
    "levy_calculated_on_royalty",
+   "no_direct_land_tax",
    "no_service_relation"
   ]
  },
@@ -6455,14 +6451,15 @@
   "clauses": [
    [
     [
-     "complaint_not_frivolous",
+     "fails_to_disclose_offence",
      [
-      "Court"
+      "Court",
+      "Statute"
      ],
      false
     ],
     [
-     "section_482_invoked",
+     "complaint_not_frivolous",
      [
       "Court"
      ],
@@ -6516,8 +6513,8 @@
   "repair": "full re-ask",
   "induced_from": 4,
   "unstated_conditions": [
-   "fails_to_disclose_offence",
-   "neg_discloses_offence"
+   "neg_discloses_offence",
+   "section_482_invoked"
   ]
  }
 }
