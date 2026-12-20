@@ -79,7 +79,7 @@ def main(out, model):
     cards = {}
     for c in sorted({v["community"] for v in recs.values()}):
         path = os.path.join(out, f"r1_p1_{c}.json")
-        for f in (json.load(open(path)).get("families", []) if os.path.exists(path) else []):
+        for f in (P.resolve_p1(json.load(open(path)), recs, c).get("families", []) if os.path.exists(path) else []):
             cards[f"p{c}_r2_{P.pl_atom(f['family_id'])}"] = (c, f)
     repaired, conflicts = {}, []
     for pid, (c, f) in cards.items():

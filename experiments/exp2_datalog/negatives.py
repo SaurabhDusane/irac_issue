@@ -8,6 +8,7 @@ matching any of them unless the original (certified) clause already did.
 usage: python negatives.py <out_dir> [model] [per_community]
 """
 import hashlib, json, os, sys
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -49,7 +50,7 @@ def main(out, model, n):
     print(f"negatives: {len(N)}", dict(pd.Series([v['community'] for v in N.values()]).value_counts()), flush=True)
     open(os.path.join(nd, "docs.txt"), "w").write("\n".join(sorted({v["doc"] for v in N.values()})) + "\n")
     os.system(f"{sys.executable} {os.path.join(HERE, '..', 'exp3_contrast', 'fetch_judgments.py')} --docs {nd}/docs.txt > {nd}/fetch.log 2>&1")
-    cpreds = {}
+    cpreds = defaultdict(set)
     for x in comp.values():
         cpreds.setdefault(x["community"], set()).update(p for r in x["clauses"] for p, _, _ in r)
 
@@ -67,6 +68,7 @@ def main(out, model, n):
                   f"{block[:30000]}\n\n" + P.PB_FORMAT.format(), 6000)
         os.makedirs(os.path.dirname(path), exist_ok=True); json.dump(res, open(path, "w"), indent=1)
         return rid, spans, res
+    N = {r: v for r, v in N.items() if cpreds[v["community"]]}       # communities without rules need no negatives
     with ThreadPoolExecutor(WORKERS) as ex:
         outs = list(ex.map(pb, sorted(N)))
     facts = []

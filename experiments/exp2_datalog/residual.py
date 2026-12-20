@@ -74,6 +74,7 @@ def main(out, model):
         R1 = dict(ex.map(run_p1, comms))
     fams = []
     for c, res in R1.items():
+        res = P.resolve_p1(res, recs, c)
         for f in (res or {}).get("families", [])[:P.MAX_FAMILIES]:
             mem = [m for m in f.get("member_record_ids", []) if m in residual[c]]
             binds = [b for b in f.get("per_member_slot_bindings", []) if b.get("record_id") in recs]
