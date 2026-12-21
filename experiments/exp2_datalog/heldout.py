@@ -76,8 +76,9 @@ def main(out, model, judge):
         for r in x["clauses"]:
             for p, _, _ in r:
                 cpreds[x["community"]].add(p)
+    SC = P.CH.scoped_preds(comp, list(V), {r: v["community"] for r, v in V.items()})
     def pb(rid):
-        preds = sorted(cpreds[V[rid]["community"]])
+        preds = SC[rid]
         key = hashlib.md5(json.dumps(preds).encode()).hexdigest()[:8]
         path = os.path.join(hd, "facts", f"{P.pl_atom(rid)}_{key}.json")
         spans = {k: v for k, v in V[rid]["spans"].items() if k != "CONCLUSION"}

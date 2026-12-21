@@ -54,8 +54,9 @@ def main(out, model, n):
     for x in comp.values():
         cpreds.setdefault(x["community"], set()).update(p for r in x["clauses"] for p, _, _ in r)
 
+    SC = P.CH.scoped_preds(comp, list(N), {r: v["community"] for r, v in N.items()})
     def pb(rid):
-        preds = sorted(cpreds[N[rid]["community"]])
+        preds = SC[rid]
         key = hashlib.md5(json.dumps(preds).encode()).hexdigest()[:8]
         path = os.path.join(nd, "facts", f"{P.pl_atom(rid)}_{key}.json")
         spans = {k: v for k, v in N[rid]["spans"].items() if k != "CONCLUSION"}

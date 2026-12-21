@@ -123,8 +123,9 @@ def main(out, model):
         for r in x["clauses"]:
             for p, _, _ in r:
                 comm_new[x["community"]].add(p)
+    SC = P.CH.scoped_preds(repaired, list(recs), {r: v["community"] for r, v in recs.items()})
     def pb(rid):
-        preds = sorted(comm_new[recs[rid]["community"]])
+        preds = SC[rid]
         key = hashlib.md5(json.dumps(preds).encode()).hexdigest()[:8]
         path = os.path.join(out, "facts_R2", f"{P.pl_atom(rid)}_{key}.json")
         spans = dict(recs[rid]["spans"]); spans.update(A.judgment_spans(recs[rid]["doc"], "", False))
@@ -136,7 +137,7 @@ def main(out, model):
                   f"{block[:30000]}\n\n" + P.PB_FORMAT.format(), 6000)
         os.makedirs(os.path.dirname(path), exist_ok=True); json.dump(res, open(path, "w"), indent=1)
         return rid, spans, res
-    todo = [rid for rid, v in recs.items() if comm_new.get(v["community"])]
+    todo = [rid for rid in recs if SC.get(rid)]
     with ThreadPoolExecutor(WORKERS) as ex:
         outs = list(ex.map(pb, todo))
     have = {(f["rid"], f["pred"], f["value"]) for f in facts}
@@ -158,9 +159,10 @@ def main(out, model):
     for f in facts:
         have_r[f["rid"]].add(("neg_" if f["value"] == "FALSE" else "") + f["pred"])
     targets_r = defaultdict(set)
+    scope = {r: set(ps) for r, ps in P.CH.scoped_patterns(allc, list(recs), {r: v["community"] for r, v in recs.items()}).items()}
     for pid, x in allc.items():
         for rid, v in recs.items():
-            if v["community"] != x["community"]:
+            if v["community"] != x["community"] or pid not in scope[rid]:
                 continue
             for cl in x["clauses"]:
                 miss = {("neg_" if n else "") + p for p, _, n in cl} - have_r[rid]
@@ -206,7 +208,7 @@ def main(out, model):
     targets = defaultdict(set)
     for pid, x in allc.items():
         for rid, v in recs.items():
-            if v["community"] != x["community"]:
+            if v["community"] != x["community"] or pid not in scope[rid]:
                 continue
             for cl in x["clauses"]:
                 miss = {("neg_" if n else "") + p for p, _, n in cl} - have_f[rid]

@@ -12,7 +12,7 @@ echo "== 1. repo files"
 for f in "irac issues/index.csv" experiments/embedding_comparison/data/emb_gemini-001.f16.npy \
          experiments/embedding_comparison/out/graph_gemini-001_0.9_fit/assignments.csv \
          experiments/embedding_comparison/splits/train_val_cases.txt \
-         experiments/exp2_datalog/run_scale.sh experiments/exp2_datalog/kit/Prompt_1_Discover_Patterned_IRAC_Groups.txt \
+         experiments/exp2_datalog/run_scale.sh experiments/exp2_datalog/chunking.py experiments/exp2_datalog/kit/Prompt_1_Discover_Patterned_IRAC_Groups.txt \
          experiments/embedding_comparison/sol/datalog.sbatch; do
   [ -e "$f" ] && ok "$f" || miss "$f" "upload/unzip the latest branch zip (claude/affectionate-dirac-z4xscw) and run this from its root"
 done
@@ -20,7 +20,7 @@ done
 echo "== 2. conda env legalai_irac"
 module load mamba/latest >/dev/null 2>&1
 source activate legalai_irac 2>/dev/null || miss "env legalai_irac" "bash experiments/embedding_comparison/sol/setup_env.sh"
-for m in vllm numpy pandas scipy requests json_repair pypdf networkx; do
+for m in vllm numpy pandas scipy sklearn requests json_repair pypdf networkx; do
   python -c "import $m" 2>/dev/null && ok "python: $m" || miss "python: $m" "pip install $m"
 done
 command -v swipl >/dev/null && ok "swipl $(swipl --version | awk '{print $3}')" \

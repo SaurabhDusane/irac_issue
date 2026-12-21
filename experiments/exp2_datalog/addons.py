@@ -188,11 +188,12 @@ def run_consensus(out, model_b):
         for r in x["clauses"]:
             for p, _, _ in r:
                 comm_preds[x["community"]].add(p)
-    todo = [rid for rid in recs if comm_preds.get(recs[rid]["community"])]
+    SC = P.CH.scoped_preds(comp, list(recs), {r: v["community"] for r, v in recs.items()})
+    todo = [rid for rid in recs if SC.get(rid)]
     os.makedirs(os.path.join(out, "facts_B"), exist_ok=True)
 
     def one(rid):
-        preds = sorted(comm_preds[recs[rid]["community"]])
+        preds = SC[rid]
         key = hashlib.md5(json.dumps(preds).encode()).hexdigest()[:8]
         path = os.path.join(out, "facts_B", f"{P.pl_atom(rid)}_{key}.json")
         if os.path.exists(path):
@@ -233,7 +234,7 @@ def run_consensus(out, model_b):
             d[(f["rid"], f["pred"])].add(f["value"])
         return {k: ("CONFLICT" if len(v) > 1 else next(iter(v))) for k, v in d.items()}
     LA, LB = labels(facts_a), labels(facts_b)
-    keys = [(rid, p) for rid in todo for p in sorted(comm_preds[recs[rid]["community"]])]
+    keys = [(rid, p) for rid in todo for p in SC[rid]]
     ya = [LA.get(k, "UNKNOWN") for k in keys]; yb = [LB.get(k, "UNKNOWN") for k in keys]
     from sklearn.metrics import cohen_kappa_score
     kappa = float(cohen_kappa_score(ya, yb)) if len(set(ya) | set(yb)) > 1 else None
@@ -289,12 +290,13 @@ def run_judgment(out, model):
         for r in x["clauses"]:
             for p, _, _ in r:
                 comm_preds[x["community"]].add(p)
-    todo = [rid for rid in recs if comm_preds.get(recs[rid]["community"])]
+    SC = P.CH.scoped_preds(comp, list(recs), {r: v["community"] for r, v in recs.items()})
+    todo = [rid for rid in recs if SC.get(rid)]
     os.makedirs(os.path.join(out, "facts_J"), exist_ok=True)
 
     def one(args):
         rid, passages = args
-        preds = sorted(comm_preds[recs[rid]["community"]])
+        preds = SC[rid]
         tag = "jp" if passages else "jo"
         key = hashlib.md5(json.dumps(preds).encode()).hexdigest()[:8]
         path = os.path.join(out, "facts_J", f"{P.pl_atom(rid)}_{tag}_{key}.json")
@@ -382,9 +384,10 @@ def near_misses(comp, facts, recs, max_missing=2):
     for f in facts:
         have[f["rid"]].add(("neg_" if f["value"] == "FALSE" else "") + f["pred"])
     out = defaultdict(set)
+    scope = {r: set(ps) for r, ps in P.CH.scoped_patterns(comp, list(recs), {r: v["community"] for r, v in recs.items()}).items()}
     for pid, x in comp.items():
         for rid, v in recs.items():
-            if v["community"] != x["community"]:
+            if v["community"] != x["community"] or pid not in scope[rid]:
                 continue
             for cl in x["clauses"]:
                 need = {("neg_" if n else "") + p for p, _, n in cl}

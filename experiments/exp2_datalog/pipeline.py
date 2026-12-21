@@ -28,6 +28,7 @@ sys.path.insert(0, EC)
 from generalize import parse                       # noqa: E402
 from llm import GEN_MODEL, WORKERS, chat           # noqa: E402
 from load_data import DATA, load_emb, load_train   # noqa: E402
+import chunking as CH                              # noqa: E402
 
 KIT = os.path.join(HERE, "kit")
 MAX_FAMILIES = 10
@@ -272,7 +273,7 @@ def main(argv):
     asg = pd.read_csv(os.path.join(EC, "out", "graph_gemini-001_0.9_fit", "assignments.csv"), dtype=str)
     asg = asg[(asg.split == "fit") & (asg.community != "-1")]
     sizes = asg.groupby("community").size()
-    pool = sorted(sizes[(sizes >= 15) & (sizes <= 40)].index, key=int)
+    pool = sorted(sizes[(sizes >= 15) & (sizes <= (10 ** 6 if "--big" in argv else 40))].index, key=int)
     if "--comms" in argv:
         comms = sorted(argv[argv.index("--comms") + 1].split(","), key=int)
     else:
@@ -299,6 +300,24 @@ def main(argv):
         if os.path.exists(path):
             return json.load(open(path))
         recs = [rid for rid in R if R[rid]["community"] == c]
+        if len(recs) > CH.CHUNK_MAX:               # big community: Prompt 1 per chunk, then merge
+            errs = []
+            def call(tag, ch):
+                r = ask_p1(tag, ch)
+                if "error" in r:
+                    errs.append(tag)
+                return r
+            res = CH.chunked_p1(c, recs, call, lambda r: resolve_p1(r, R, c), MAX_FAMILIES)
+            if not errs:                           # a failed chunk is retried on the next run
+                json.dump(res, open(path, "w"), indent=1)
+            print(f"P1 community {c}: chunks {res['chunks']}, families {res['families_before_merge']} -> "
+                  f"{len(res['families'])} after merge", flush=True)
+            return res
+        return ask_p1(c, recs)
+    def ask_p1(c, recs):
+        path = os.path.join(out, f"p1_{c}.json")
+        if os.path.exists(path):
+            return json.load(open(path))
         user = ("CLUSTER " + c + " (development partition). Frozen registry: none yet. No prior families.\n"
                 "Independent matter groups: one per case (the number before '::'); different cases are\n"
                 "independent matters unless the records themselves say they are related appeals.\n"
@@ -319,7 +338,7 @@ def main(argv):
     families, p1_checks = [], []
     for c, res in P1.items():
         res = resolve_p1(res, R, c)
-        for f in res.get("families", [])[:MAX_FAMILIES]:
+        for f in res.get("families", [])[:MAX_FAMILIES * len(res.get("chunks", [0]))]:
             mem = [m for m in f.get("member_record_ids", []) if m in R and R[m]["community"] == c]
             binds = f.get("per_member_slot_bindings", [])
             ok = [quote_ok(R[b["record_id"]]["spans"], b.get("span_id"), b.get("quote"))
@@ -425,8 +444,11 @@ def main(argv):
         for r in cl:
             for p, _, _ in r:
                 comm_preds[P2[pid]["family"]["community"]].add(p)
+    SC = CH.scoped_preds({pid: dict(community=P2[pid]["family"]["community"], clauses=cl,
+                                    members=P2[pid]["family"]["member_record_ids"]) for pid, cl in clauses.items()},
+                         list(R), {r: v["community"] for r, v in R.items()})
     def run_pb(rid):
-        preds = sorted(comm_preds[R[rid]["community"]])
+        preds = SC[rid]
         import hashlib
         key = hashlib.md5(json.dumps(preds).encode()).hexdigest()[:8]
         path = os.path.join(out, "facts", f"{pl_atom(rid)}_{key}.json")

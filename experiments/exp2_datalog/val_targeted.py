@@ -67,9 +67,10 @@ def main(out, hd, model):
         have = defaultdict(set)
         for f in fs:
             have[f["rid"]].add(("neg_" if f["value"] == "FALSE" else "") + f["pred"])
+        scope = {r: set(ps) for r, ps in P.CH.scoped_patterns(lib, list(V), {r: v["community"] for r, v in V.items()}).items()}
         for pid, x in lib.items():
             for rid, v in V.items():
-                if v["community"] != x["community"]:
+                if v["community"] != x["community"] or pid not in scope[rid]:
                     continue
                 for cl in x["clauses"]:
                     miss = {("neg_" if n else "") + p for p, _, n in cl} - have[rid]

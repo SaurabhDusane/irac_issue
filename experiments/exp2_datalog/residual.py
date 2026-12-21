@@ -52,12 +52,24 @@ def main(out, model):
 
     # ---- Prompt 1 on the residual
     p1_sys = P.kit("Prompt_1_Discover_Patterned_IRAC_Groups.txt")
+    import chunking as CH
     def run_p1(c):
         path = os.path.join(out, f"r1_p1_{c}.json")
         if os.path.exists(path):
             return c, json.load(open(path))
         if len(residual[c]) < 2:
             return c, {"families": []}
+        if len(residual[c]) > CH.CHUNK_MAX:        # big residual: per chunk, then merge
+            res = CH.chunked_p1(c, residual[c], lambda tag, ch: ask_p1(c, ch, tag)[1],
+                                lambda r: P.resolve_p1(r, recs, c), P.MAX_FAMILIES)
+            if all(res["chunks"]):
+                json.dump(res, open(path, "w"), indent=1)
+            return c, res
+        return ask_p1(c, residual[c], c)
+    def ask_p1(c, rids, tag):
+        path = os.path.join(out, f"r1_p1_{tag}.json")
+        if os.path.exists(path):
+            return c, json.load(open(path))
         existing = [dict(family_id=pid, label=x["label"]) for pid, x in comp.items() if x["community"] == c]
         user = (f"CLUSTER {c} (development partition). RESIDUAL-MINING ITERATION 2.\n"
                 f"Existing reviewed pattern families (already compiled): {json.dumps(existing)}\n"
@@ -65,7 +77,7 @@ def main(out, model):
                 "Find NEW recurring families among the residual records below (do not restate existing families\n"
                 "unless a residual record realizes a genuinely different complete route of one).\n"
                 "Independent matter groups: one per case (the number before '::').\n\n"
-                + "\n\n".join(P.record_block(r, recs[r]["spans"]) for r in residual[c]) + "\n\n"
+                + "\n\n".join(P.record_block(r, recs[r]["spans"]) for r in rids) + "\n\n"
                 + P.P1_FORMAT.format(maxf=P.MAX_FAMILIES))
         res = ask(p1_sys, user)
         json.dump(res, open(path, "w"), indent=1)
@@ -75,7 +87,7 @@ def main(out, model):
     fams = []
     for c, res in R1.items():
         res = P.resolve_p1(res, recs, c)
-        for f in (res or {}).get("families", [])[:P.MAX_FAMILIES]:
+        for f in (res or {}).get("families", [])[:P.MAX_FAMILIES * len((res or {}).get("chunks", [0]))]:
             mem = [m for m in f.get("member_record_ids", []) if m in residual[c]]
             binds = [b for b in f.get("per_member_slot_bindings", []) if b.get("record_id") in recs]
             ok = [P.quote_ok(recs[b["record_id"]]["spans"], b.get("span_id"), b.get("quote")) for b in binds]
