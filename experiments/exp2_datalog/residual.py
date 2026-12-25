@@ -56,7 +56,9 @@ def main(out, model):
     def run_p1(c):
         path = os.path.join(out, f"r1_p1_{c}.json")
         if os.path.exists(path):
-            return c, json.load(open(path))
+            res = json.load(open(path))
+            if CH.cached_ok(res):
+                return c, res
         if len(residual[c]) < 2:
             return c, {"families": []}
         if len(residual[c]) > CH.CHUNK_MAX:        # big residual: per chunk, then merge

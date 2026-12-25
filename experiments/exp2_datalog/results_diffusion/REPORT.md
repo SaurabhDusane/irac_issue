@@ -29,6 +29,8 @@ further because chunked_p1 re-merges a family found in several chunks.
 
 Details: dev and test tables below; seeds, weighting and thresholds in ROBUSTNESS.md.
 
+**Adopted:** batches B and C (communities 5-30) run with `CHUNK_METHOD=louvain` (chunking.split_louvain, verified identical to the Louvain evaluated here on all 31 communities); batch A (communities 0-4) keeps the embedding split.
+
 ## Dev: one forced split of 17 mid-size communities, scored on 780 LLM family pairs
 
 Share of cross-case pairs that Prompt 1 put in one family and the split keeps in one chunk. Normalised: 0 = random split of the same sizes, 1 = no pair lost. Used only to pick t and T.

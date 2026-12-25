@@ -290,15 +290,18 @@ def main(argv):
             doc, k = rows.loc[nid, "doc_id"], int(rows.loc[nid, "issue_no"])
             rid = f"{doc}::issue_{k - 1}"       # team convention (zero-based issue index)
             R[rid] = dict(case=f"c{doc}", irac=f"i{k - 1}", community=c, doc=doc, spans=record_spans(rec(doc, k)))
-    json.dump(dict(communities=comms, records=len(R), model=GEN_MODEL), open(os.path.join(out, "pilot.json"), "w"), indent=1)
-    print(f"communities {comms}: {len(R)} records; model {GEN_MODEL}", flush=True)
+    json.dump(dict(communities=comms, records=len(R), model=GEN_MODEL, chunk_method=CH.CHUNK_METHOD),
+              open(os.path.join(out, "pilot.json"), "w"), indent=1)
+    print(f"communities {comms}: {len(R)} records; model {GEN_MODEL}; chunking {CH.CHUNK_METHOD}", flush=True)
 
     # ---------------- P1
     p1_sys = kit("Prompt_1_Discover_Patterned_IRAC_Groups.txt")
     def run_p1(c):
         path = os.path.join(out, f"p1_{c}.json")
         if os.path.exists(path):
-            return json.load(open(path))
+            res = json.load(open(path))
+            if CH.cached_ok(res):
+                return res
         recs = [rid for rid in R if R[rid]["community"] == c]
         if len(recs) > CH.CHUNK_MAX:               # big community: Prompt 1 per chunk, then merge
             errs = []

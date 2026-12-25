@@ -28,14 +28,19 @@ echo "GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader | head -1) ($MEM 
 
 # Communities 31-47 = the 17 mid-size communities (pilot 31,35,39,43,44 + 12 new).
 # Big communities (>40 issues: 0-30, 4,036 issues) run Prompt 1 in chunks of <=40 (chunking.py).
-# Run them as three batches of ~1,350 issues, each in its own output folder, e.g.
+# Run them as three batches of ~1,350 issues, each in its own output folder. Batch A uses the
+# embedding split; B and C use Louvain subcommunities (CHUNK_METHOD=louvain, see results_diffusion/):
 #   COMMS=0,1,2,3,4 OUTD=out_big_a sbatch experiments/embedding_comparison/sol/datalog.sbatch
-#   COMMS=5,6,7,8,9,10,11,12,13 OUTD=out_big_b sbatch experiments/embedding_comparison/sol/datalog.sbatch
-#   COMMS=14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 OUTD=out_big_c sbatch experiments/embedding_comparison/sol/datalog.sbatch
+#   CHUNK_METHOD=louvain COMMS=5,6,7,8,9,10,11,12,13 OUTD=out_big_b sbatch experiments/embedding_comparison/sol/datalog.sbatch
+#   CHUNK_METHOD=louvain COMMS=14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 OUTD=out_big_c sbatch experiments/embedding_comparison/sol/datalog.sbatch
 # (prefetch their judgments on the login node first: python experiments/exp2_datalog/prefetch_judgments.py <COMMS>)
 export MODE=exp2_datalog SKIP_ENV=1 WORKERS=32
 export COMMS=${COMMS:-31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47}
 export OUTD=${OUTD:-out_scale_oss}
+export CHUNK_METHOD=${CHUNK_METHOD:-embed}
+# Each job gets its own free port for vLLM: two jobs on one node must never share a server
+export PORT=${PORT:-$(python -c 'import socket; s = socket.socket(); s.bind(("", 0)); print(s.getsockname()[1])')}
+echo "communities $COMMS -> exp2_datalog/$OUTD, chunking $CHUNK_METHOD, vLLM port $PORT"
 bash experiments/embedding_comparison/sol/run_all.sh
 
 echo "Completed at $(date)"

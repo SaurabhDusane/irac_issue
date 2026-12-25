@@ -12,14 +12,28 @@ community.
 Merging is lexical (TF-IDF cosine over label, abstract issue, governing test and slots; threshold
 MERGE_TH, default 0.55) and conservative: a wrong merge only costs coverage, because the gate,
 Prompt 2 and the deterministic matcher still check every member.
+
+CHUNK_METHOD chooses the split:
+  embed    (default) recursive 2-means on the embeddings, as above
+  louvain  recursive Louvain subcommunities on the community's similarity graph (edge if cosine
+           >= 0.90, the team graph's rule), chunks under CHUNK_MAX // 3 merged into their
+           best-connected neighbour. In results_diffusion/ it kept more same-provision and
+           same-precedent issues together than embed (+0.09 / +0.08 normalised retention, all 5
+           seeds), for ~8% more chunks.
+Louvain chunk answers are cached under names that encode the chunk's records, and a merged
+community answer is reused only if it was made with the same CHUNK_METHOD.
 """
-import json, os, re
+import hashlib, json, os, re
 from functools import lru_cache
 
 import numpy as np
 
 CHUNK_MAX = int(os.environ.get("CHUNK_MAX", 40))
 MERGE_TH = float(os.environ.get("MERGE_TH", 0.55))
+CHUNK_METHOD = os.environ.get("CHUNK_METHOD", "embed").strip().lower()
+GRAPH_TH = 0.90           # the team graph's edge threshold
+if CHUNK_METHOD not in ("embed", "louvain"):
+    raise SystemExit(f"CHUNK_METHOD must be 'embed' or 'louvain', not {CHUNK_METHOD!r}")
 
 
 @lru_cache(None)
@@ -47,6 +61,94 @@ def split(rids, max_size=CHUNK_MAX, seed=0):
     a = [r for r, l in zip(rids, lab) if l == 0]
     b = [r for r, l in zip(rids, lab) if l == 1]
     return split(a, max_size, seed) + split(b, max_size, seed)
+
+
+def _bisect(X, seed=0, min_part=CHUNK_MAX // 3):
+    """split()'s rule as labels: 2-means; if one side is too small, cut at the median instead."""
+    from sklearn.cluster import KMeans
+    lab = KMeans(2, n_init=4, random_state=seed).fit_predict(X)
+    if min(lab.sum(), len(lab) - lab.sum()) < min_part:
+        d = X @ (X[lab == 1].mean(0) - X[lab == 0].mean(0)) if 0 < lab.sum() < len(lab) else X[:, 0]
+        lab = (d > np.median(d)).astype(int)
+        if lab.sum() in (0, len(lab)):        # ties: split by order
+            lab = (np.arange(len(lab)) >= len(lab) // 2).astype(int)
+    return lab
+
+
+def _graph(X, th=GRAPH_TH):
+    """Weighted adjacency inside one set of issues: cosine >= th, then attach every other connected
+    piece to the rest by its single strongest edge (so the graph is connected)."""
+    from scipy.sparse.csgraph import connected_components
+    S = X @ X.T
+    np.fill_diagonal(S, 0)
+    W = np.where(S >= th, S, 0.0)
+    while True:
+        lab = connected_components(W > 0, directed=False)[1]
+        if lab.max() == 0:
+            return W
+        small = np.argmin(np.bincount(lab))
+        inside, outside = np.where(lab == small)[0], np.where(lab != small)[0]
+        sub = S[np.ix_(inside, outside)]
+        i, j = np.unravel_index(np.argmax(sub), sub.shape)
+        a, b = inside[i], outside[j]
+        W[a, b] = W[b, a] = max(S[a, b], 1e-3)
+
+
+def split_louvain(rids, max_size=CHUNK_MAX, min_size=CHUNK_MAX // 3, seed=0):
+    """Recursive Louvain subcommunities of at most max_size records; chunks below min_size are
+    merged into the chunk they are most connected to while that stays <= max_size."""
+    import networkx as nx
+    from networkx.algorithms.community import louvain_communities
+    E, idx = _emb_index()
+    emb = lambda rs: E[[idx[r] for r in rs]]
+    def rec(rs):
+        rs = sorted(rs)
+        if len(rs) <= max_size:
+            return [rs]
+        G = nx.from_numpy_array(_graph(emb(rs)))
+        parts = [sorted(rs[i] for i in c) for c in louvain_communities(G, weight="weight", seed=seed)]
+        if len(parts) < 2:                    # Louvain will not split: fall back to the embedding split
+            lab = _bisect(emb(rs), seed)
+            parts = [[r for r, l in zip(rs, lab) if l == k] for k in (0, 1)]
+        return [c for p in parts for c in rec(p)]
+    chunks = rec(rids)
+    X = {r: v for r, v in zip(sorted(rids), emb(sorted(rids)))}
+    while True:
+        chunks.sort(key=len)
+        merged = False
+        for c in [c for c in chunks if len(c) < min_size]:
+            best, bw = None, -1
+            Xc = np.array([X[r] for r in c])
+            for o in chunks:
+                if o is c or len(o) + len(c) > max_size:
+                    continue
+                S = Xc @ np.array([X[r] for r in o]).T
+                w = float(np.mean(S >= GRAPH_TH)) + 1e-3 * float(np.mean(S))
+                if w > bw:
+                    best, bw = o, w
+            if best is not None:
+                chunks.remove(c); chunks.remove(best); chunks.append(sorted(c + best)); merged = True
+                break
+        if not merged:
+            return chunks
+
+
+def make_chunks(rids, method=None):
+    method = method or CHUNK_METHOD
+    return split_louvain(rids) if method == "louvain" else split(rids)
+
+
+def chunk_tag(c, k, ch, method=None):
+    """Cache name of chunk k's Prompt-1 answer. embed keeps its original names (runs already on
+    disk resume unchanged); louvain names carry a hash of the chunk's records."""
+    if (method or CHUNK_METHOD) == "embed":
+        return f"{c}_k{k}"
+    return f"{c}_L{k}_{hashlib.md5(chr(10).join(ch).encode()).hexdigest()[:8]}"
+
+
+def cached_ok(res):
+    """Reuse a cached Prompt-1 answer unless it is a chunked one made with another CHUNK_METHOD."""
+    return not (isinstance(res, dict) and "chunks" in res and res.get("chunk_method", "embed") != CHUNK_METHOD)
 
 
 def _card_text(f):
@@ -96,10 +198,10 @@ def merge_families(fams, th=MERGE_TH):
 def chunked_p1(c, rids, call, resolve, maxf):
     """Run Prompt 1 per chunk and merge. call(tag, chunk_rids) -> raw P1 dict (cached by the caller
     under tag); resolve(res) maps record IDs. Family IDs get a k<chunk>_ prefix so they stay unique."""
-    chunks = split(rids)
+    chunks = make_chunks(rids)
     fams = []
     for k, ch in enumerate(chunks):
-        res = resolve(call(f"{c}_k{k}", ch)) or {}
+        res = resolve(call(chunk_tag(c, k, ch), ch)) or {}
         for f in (res.get("families", []) or [])[:maxf]:
             if not isinstance(f, dict):
                 continue
@@ -111,7 +213,7 @@ def chunked_p1(c, rids, call, resolve, maxf):
     for f in merged:
         f.pop("_chunk", None)
     return {"families": merged, "chunks": [len(ch) for ch in chunks], "merge_log": log,
-            "families_before_merge": len(fams)}
+            "families_before_merge": len(fams), "chunk_method": CHUNK_METHOD}
 
 
 PB_TOPK = int(os.environ.get("PB_TOPK", 12))
