@@ -26,3 +26,26 @@ hand-labelled cross-chunk pairs (33 same test, 27 not), card TF-IDF >= 0.22 AND 
 cosine >= 0.95, with complete linkage, merges 14 pairs on the A/B chunk answers, all 14 the same
 test (589 -> 575 families). chunking.py uses this rule from batch C on. Merging is a small lever:
 duplicates across chunks are only ~2-5% of families.
+
+## Yes/no conditions instead of predicates with arguments (`yesno_match.py`)
+
+Same runs, same extracted facts, no LLM calls. "yes/no" drops every argument, so a condition holds
+for an IRAC if any TRUE fact for it exists (the team's Boolean fact patterns work this way).
+Induced+negatives library; matches counted inside the rule's own community; judge = the runs' blind
+gpt-oss judge (heldout/judge).
+
+| batch | split / view | coverage args -> yes/no | judge precision | judge recall |
+|---|---|---|---|---|
+| A | train, realistic | 28.6% -> 34.4% | 75% -> 74% | 10% -> 12% |
+| A | train, full record | 43.7% -> 52.7% | 65% -> 64% | 14% -> 19% |
+| A | val, targeted + guard | 19.8% -> 24.2% | 63% -> 61% | 7% -> 9% |
+| B | train, realistic | 39.2% -> 41.1% | 66% -> 66% | 18% -> 19% |
+| B | train, full record | 53.7% -> 56.1% | 58% -> 59% | 25% -> 27% |
+| B | val, targeted + guard | 20.1% -> 21.1% | 60% -> 61% | 9% -> 10% |
+
+Dropping arguments is a free, small gain (+1 to +9 points coverage, precision unchanged, no
+contradicting facts). It is not the main reason recall is low: on held-out issues the realistic
+view covers only 6-10% with or without arguments, because the conditions are never extracted as
+TRUE or FALSE at all. Asking for the near-miss conditions directly (the targeted pass) is what
+lifts val coverage to ~20%. The team's matcher asks every condition of every pattern directly
+for every IRAC; that is the bigger lever, and it needs LLM calls.
