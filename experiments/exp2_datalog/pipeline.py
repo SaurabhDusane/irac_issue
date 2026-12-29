@@ -29,6 +29,7 @@ from generalize import parse                       # noqa: E402
 from llm import GEN_MODEL, WORKERS, chat           # noqa: E402
 from load_data import DATA, load_emb, load_train   # noqa: E402
 import chunking as CH                              # noqa: E402
+import law_library as LAW                          # noqa: E402
 
 KIT = os.path.join(HERE, "kit")
 MAX_FAMILIES = 10
@@ -368,19 +369,25 @@ def main(argv):
     def run_p2(f):
         pid = f"p{f['community']}_{pl_atom(f['family_id'])}"
         path = os.path.join(out, f"p2_{pid}.json")
+        law, law_keys = LAW.law_block(f["member_record_ids"])
         if os.path.exists(path):
-            return pid, json.load(open(path))
+            res = json.load(open(path))
+            if not LAW.ON or (isinstance(res, dict) and "law_sections" in res):   # P2_LAW=1 redoes specs made without law
+                return pid, res
         with lock:
             reg_txt = json.dumps({k: {"roles": v["roles"], "meaning": v["meaning"]} for k, v in registry.items()})[:20000]
         mem = f["member_record_ids"][:8]
         user = ("APPROVED PROMPT 1 GROUP CARD:\n" + json.dumps({k: v for k, v in f.items() if k not in ("per_member_slot_bindings",)})[:9000]
                 + "\n\nMEMBER RECORDS:\n" + "\n\n".join(record_block(m, R[m]["spans"], 1200) for m in mem)
+                + ("\n\n" + law if law else "")
                 + "\n\nREGISTRY (frozen so far):\n" + reg_txt + "\n\n" + P2_FORMAT)
         try:
             res = ask_json(p2_sys, user, max_tokens=12000)
         except Exception as e:                     # fail soft; fix_failures.py re-asks specs without an AST
             print(f"P2 failed for {pid}: {e!r}"[:200], flush=True)
             res = {"error": repr(e)[:200]}
+        if LAW.ON and isinstance(res, dict):
+            res["law_sections"] = law_keys
         json.dump(res, open(path, "w"), indent=1)
         return pid, res
     P2 = {}

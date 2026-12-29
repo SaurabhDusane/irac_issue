@@ -107,14 +107,18 @@ def main(out, model):
         pid = f"p{f['community']}_r2_{P.pl_atom(f['family_id'])}"
         path = os.path.join(out, f"r1_p2_{pid}.json")
         spec = json.load(open(path)) if os.path.exists(path) else None
-        if not isinstance(spec, dict) or "ast" not in spec:
+        law, law_keys = P.LAW.law_block(f["member_record_ids"])
+        if not isinstance(spec, dict) or "ast" not in spec or (P.LAW.ON and "law_sections" not in spec):
             reg_txt = json.dumps({k: {"roles": v["roles"], "meaning": v["meaning"]} for k, v in reg.items()})[:20000]
             mem = f["member_record_ids"][:8]
             user = ("APPROVED PROMPT 1 GROUP CARD (residual iteration 2):\n"
                     + json.dumps({k: v for k, v in f.items() if k != "per_member_slot_bindings"})[:9000]
                     + "\n\nMEMBER RECORDS:\n" + "\n\n".join(P.record_block(m, recs[m]["spans"], 1200) for m in mem)
+                    + ("\n\n" + law if law else "")
                     + "\n\nREGISTRY (pinned irac_registry_v1; reuse when a predicate fits):\n" + reg_txt + "\n\n" + P.P2_FORMAT)
             spec = ask(p2_sys, user, 8000)
+            if P.LAW.ON and isinstance(spec, dict):
+                spec["law_sections"] = law_keys
             json.dump(spec, open(path, "w"), indent=1)
         amap = {}
         for a in spec.get("atoms", []):

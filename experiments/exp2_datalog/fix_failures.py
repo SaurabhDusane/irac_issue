@@ -95,6 +95,7 @@ def main(out, model):
             user = ("APPROVED PROMPT 1 GROUP CARD (residual iteration 2):\n"
                     + json.dumps({k: v for k, v in f.items() if k != "per_member_slot_bindings"})[:9000]
                     + "\n\nMEMBER RECORDS:\n" + "\n\n".join(P.record_block(m, recs[m]["spans"], 1200) for m in mem[:8])
+                    + ("\n\n" + P.LAW.law_block(mem)[0] if P.LAW.ON and P.LAW.law_block(mem)[0] else "")
                     + "\n\nREGISTRY (pinned; reuse when a predicate fits):\n" + reg_txt + "\n\n" + P.P2_FORMAT
                     + "\nKeep atom meanings to one short sentence so the full JSON fits.")
             spec = ask(model, p2_sys, user, 16000)
