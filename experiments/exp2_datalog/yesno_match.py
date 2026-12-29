@@ -50,7 +50,8 @@ def prf(got, lab):
                 f1=round(2 * tp / max(1, len(got) + len(lab)), 3), covered=len({r for _, r in got}))
 
 
-def run(d):
+def context(d):
+    """Everything needed to score a finished run: records, library, judge labels, val records, chunks."""
     name = os.path.basename(d.rstrip("/"))
     recs = json.load(open(os.path.join(d, "records.json")))
     lib = json.load(open(os.path.join(d, "compiled_induced_neg.json")))
@@ -61,10 +62,10 @@ def run(d):
         rid = os.path.basename(p)[:-5].replace("__", "::")
         J[rid] = set(json.load(open(p)).get("follows", []) or [])
     route = json.load(open(os.path.join(hd, "val_routing.json")))
-    V = {r: dict(case=f"c{r.split('::')[0]}", irac=f"i{r.split('_')[-1]}", community=v["community"]) for r, v in route.items()}
+    V = {r: dict(case=f"c{r.split('::')[0]}", irac=f"i{r.split('_')[-1]}", community=v["community"], doc=r.split("::")[0])
+         for r, v in route.items()}
     mem = {(pid, r) for pid, x in lib.items() for r in x["members"]}
-    # Prompt-1 chunk of every record (chunks are re-derived and checked against the run's log)
-    chunk_of = {}
+    chunk_of = {}                          # Prompt-1 chunk of every record (re-derived, checked against the run)
     for c in sorted({v["community"] for v in recs.values()}, key=int):
         res = json.load(open(os.path.join(d, f"p1_{c}.json")))
         if "chunks" not in res:
@@ -75,33 +76,44 @@ def run(d):
         for k, ch in enumerate(chs):
             for r in ch:
                 chunk_of[r] = k
-    fam_chunk = lambda pid: int(m.group(1)) if (m := re.search(r"_k(\d+)_", pid)) else None
-    lab_tr = {(p, r) for r in recs for p in J.get(r, ())}
-    lab_v = {(p, r) for r in V for p in J.get(r, ())}
+    return dict(d=d, name=name, recs=recs, lib=lib, syn=syn, hd=hd, J=J, V=V, mem=mem, chunk_of=chunk_of,
+                lab_tr={(p, r) for r in recs for p in J.get(r, ())}, lab_v={(p, r) for r in V for p in J.get(r, ())})
+
+
+def evaluate(ctx, L, facts, split, tag):
+    """Match library L on facts for the train records or the routed val records and score them."""
+    tmp = "/tmp/claude-yesno"; os.makedirs(tmp, exist_ok=True)
+    R = ctx["recs"] if split == "train" else ctx["V"]
+    lib = ctx["lib"]
+    progs = {pid: A.flat_program(pid, x["clauses"]) for pid, x in L.items()}
+    got, _ = A.prolog_match(progs, facts, R, tmp, f"{ctx['name']}_{tag}")
+    got = {(p, r) for p, r in got if R[r]["community"] == lib[p]["community"]}
+    row = dict(coverage=round(len({r for _, r in got}) / len(R), 3))
+    if split == "train":
+        mem = ctx["mem"]
+        fam_chunk = lambda pid: int(m.group(1)) if (m := re.search(r"_k(\d+)_", pid)) else None
+        inchunk = {(p, r) for p, r in got if (p, r) in mem or fam_chunk(p) is None or ctx["chunk_of"].get(r) == fam_chunk(p)}
+        row.update(precision_vs_members=round(len(got & mem) / max(1, len(got)), 3),
+                   same_chunk_precision=round(len(inchunk & mem) / max(1, len(inchunk)), 3))
+    row["vs_judge"] = prf(got, ctx["lab_tr"] if split == "train" else ctx["lab_v"])
+    return row
+
+
+def run(d):
+    ctx = context(d)
+    hd = ctx["hd"]
     train_views = {"realistic": json.load(open(os.path.join(d, "facts_induced_realistic_neg.json"))),
                    "full_record": json.load(open(os.path.join(d, "facts_induced_full_record_neg.json")))}
-    val_views = {"realistic": canon_facts(json.load(open(os.path.join(hd, "val_facts.json"))), syn),
-                 "targeted+guard": canon_facts(json.load(open(os.path.join(hd, "val_facts_full_record_strict.json"))), syn)}
-    tmp = "/tmp/claude-yesno"; os.makedirs(tmp, exist_ok=True)
+    val_views = {"realistic": canon_facts(json.load(open(os.path.join(hd, "val_facts.json"))), ctx["syn"]),
+                 "targeted+guard": canon_facts(json.load(open(os.path.join(hd, "val_facts_full_record_strict.json"))), ctx["syn"])}
     rows = []
     for mode in ("args", "yes/no"):
-        L = lib if mode == "args" else yesno_lib(lib)
-        progs = {pid: A.flat_program(pid, x["clauses"]) for pid, x in L.items()}
-        for view, fs in train_views.items():
-            fs2, both = (fs, 0) if mode == "args" else yesno_facts(fs)
-            got, _ = A.prolog_match(progs, fs2, recs, tmp, f"{name}_tr_{view}_{mode[:3]}")
-            got = {(p, r) for p, r in got if recs[r]["community"] == lib[p]["community"]}
-            inchunk = {(p, r) for p, r in got if (p, r) in mem or fam_chunk(p) is None or chunk_of.get(r) == fam_chunk(p)}
-            rows.append(dict(run=name, mode=mode, split="train", view=view, coverage=round(len({r for _, r in got}) / len(recs), 3),
-                             precision_vs_members=round(len(got & mem) / max(1, len(got)), 3),
-                             same_chunk_precision=round(len(inchunk & mem) / max(1, len(inchunk)), 3),
-                             vs_judge=prf(got, lab_tr), conflicting_yes_no=both))
-        for view, fs in val_views.items():
-            fs2, both = (fs, 0) if mode == "args" else yesno_facts(fs)
-            got, _ = A.prolog_match(progs, fs2, V, tmp, f"{name}_val_{view[:4]}_{mode[:3]}")
-            got = {(p, r) for p, r in got if V[r]["community"] == lib[p]["community"]}
-            rows.append(dict(run=name, mode=mode, split="val", view=view, coverage=round(len({r for _, r in got}) / len(V), 3),
-                             vs_judge=prf(got, lab_v), conflicting_yes_no=both))
+        L = ctx["lib"] if mode == "args" else yesno_lib(ctx["lib"])
+        for split, views in (("train", train_views), ("val", val_views)):
+            for view, fs in views.items():
+                fs2, both = (fs, 0) if mode == "args" else yesno_facts(fs)
+                r = evaluate(ctx, L, fs2, split, f"{split}_{view[:4]}_{mode[:3]}")
+                rows.append(dict(run=ctx["name"], mode=mode, split=split, view=view, conflicting_yes_no=both, **r))
     return rows
 
 
