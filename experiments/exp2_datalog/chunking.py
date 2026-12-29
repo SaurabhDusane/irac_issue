@@ -9,9 +9,14 @@ community, so Prompt 2, Pass B, coverage, minimisation, residual mining and eval
 run per community: a rule lifted from one chunk is tested on, and can match, every record of the
 community.
 
-Merging is lexical (TF-IDF cosine over label, abstract issue, governing test and slots; threshold
-MERGE_TH, default 0.55) and conservative: a wrong merge only costs coverage, because the gate,
-Prompt 2 and the deterministic matcher still check every member.
+Two families from different chunks are merged when their cards are lexically close (TF-IDF cosine
+over label, abstract issue, governing test and slots >= MERGE_TH, default 0.22) AND their member
+issues are close (cosine of the members' mean issue embedding >= MERGE_CEN, default 0.95). The
+card test alone cannot tell a duplicate from the same test with the opposite outcome ("may not
+reverse an acquittal" vs "reversal upheld"); the member test can. On 60 hand-labelled cross-chunk
+pairs from batches A and B (gpt-oss), this rule made 18 merges, 17 correct; cards alone at the
+old 0.55 made none, and at 0.22 merged 27 wrong pairs. A wrong merge only costs coverage, because
+the gate, Prompt 2 and the deterministic matcher still check every member.
 
 CHUNK_METHOD chooses the split:
   embed    (default) recursive 2-means on the embeddings, as above
@@ -29,7 +34,8 @@ from functools import lru_cache
 import numpy as np
 
 CHUNK_MAX = int(os.environ.get("CHUNK_MAX", 40))
-MERGE_TH = float(os.environ.get("MERGE_TH", 0.55))
+MERGE_TH = float(os.environ.get("MERGE_TH", 0.22))
+MERGE_CEN = float(os.environ.get("MERGE_CEN", 0.95))
 CHUNK_METHOD = os.environ.get("CHUNK_METHOD", "embed").strip().lower()
 GRAPH_TH = 0.90           # the team graph's edge threshold
 if CHUNK_METHOD not in ("embed", "louvain"):
@@ -38,6 +44,10 @@ if CHUNK_METHOD not in ("embed", "louvain"):
 
 @lru_cache(None)
 def _emb_index():
+    import sys
+    ec = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "embedding_comparison")
+    if ec not in sys.path:
+        sys.path.insert(0, ec)
     from load_data import load_emb, load_train
     df = load_train()
     E = load_emb("gemini-001")
@@ -157,27 +167,41 @@ def _card_text(f):
     return " ".join(str(p) for p in parts if p)
 
 
-def merge_families(fams, th=MERGE_TH):
-    """Union-find merge of families (from different chunks) whose cards say the same thing.
-    The kept card is the one with the most members; members and bindings are unioned."""
+def _member_centroids(fams):
+    E, idx = _emb_index()
+    out = []
+    for f in fams:
+        m = [idx[r] for r in f.get("member_record_ids", []) or [] if r in idx]
+        v = E[m].mean(0) if m else np.zeros(E.shape[1])
+        out.append(v / (np.linalg.norm(v) or 1))
+    return np.array(out)
+
+
+def merge_families(fams, th=MERGE_TH, cen=MERGE_CEN):
+    """Merge families (from different chunks) whose cards say the same thing and
+    whose members are about the same issue. The kept card is the one with the most members;
+    members and bindings are unioned."""
     if len(fams) < 2:
         return fams, []
     from sklearn.feature_extraction.text import TfidfVectorizer
     T = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True).fit_transform(
         [_card_text(f) for f in fams])
     S = (T @ T.T).toarray()
-    parent = list(range(len(fams)))
-    def find(i):
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]; i = parent[i]
-        return i
-    for i in range(len(fams)):
-        for j in range(i + 1, len(fams)):
-            if fams[i]["_chunk"] != fams[j]["_chunk"] and S[i, j] >= th:
-                parent[find(i)] = find(j)
-    groups = {}
-    for i in range(len(fams)):
-        groups.setdefault(find(i), []).append(i)
+    M = _member_centroids(fams)
+    C = M @ M.T
+    # complete linkage: two groups join only if EVERY pair across them passes both tests and no
+    # group would hold two families from the same chunk (so merges never chain through a third card)
+    ok = lambda i, j: fams[i]["_chunk"] != fams[j]["_chunk"] and S[i, j] >= th and C[i, j] >= cen
+    group = {i: [i] for i in range(len(fams))}
+    cands = sorted(((S[i, j], i, j) for i in range(len(fams)) for j in range(i + 1, len(fams)) if ok(i, j)), reverse=True)
+    for _, i, j in cands:
+        gi, gj = group[i], group[j]
+        if gi is gj or not all(ok(a, b) for a in gi for b in gj):
+            continue
+        gi.extend(gj)
+        for x in gj:
+            group[x] = gi
+    groups = {id(g): g for g in group.values()}
     out, log = [], []
     for g in groups.values():
         g.sort(key=lambda i: -len(fams[i].get("member_record_ids", []) or []))
@@ -190,7 +214,8 @@ def merge_families(fams, th=MERGE_TH):
             f.update(member_record_ids=mem, per_member_slot_bindings=binds,
                      merged_from=[fams[i]["family_id"] for i in g])
             log.append(dict(kept=f["family_id"], merged=[fams[i]["family_id"] for i in g[1:]],
-                            sims=[round(float(S[g[0], i]), 2) for i in g[1:]]))
+                            sims=[round(float(S[g[0], i]), 2) for i in g[1:]],
+                            member_sims=[round(float(C[g[0], i]), 3) for i in g[1:]]))
         out.append(f)
     return out, log
 
