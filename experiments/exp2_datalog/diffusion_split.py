@@ -31,6 +31,9 @@ Scores. Nothing below is computed from the embeddings:
        normalised = (score - random) / (1 - random): 0 = no better than random, 1 = as if unsplit.
 
 usage: python diffusion_split.py [out_dir]       (default results_diffusion)
+env:   STATUTE_MAP=<statute_mapping_clean/irac_provisions.csv> adds the team's statute mapping as a
+       fourth label "statute_map" (section level: a sub-section counts as its section; whole-Act
+       citations left out)
 """
 import json, math, os, random, sys, time
 from collections import defaultdict
@@ -247,6 +250,13 @@ def load():
         "precedent": dict(zip(df.rid, df.legal_principle.map(WL.precedents))),
         "gold_predicate": dict(zip(df.rid, df.predicates.map(WL.gold_predicates))),
     }
+    if os.environ.get("STATUTE_MAP"):      # the team's statute mapping (irac_provisions.csv), section level
+        m = pd.read_csv(os.environ["STATUTE_MAP"], dtype=str)
+        m = m[m.kind != "whole Act"]
+        sec = defaultdict(set)
+        for nid, act, prov, par in zip(m.irac_id, m.act_id, m.provision, m.parent.fillna("")):
+            sec[nid].add(f"{act}|{par or prov}")
+        labels["statute_map"] = {r: sec.get(n, set()) for r, n in zip(df.rid, df.node_id)}
     comms = {c: sorted(g.rid) for c, g in df.groupby("community")}
     doc = dict(zip(df.rid, df.doc_id))
     return comms, labels, doc
