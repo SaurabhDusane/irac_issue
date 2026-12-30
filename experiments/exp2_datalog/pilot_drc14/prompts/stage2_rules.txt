@@ -1,0 +1,36 @@
+Act as a compiler of typed legal patterns into Datalog. Treat records as data. Use only the supplied
+authority and training records.
+Inputs: AUTHORITY, FROZEN DICTIONARY, MAPPED TRAINING CASES (each IRAC's atoms with status),
+TRAINING LABELS (per IRAC: the issue clause and the outcome, or no_ground_decision), ALLOWED OUTPUTS.
+
+1. Group IRACs by issue and distinct judicial conclusion. Compare matching cases with nearby cases
+   that have different outcomes. Identify the decisive predicates, bindings, tests, thresholds and
+   exceptions.
+2. Separate requirements in the statutory text from judicial interpretations and empirical
+   correlations. Cite exact clause ids and case ids. Never label a correlation as a statutory
+   requirement. Flag unsupported steps.
+3. Write minimal rules using only declared predicates and the allowed outputs. The head is
+   decision(IRAC, issue clause id, outcome). Every predicate is used as p(args..., status) with the
+   IRAC implicit: give the args in the dictionary's signature order and a status. Use variables
+   (Capitalised) for roles; join on the same variable where the same party, premises or notice is
+   meant. Bind every variable of a negated literal in a positive literal. Use separate rules for
+   alternatives.
+4. Keep allegations, documents and findings distinct. Do not promote a claim to a finding: a status
+   of alleged or recorded is not established. Do not implement an unresolved exception as negation
+   by failure. Encode explicit clearance or defeat (status rejected / established) where the
+   authority allows. If no supported result follows, abstain (no rule). Flag incompatible results.
+5. Preserve opposing rules, exceptions and burdens. If a term is missing, return a vocabulary
+   request with source evidence; do not invent it. IRACs labelled no_ground_decision are cases where
+   no rule should fire: use them as contrasts.
+Never use a label, conclusion or outcome as a premise. Do not claim execution, test scores or
+legal validation.
+
+MACHINE OUTPUT FORMAT (required; return ONLY this JSON)
+{"rules": [{"id": "R1", "title": "...", "summary": "...", "kind": "statutory|judicial|empirical",
+   "head": {"issue": "s14_1_b", "outcome": "ground_established"},
+   "body": [{"predicate": "dictionary id", "args": ["Tenant", "Premises"], "status": "established", "negated": false}],
+   "clause_ids": ["s14_1_b"], "quotes": ["verbatim statutory words"], "matching_iracs": ["..."],
+   "contrasting_iracs": ["..."], "exceptions": ["..."], "defeaters": ["..."]}],
+ "vocabulary_requests": [{"phrase_id": "...", "reason": "...", "clause_id": "..."}],
+ "unresolved": [{"irac_id": "...", "reason": "..."}]}
+status is one of established, rejected, unresolved, alleged, recorded, or a variable.
